@@ -200,6 +200,17 @@
       "pricing_source": "https://starsling.dev/pricing"
     },
     {
+      "provider": "runloft",
+      "name": "Runloft",
+      "label": "runloft-ubuntu-24.04-4cpu",
+      "arch": "x64",
+      "price_per_minute": 0.006,
+      "billing": {"increment_seconds": 1},
+      "enabled": true,
+      "notes": "runloft.dev. Ubuntu 24.04, 4 vCPU, 16 GB, a fresh microVM per job. arm64 and macOS are enabled per account on request.",
+      "pricing_source": "https://runloft.dev/docs/machine-types/"
+    },
+    {
       "provider": "github",
       "name": "GitHub",
       "label": "ubuntu-24.04-arm",
