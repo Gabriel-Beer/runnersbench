@@ -206,8 +206,9 @@
       "arch": "x64",
       "price_per_minute": 0.006,
       "billing": {"increment_seconds": 1},
+      "docker": false,
       "enabled": true,
-      "notes": "runloft.dev. Ubuntu 24.04, 4 vCPU, 16 GB, a fresh microVM per job. arm64 and macOS are enabled per account on request.",
+      "notes": "runloft.dev. No Docker daemon. Ubuntu 24.04, 4 vCPU, 16 GB, a fresh microVM per job. arm64 and macOS are enabled per account on request.",
       "pricing_source": "https://runloft.dev/docs/machine-types/"
     },
     {

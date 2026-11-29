@@ -77,7 +77,7 @@ jobs:
             echo "github=$(jq -c '{include: [.include[] | select(has("buildkite") | not)]}' <<<"$matrix")"
             echo "buildkite=$(jq -c '{include: [.include[] | select(has("buildkite"))]}' <<<"$matrix")"
             # GitHub's macOS runners have no Docker.
-            echo "docker=$(jq -c '{include: [.include[] | select((has("buildkite") or .os == "macos") | not)]}' <<<"$matrix")"
+            echo "docker=$(jq -c '{include: [.include[] | select((has("buildkite") or .os == "macos" or .docker == false) | not)]}' <<<"$matrix")"
           } >> "$GITHUB_OUTPUT"
 
   bench:
