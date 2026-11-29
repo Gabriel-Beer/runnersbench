@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-28T09:57:46.790614+00:00",
- "sample_count": 87,
+ "generated_at": "2026-11-29T05:49:50.027899+00:00",
+ "sample_count": 90,
  "benchmark_versions": [
   5
  ],
@@ -20,6 +20,10 @@
   {
    "run_id": "46132549040",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46132549040"
+  },
+  {
+   "run_id": "46230549180",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46230549180"
   }
  ],
  "metrics": [
@@ -3090,6 +3094,121 @@
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46109503016"
   },
   {
+   "provider": "starsling",
+   "provider_name": "StarSling",
+   "label": "starsling-ubuntu-24.04",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.008,
+   "billing": "per second",
+   "pricing_caveat": null,
+   "cpu_models": [
+    "AMD EPYC 9655P 96-Core Processor"
+   ],
+   "vcpus": 5,
+   "memory_gib": 15.1,
+   "disk_gb": 541,
+   "virtualization": "kvm",
+   "location": "Ashburn, US",
+   "coordinates": [
+    39.0437,
+    -77.4875
+   ],
+   "network": "AS398465 Rackdog, LLC",
+   "medians": {
+    "queue": 7.0,
+    "apt_install": 9.075632319,
+    "cpu_single": 5377.07,
+    "cpu_multi": 27087.51,
+    "memory": 33460.84,
+    "seq_read": 11911.84293,
+    "seq_write": 7317.317396,
+    "rand_read": 205501.699887,
+    "rand_write": 190088.860743,
+    "fsync": 23250.774923,
+    "download": 558.0755628117436,
+    "cache_save": 3.020167112350464,
+    "cache_restore": 7.112987041473389,
+    "docker_cold": 24.181965702000003,
+    "docker_cached": 9.940632326,
+    "redis_build": 23.30926413399999,
+    "redis_cost": 0.0032
+   },
+   "ranges": {
+    "queue": [
+     7.0,
+     7.0
+    ],
+    "apt_install": [
+     8.561142405999998,
+     9.200711921
+    ],
+    "cpu_single": [
+     5178.77,
+     5507.37
+    ],
+    "cpu_multi": [
+     25924.11,
+     27706.95
+    ],
+    "memory": [
+     32492.79,
+     33834.97
+    ],
+    "seq_read": [
+     11546.56694,
+     20317.322094
+    ],
+    "seq_write": [
+     5121.425478,
+     11741.926369
+    ],
+    "rand_read": [
+     138823.878408,
+     216261.449237
+    ],
+    "rand_write": [
+     189899.406706,
+     192172.255183
+    ],
+    "fsync": [
+     19658.934107,
+     26146.51905
+    ],
+    "download": [
+     537.2294433147783,
+     628.7904478541611
+    ],
+    "cache_save": [
+     2.9731457233428955,
+     3.1614925861358643
+    ],
+    "cache_restore": [
+     6.173878908157349,
+     7.883365631103516
+    ],
+    "docker_cold": [
+     21.229643095,
+     24.661601882999996
+    ],
+    "docker_cached": [
+     9.131453987,
+     10.594484828999999
+    ],
+    "redis_build": [
+     23.092672599999986,
+     26.406619721
+    ],
+    "redis_cost": [
+     0.0032,
+     0.0036
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-11-29T05:46:34.680975+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46230549180"
+  },
+  {
    "provider": "ubicloud",
    "provider_name": "Ubicloud",
    "label": "ubicloud-standard-4",
@@ -3335,6 +3454,7 @@
   "instabox": "#2e9fd8",
   "luxor": "#2f4b7c",
   "namespace": "#d6336c",
+  "starsling": "#8f2d56",
   "ubicloud": "#8c8c1a",
   "warpbuild": "#00a3a3"
  },
@@ -3456,6 +3576,11 @@
   "namespace": {
    "soc2": "Type II",
    "source": "https://trust.namespace.so/"
+  },
+  "starsling": {
+   "soc2": "In progress",
+   "note": "ISO 27001 is also in progress.",
+   "source": "https://docs.starsling.dev/security/compliance"
   },
   "ubicloud": {
    "soc2": "Type II",
