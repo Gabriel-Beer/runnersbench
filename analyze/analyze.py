@@ -139,7 +139,7 @@ def cost_per_build(r):
 # Pinned per provider so adding one doesn't recolour the others.
 COLORS = {
     "avrea": "#4269d0", "blacksmith": "#efb118", "boat": "#ff725c", "buildkite": "#6cc5b0", "celesto": "#3ca951",
-    "checklane": "#ff8ab7", "depot": "#a463f2", "flamewill": "#97bbf5", "github": "#9c6b4e", "groundbox": "#9498a0",
+    "checklane": "#ff8ab7", "depot": "#a463f2", "fasterci": "#0b7285", "flamewill": "#97bbf5", "github": "#9c6b4e", "groundbox": "#9498a0",
     "homemade": "#a9c934", "instabox": "#2e9fd8", "luxor": "#2f4b7c", "namespace": "#d6336c", "runloft": "#e8590c", "starsling": "#8f2d56", "ubicloud": "#8c8c1a", "warpbuild": "#00a3a3",
 }
 DEFAULT_COLOR = "#64748b"
