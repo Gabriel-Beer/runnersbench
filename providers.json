@@ -218,7 +218,7 @@
       "arch": "x64",
       "price_per_minute": 0.012,
       "billing": {"increment_seconds": 60},
-      "enabled": true,
+      "enabled": false,
       "notes": "fasterci.com. 4 vCPU, 16 GB, 30 GB free disk, ephemeral runners. arm64 is in beta on request. Billing increment not stated; assumed per minute.",
       "pricing_source": "https://fasterci.com/docs/ephemeral-runners/"
     },
