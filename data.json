@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-29T05:49:50.027899+00:00",
- "sample_count": 90,
+ "generated_at": "2026-11-29T06:16:40.673542+00:00",
+ "sample_count": 93,
  "benchmark_versions": [
   5
  ],
@@ -24,6 +24,10 @@
   {
    "run_id": "46230549180",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46230549180"
+  },
+  {
+   "run_id": "46232414887",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46232414887"
   }
  ],
  "metrics": [
@@ -3094,6 +3098,115 @@
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46109503016"
   },
   {
+   "provider": "runloft",
+   "provider_name": "Runloft",
+   "label": "runloft-ubuntu-24.04-4cpu",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.006,
+   "billing": "per second",
+   "pricing_caveat": null,
+   "cpu_models": [
+    "AMD EPYC"
+   ],
+   "vcpus": 4,
+   "memory_gib": 12.0,
+   "disk_gb": 19,
+   "virtualization": null,
+   "location": "Wheaton, US",
+   "coordinates": [
+    41.8661,
+    -88.107
+   ],
+   "network": "AS13335 Cloudflare, Inc.",
+   "medians": {
+    "queue": 7.0,
+    "apt_install": 8.32563415200002,
+    "cpu_single": 4077.7,
+    "cpu_multi": 15969.02,
+    "memory": 27104.09,
+    "seq_read": 1242.96903,
+    "seq_write": 1220.938912,
+    "rand_read": 53078.728085,
+    "rand_write": 115713.885741,
+    "fsync": 3403.159684,
+    "download": 475.4523020778252,
+    "cache_save": 8.949092864990234,
+    "cache_restore": 12.937268018722534,
+    "docker_cold": null,
+    "docker_cached": null,
+    "redis_build": 47.240912545000015,
+    "redis_cost": 0.0048000000000000004
+   },
+   "ranges": {
+    "queue": [
+     6.0,
+     7.0
+    ],
+    "apt_install": [
+     7.762418486000001,
+     9.44726547199997
+    ],
+    "cpu_single": [
+     4051.46,
+     4123.58
+    ],
+    "cpu_multi": [
+     14446.66,
+     16086.46
+    ],
+    "memory": [
+     24881.47,
+     27149.79
+    ],
+    "seq_read": [
+     1132.80599,
+     1280.016246
+    ],
+    "seq_write": [
+     1102.535516,
+     1484.265234
+    ],
+    "rand_read": [
+     52644.023732,
+     56433.837744
+    ],
+    "rand_write": [
+     108946.270249,
+     119783.414439
+    ],
+    "fsync": [
+     2983.30167,
+     3446.255374
+    ],
+    "download": [
+     445.20890890237416,
+     476.50046197767307
+    ],
+    "cache_save": [
+     8.683504581451416,
+     10.44903564453125
+    ],
+    "cache_restore": [
+     10.251018762588501,
+     13.126696348190308
+    ],
+    "docker_cold": null,
+    "docker_cached": null,
+    "redis_build": [
+     43.680982332999974,
+     47.65956759300002
+    ],
+    "redis_cost": [
+     0.0044,
+     0.0048000000000000004
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-11-29T06:13:08.327991+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46232414887"
+  },
+  {
    "provider": "starsling",
    "provider_name": "StarSling",
    "label": "starsling-ubuntu-24.04",
@@ -3454,6 +3567,7 @@
   "instabox": "#2e9fd8",
   "luxor": "#2f4b7c",
   "namespace": "#d6336c",
+  "runloft": "#e8590c",
   "starsling": "#8f2d56",
   "ubicloud": "#8c8c1a",
   "warpbuild": "#00a3a3"
@@ -3512,6 +3626,24 @@
    "run_id": "46110496206",
    "benchmark": "docker",
    "error": "the cached build didn't reuse the npm ci layer"
+  },
+  {
+   "label": "runloft-ubuntu-24.04-4cpu",
+   "run_id": "46232414887",
+   "benchmark": "docker",
+   "error": "docker jobs didn't finish"
+  },
+  {
+   "label": "runloft-ubuntu-24.04-4cpu",
+   "run_id": "46232414887",
+   "benchmark": "docker",
+   "error": "docker jobs didn't finish"
+  },
+  {
+   "label": "runloft-ubuntu-24.04-4cpu",
+   "run_id": "46232414887",
+   "benchmark": "docker",
+   "error": "docker jobs didn't finish"
   },
   {
    "label": "groundbox-macos",
