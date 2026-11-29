@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T06:16:40.673542+00:00",
+ "generated_at": "2026-11-29T06:17:39.327966+00:00",
  "sample_count": 93,
  "benchmark_versions": [
   5
@@ -3626,24 +3626,6 @@
    "run_id": "46110496206",
    "benchmark": "docker",
    "error": "the cached build didn't reuse the npm ci layer"
-  },
-  {
-   "label": "runloft-ubuntu-24.04-4cpu",
-   "run_id": "46232414887",
-   "benchmark": "docker",
-   "error": "docker jobs didn't finish"
-  },
-  {
-   "label": "runloft-ubuntu-24.04-4cpu",
-   "run_id": "46232414887",
-   "benchmark": "docker",
-   "error": "docker jobs didn't finish"
-  },
-  {
-   "label": "runloft-ubuntu-24.04-4cpu",
-   "run_id": "46232414887",
-   "benchmark": "docker",
-   "error": "docker jobs didn't finish"
   },
   {
    "label": "groundbox-macos",

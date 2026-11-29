@@ -13568,9 +13568,6 @@
         "size_mb": 1024,
         "save_seconds": 8.949092864990234,
         "restore_seconds": 10.251018762588501
-      },
-      "docker": {
-        "error": "docker jobs didn't finish"
       }
     },
     "cpu_accounting": {
@@ -13854,9 +13851,6 @@
         "size_mb": 1024,
         "save_seconds": 10.44903564453125,
         "restore_seconds": 12.937268018722534
-      },
-      "docker": {
-        "error": "docker jobs didn't finish"
       }
     },
     "cpu_accounting": {
@@ -14140,9 +14134,6 @@
         "size_mb": 1024,
         "save_seconds": 8.683504581451416,
         "restore_seconds": 13.126696348190308
-      },
-      "docker": {
-        "error": "docker jobs didn't finish"
       }
     },
     "cpu_accounting": {

@@ -97,9 +97,6 @@ Benchmark version 5. 93 samples from 6 workflow run(s). Benchmark values are med
 - `boat` docker: the cached build didn't reuse the npm ci layer
 - `homemade-small` docker: the cached build didn't reuse the npm ci layer
 - `homemade-small` docker: the cached build didn't reuse the npm ci layer
-- `runloft-ubuntu-24.04-4cpu` docker: docker jobs didn't finish
-- `runloft-ubuntu-24.04-4cpu` docker: docker jobs didn't finish
-- `runloft-ubuntu-24.04-4cpu` docker: docker jobs didn't finish
 - `groundbox-macos` cache: cache-hit='', restored 0 bytes
 - `groundbox-macos` cache: cache-hit='', restored 0 bytes
 - `groundbox-macos` cache: cache-hit='', restored 0 bytes
