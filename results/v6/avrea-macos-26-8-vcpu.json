@@ -1,0 +1,533 @@
+[
+  {
+    "schema_version": 1,
+    "benchmark_version": 6,
+    "spec": {
+      "provider": "avrea",
+      "name": "Avrea",
+      "label": "avrea-macos-26-8-vcpu",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": 0.08,
+      "billing": {
+        "increment_seconds": 1
+      },
+      "enabled": true,
+      "notes": "M5 Max. Smallest macOS size.",
+      "pricing_source": "https://avrea.com/pricing",
+      "rep": 1,
+      "slug": "avrea-macos-26-8-vcpu"
+    },
+    "github": {
+      "repository": "lockyer-labs/runnersbench",
+      "run_id": "46535601969",
+      "run_attempt": "1",
+      "sha": "27f76c038676555a77aa4e0b9107800efab5ed20"
+    },
+    "started_at": "2026-11-30T23:21:25.118402+00:00",
+    "finished_at": "2026-11-30T23:23:09.643908+00:00",
+    "system": {
+      "cpu": {
+        "model": "Apple M5 Max (Virtual)",
+        "vendor": "Apple",
+        "arch": "arm64",
+        "logical_cpus": 8,
+        "available_cpus": 8,
+        "threads_per_core": null,
+        "sockets": null,
+        "max_mhz": null,
+        "l3_cache": null,
+        "hypervisor": null,
+        "flags": null,
+        "cgroup_cpu_max": null,
+        "lscpu": {}
+      },
+      "memory": {
+        "total_bytes": 25769803776,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/Users/runner/_work/_temp",
+        "total_bytes": 361108602880,
+        "free_bytes": 113259397120,
+        "mount": null,
+        "devices": null
+      },
+      "os": {
+        "pretty_name": "macOS 26.5.1",
+        "kernel": "25.5.0",
+        "image_os": "macos26",
+        "image_version": "20261117-160811"
+      },
+      "virtualization": "apple",
+      "virtualization_layers": {
+        "vm": "apple",
+        "container": null
+      },
+      "dmi": {
+        "product_name": "VirtualMac2,1"
+      },
+      "network": {
+        "ip": "85.208.3.50",
+        "city": "Helsinki",
+        "region": "Uusimaa",
+        "country": "FI",
+        "loc": "60.1695,24.9354",
+        "org": "AS209378 Inios Oy"
+      },
+      "runner": {
+        "name": "avrea-exe-01a22ec2058871b29d2c2636296c0ba3",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": null,
+        "gcc": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "python": "3.12.16"
+      },
+      "wall_seconds": 1.1260897499999984
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "brew",
+        "seconds": 4.048543166999998,
+        "wall_seconds": 4.048546541999997
+      },
+      "cpu_single": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "cpu_multi": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "memory": {
+        "threads": 8,
+        "buffer": "256M",
+        "mib_per_second": 112726.92,
+        "wall_seconds": 9.449085249999996
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 17582.608485,
+          "iops": 16767.082195,
+          "p99_latency_us": 1318.912,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 18086.520516,
+          "iops": 17247.650157,
+          "p99_latency_us": 1384.448,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 420.229503,
+          "iops": 102594.093727,
+          "p99_latency_us": 240.64,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 256.74392,
+          "iops": 62680.621292,
+          "p99_latency_us": 552.96,
+          "direct": true
+        },
+        "wall_seconds": 72.80053316599998
+      },
+      "fsync": {
+        "skipped": "fsync doesn't flush to disk on macOS"
+      },
+      "download": {
+        "mb_per_second": 425.10927794269946,
+        "bytes": 1000000000,
+        "seconds": 2.3523363329999825,
+        "streams": 4,
+        "requests": 20,
+        "errors": [],
+        "wall_seconds": 2.352428458999981
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 8,
+        "seconds": 13.58806979100001,
+        "github_download": {
+          "mb_per_second": 4.951467,
+          "bytes": 4780701,
+          "seconds": 0.965512,
+          "connect_seconds": 0.071225,
+          "ttfb_seconds": 0.320999
+        },
+        "cpu_accounting": {
+          "wall_seconds": 13.588073874999992
+        },
+        "wall_seconds": 14.744901416999994
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 2.9096930027008057,
+        "restore_seconds": 3.179094076156616
+      },
+      "docker": {
+        "skipped": "no Docker on macOS runners"
+      }
+    },
+    "cpu_accounting": {
+      "wall_seconds": 104.52225375
+    },
+    "timing": {
+      "queue_seconds": 35.0,
+      "job_seconds": 133.0
+    }
+  },
+  {
+    "schema_version": 1,
+    "benchmark_version": 6,
+    "spec": {
+      "provider": "avrea",
+      "name": "Avrea",
+      "label": "avrea-macos-26-8-vcpu",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": 0.08,
+      "billing": {
+        "increment_seconds": 1
+      },
+      "enabled": true,
+      "notes": "M5 Max. Smallest macOS size.",
+      "pricing_source": "https://avrea.com/pricing",
+      "rep": 2,
+      "slug": "avrea-macos-26-8-vcpu"
+    },
+    "github": {
+      "repository": "lockyer-labs/runnersbench",
+      "run_id": "46535601969",
+      "run_attempt": "1",
+      "sha": "27f76c038676555a77aa4e0b9107800efab5ed20"
+    },
+    "started_at": "2026-11-30T23:21:14.375084+00:00",
+    "finished_at": "2026-11-30T23:23:05.120397+00:00",
+    "system": {
+      "cpu": {
+        "model": "Apple M5 Max (Virtual)",
+        "vendor": "Apple",
+        "arch": "arm64",
+        "logical_cpus": 8,
+        "available_cpus": 8,
+        "threads_per_core": null,
+        "sockets": null,
+        "max_mhz": null,
+        "l3_cache": null,
+        "hypervisor": null,
+        "flags": null,
+        "cgroup_cpu_max": null,
+        "lscpu": {}
+      },
+      "memory": {
+        "total_bytes": 25769803776,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/Users/runner/_work/_temp",
+        "total_bytes": 361108602880,
+        "free_bytes": 113251049472,
+        "mount": null,
+        "devices": null
+      },
+      "os": {
+        "pretty_name": "macOS 26.5.1",
+        "kernel": "25.5.0",
+        "image_os": "macos26",
+        "image_version": "20261117-160811"
+      },
+      "virtualization": "apple",
+      "virtualization_layers": {
+        "vm": "apple",
+        "container": null
+      },
+      "dmi": {
+        "product_name": "VirtualMac2,1"
+      },
+      "network": {
+        "ip": "85.208.3.50",
+        "city": "Helsinki",
+        "region": "Uusimaa",
+        "country": "FI",
+        "loc": "60.1695,24.9354",
+        "org": "AS209378 Inios Oy"
+      },
+      "runner": {
+        "name": "avrea-exe-01a22ec2058871b29d2c263715967f71",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": null,
+        "gcc": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "python": "3.12.16"
+      },
+      "wall_seconds": 1.1736087499999996
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "brew",
+        "seconds": 4.187229375000001,
+        "wall_seconds": 4.187233875000004
+      },
+      "cpu_single": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "cpu_multi": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "memory": {
+        "threads": 8,
+        "buffer": "256M",
+        "mib_per_second": 116031.02,
+        "wall_seconds": 9.191582417
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 17933.578427,
+          "iops": 17101.859876,
+          "p99_latency_us": 1204.224,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 17814.747735,
+          "iops": 16988.467436,
+          "p99_latency_us": 1335.296,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 419.256905,
+          "iops": 102356.576228,
+          "p99_latency_us": 246.784,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 258.813627,
+          "iops": 63185.920939,
+          "p99_latency_us": 536.576,
+          "direct": true
+        },
+        "wall_seconds": 73.19723425000001
+      },
+      "fsync": {
+        "skipped": "fsync doesn't flush to disk on macOS"
+      },
+      "download": {
+        "mb_per_second": 113.34629266004627,
+        "bytes": 1000000000,
+        "seconds": 8.822520583,
+        "streams": 4,
+        "requests": 20,
+        "errors": [],
+        "wall_seconds": 8.822600082999998
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 8,
+        "seconds": 13.085160250000001,
+        "github_download": {
+          "mb_per_second": 5.349473,
+          "bytes": 4780701,
+          "seconds": 0.893677,
+          "connect_seconds": 0.067652,
+          "ttfb_seconds": 0.494609
+        },
+        "cpu_accounting": {
+          "wall_seconds": 13.08516312499998
+        },
+        "wall_seconds": 14.168905375000008
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 3.018073797225952,
+        "restore_seconds": 2.887854814529419
+      },
+      "docker": {
+        "skipped": "no Docker on macOS runners"
+      }
+    },
+    "cpu_accounting": {
+      "wall_seconds": 110.741839625
+    },
+    "timing": {
+      "queue_seconds": 25.0,
+      "job_seconds": 138.0
+    }
+  },
+  {
+    "schema_version": 1,
+    "benchmark_version": 6,
+    "spec": {
+      "provider": "avrea",
+      "name": "Avrea",
+      "label": "avrea-macos-26-8-vcpu",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": 0.08,
+      "billing": {
+        "increment_seconds": 1
+      },
+      "enabled": true,
+      "notes": "M5 Max. Smallest macOS size.",
+      "pricing_source": "https://avrea.com/pricing",
+      "rep": 3,
+      "slug": "avrea-macos-26-8-vcpu"
+    },
+    "github": {
+      "repository": "lockyer-labs/runnersbench",
+      "run_id": "46535601969",
+      "run_attempt": "1",
+      "sha": "27f76c038676555a77aa4e0b9107800efab5ed20"
+    },
+    "started_at": "2026-11-30T23:21:15.502872+00:00",
+    "finished_at": "2026-11-30T23:23:05.254362+00:00",
+    "system": {
+      "cpu": {
+        "model": "Apple M5 Max (Virtual)",
+        "vendor": "Apple",
+        "arch": "arm64",
+        "logical_cpus": 8,
+        "available_cpus": 8,
+        "threads_per_core": null,
+        "sockets": null,
+        "max_mhz": null,
+        "l3_cache": null,
+        "hypervisor": null,
+        "flags": null,
+        "cgroup_cpu_max": null,
+        "lscpu": {}
+      },
+      "memory": {
+        "total_bytes": 25769803776,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/Users/runner/_work/_temp",
+        "total_bytes": 361108602880,
+        "free_bytes": 113250701312,
+        "mount": null,
+        "devices": null
+      },
+      "os": {
+        "pretty_name": "macOS 26.5.1",
+        "kernel": "25.5.0",
+        "image_os": "macos26",
+        "image_version": "20261117-160811"
+      },
+      "virtualization": "apple",
+      "virtualization_layers": {
+        "vm": "apple",
+        "container": null
+      },
+      "dmi": {
+        "product_name": "VirtualMac2,1"
+      },
+      "network": {
+        "ip": "85.208.3.50",
+        "city": "Helsinki",
+        "region": "Uusimaa",
+        "country": "FI",
+        "loc": "60.1695,24.9354",
+        "org": "AS209378 Inios Oy"
+      },
+      "runner": {
+        "name": "avrea-exe-01a22ec2058972d28e025aa9b1fefdb0",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": null,
+        "gcc": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "python": "3.12.16"
+      },
+      "wall_seconds": 1.1709377080000039
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "brew",
+        "seconds": 4.097455500000002,
+        "wall_seconds": 4.097459833999999
+      },
+      "cpu_single": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "cpu_multi": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "memory": {
+        "threads": 8,
+        "buffer": "256M",
+        "mib_per_second": 112291.7,
+        "wall_seconds": 9.506778334000003
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 17916.802329,
+          "iops": 17085.79428,
+          "p99_latency_us": 1286.144,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 17868.011845,
+          "iops": 17039.264049,
+          "p99_latency_us": 1400.832,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 415.591775,
+          "iops": 101461.835878,
+          "p99_latency_us": 248.832,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 256.145671,
+          "iops": 62534.564362,
+          "p99_latency_us": 544.768,
+          "direct": true
+        },
+        "wall_seconds": 72.95586925
+      },
+      "fsync": {
+        "skipped": "fsync doesn't flush to disk on macOS"
+      },
+      "download": {
+        "mb_per_second": 129.65090058614845,
+        "bytes": 1000000000,
+        "seconds": 7.7130200830000035,
+        "streams": 4,
+        "requests": 20,
+        "errors": [],
+        "wall_seconds": 7.713099458000002
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 8,
+        "seconds": 13.321023083,
+        "github_download": {
+          "mb_per_second": 6.020215,
+          "bytes": 4780701,
+          "seconds": 0.794108,
+          "connect_seconds": 0.067612,
+          "ttfb_seconds": 0.504255
+        },
+        "cpu_accounting": {
+          "wall_seconds": 13.321026040999982
+        },
+        "wall_seconds": 14.303269166999996
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 2.7987771034240723,
+        "restore_seconds": 2.6513428688049316
+      },
+      "docker": {
+        "skipped": "no Docker on macOS runners"
+      }
+    },
+    "cpu_accounting": {
+      "wall_seconds": 109.74808766700002
+    },
+    "timing": {
+      "queue_seconds": 26.0,
+      "job_seconds": 137.0
+    }
+  }
+]

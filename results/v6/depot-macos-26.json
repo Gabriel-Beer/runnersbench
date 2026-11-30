@@ -1,0 +1,536 @@
+[
+  {
+    "schema_version": 1,
+    "benchmark_version": 6,
+    "spec": {
+      "provider": "depot",
+      "name": "Depot",
+      "label": "depot-macos-26",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": 0.08,
+      "billing": {
+        "increment_seconds": 1
+      },
+      "pricing_caveat": "Needs a plan: Developer is $20 a month with 2,000 minutes included.",
+      "enabled": true,
+      "notes": "M4 host with 10 cores; the job gets 9.",
+      "pricing_source": "https://depot.dev/docs/github-actions/runner-types",
+      "rep": 1,
+      "slug": "depot-macos-26"
+    },
+    "github": {
+      "repository": "lockyer-labs/runnersbench",
+      "run_id": "46535601969",
+      "run_attempt": "1",
+      "sha": "27f76c038676555a77aa4e0b9107800efab5ed20"
+    },
+    "started_at": "2026-11-30T23:20:17.746181+00:00",
+    "finished_at": "2026-11-30T23:22:08.538875+00:00",
+    "system": {
+      "cpu": {
+        "model": "Apple M4 (Virtual)",
+        "vendor": "Apple",
+        "arch": "arm64",
+        "logical_cpus": 8,
+        "available_cpus": 8,
+        "threads_per_core": null,
+        "sockets": null,
+        "max_mhz": null,
+        "l3_cache": null,
+        "hypervisor": null,
+        "flags": null,
+        "cgroup_cpu_max": null,
+        "lscpu": {}
+      },
+      "memory": {
+        "total_bytes": 21474836480,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/Users/runner/work/_temp",
+        "total_bytes": 423603732480,
+        "free_bytes": 184413188096,
+        "mount": null,
+        "devices": null
+      },
+      "os": {
+        "pretty_name": "macOS 26.6.2",
+        "kernel": "25.6.0",
+        "image_os": null,
+        "image_version": null
+      },
+      "virtualization": "apple",
+      "virtualization_layers": {
+        "vm": "apple",
+        "container": null
+      },
+      "dmi": {
+        "product_name": "VirtualMac2,1"
+      },
+      "network": {
+        "ip": "54.164.126.58",
+        "city": "Ashburn",
+        "region": "Virginia",
+        "country": "US",
+        "loc": "39.0437,-77.4875",
+        "org": "AS14618 Amazon.com, Inc."
+      },
+      "runner": {
+        "name": "depot-bp50mzf33c",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": null,
+        "gcc": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "python": "3.12.16"
+      },
+      "wall_seconds": 1.1660906669999918
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "brew",
+        "seconds": 4.813538041000015,
+        "wall_seconds": 4.813544000000007
+      },
+      "cpu_single": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "cpu_multi": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "memory": {
+        "threads": 8,
+        "buffer": "256M",
+        "mib_per_second": 56088.02,
+        "wall_seconds": 15.272201707999983
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 1312.431989,
+          "iops": 1251.56604,
+          "p99_latency_us": 30801.92,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 2579.970695,
+          "iops": 2459.452256,
+          "p99_latency_us": 17170.432,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 184.212418,
+          "iops": 44972.735151,
+          "p99_latency_us": 536.576,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 90.806635,
+          "iops": 22168.588761,
+          "p99_latency_us": 1122.304,
+          "direct": true
+        },
+        "wall_seconds": 71.76590850000002
+      },
+      "fsync": {
+        "skipped": "fsync doesn't flush to disk on macOS"
+      },
+      "download": {
+        "mb_per_second": 387.8646649035991,
+        "bytes": 1000000000,
+        "seconds": 2.578218874999976,
+        "streams": 4,
+        "requests": 20,
+        "errors": [],
+        "wall_seconds": 2.5782994999999858
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 8,
+        "seconds": 14.835783375000005,
+        "github_download": {
+          "mb_per_second": 32.610289,
+          "bytes": 4780701,
+          "seconds": 0.146601,
+          "connect_seconds": 0.008121,
+          "ttfb_seconds": 0.105451
+        },
+        "cpu_accounting": {
+          "wall_seconds": 14.835785458000032
+        },
+        "wall_seconds": 15.195645332999959
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 3.85532283782959,
+        "restore_seconds": 3.1299362182617188
+      },
+      "docker": {
+        "skipped": "no Docker on macOS runners"
+      }
+    },
+    "cpu_accounting": {
+      "wall_seconds": 110.79256029200002
+    },
+    "timing": {
+      "queue_seconds": 10.0,
+      "job_seconds": 127.0
+    }
+  },
+  {
+    "schema_version": 1,
+    "benchmark_version": 6,
+    "spec": {
+      "provider": "depot",
+      "name": "Depot",
+      "label": "depot-macos-26",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": 0.08,
+      "billing": {
+        "increment_seconds": 1
+      },
+      "pricing_caveat": "Needs a plan: Developer is $20 a month with 2,000 minutes included.",
+      "enabled": true,
+      "notes": "M4 host with 10 cores; the job gets 9.",
+      "pricing_source": "https://depot.dev/docs/github-actions/runner-types",
+      "rep": 2,
+      "slug": "depot-macos-26"
+    },
+    "github": {
+      "repository": "lockyer-labs/runnersbench",
+      "run_id": "46535601969",
+      "run_attempt": "1",
+      "sha": "27f76c038676555a77aa4e0b9107800efab5ed20"
+    },
+    "started_at": "2026-11-30T23:20:16.162010+00:00",
+    "finished_at": "2026-11-30T23:22:07.037232+00:00",
+    "system": {
+      "cpu": {
+        "model": "Apple M4 (Virtual)",
+        "vendor": "Apple",
+        "arch": "arm64",
+        "logical_cpus": 8,
+        "available_cpus": 8,
+        "threads_per_core": null,
+        "sockets": null,
+        "max_mhz": null,
+        "l3_cache": null,
+        "hypervisor": null,
+        "flags": null,
+        "cgroup_cpu_max": null,
+        "lscpu": {}
+      },
+      "memory": {
+        "total_bytes": 21474836480,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/Users/runner/work/_temp",
+        "total_bytes": 423603732480,
+        "free_bytes": 184429789184,
+        "mount": null,
+        "devices": null
+      },
+      "os": {
+        "pretty_name": "macOS 26.6.2",
+        "kernel": "25.6.0",
+        "image_os": null,
+        "image_version": null
+      },
+      "virtualization": "apple",
+      "virtualization_layers": {
+        "vm": "apple",
+        "container": null
+      },
+      "dmi": {
+        "product_name": "VirtualMac2,1"
+      },
+      "network": {
+        "ip": "54.226.237.78",
+        "city": "Ashburn",
+        "region": "Virginia",
+        "country": "US",
+        "loc": "39.0437,-77.4875",
+        "org": "AS14618 Amazon.com, Inc."
+      },
+      "runner": {
+        "name": "depot-n186pqw0jl",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": null,
+        "gcc": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "python": "3.12.16"
+      },
+      "wall_seconds": 1.1816830839999994
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "brew",
+        "seconds": 4.879331999999991,
+        "wall_seconds": 4.879336707999997
+      },
+      "cpu_single": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "cpu_multi": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "memory": {
+        "threads": 8,
+        "buffer": "256M",
+        "mib_per_second": 57893.49,
+        "wall_seconds": 15.266878375000005
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 1309.253167,
+          "iops": 1248.534506,
+          "p99_latency_us": 28704.768,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 2565.391082,
+          "iops": 2445.547854,
+          "p99_latency_us": 16056.32,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 184.10593,
+          "iops": 44946.736884,
+          "p99_latency_us": 536.576,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 91.06958,
+          "iops": 22232.784481,
+          "p99_latency_us": 1138.688,
+          "direct": true
+        },
+        "wall_seconds": 70.73100579200002
+      },
+      "fsync": {
+        "skipped": "fsync doesn't flush to disk on macOS"
+      },
+      "download": {
+        "mb_per_second": 356.47876165415465,
+        "bytes": 1000000000,
+        "seconds": 2.8052162079999903,
+        "streams": 4,
+        "requests": 20,
+        "errors": [],
+        "wall_seconds": 2.8053215829999942
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 8,
+        "seconds": 14.964601041999998,
+        "github_download": {
+          "mb_per_second": 6.090026,
+          "bytes": 4780701,
+          "seconds": 0.785005,
+          "connect_seconds": 0.008622,
+          "ttfb_seconds": 0.190766
+        },
+        "cpu_accounting": {
+          "wall_seconds": 14.96460374999998
+        },
+        "wall_seconds": 16.00990941699999
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 3.8944811820983887,
+        "restore_seconds": 3.1378729343414307
+      },
+      "docker": {
+        "skipped": "no Docker on macOS runners"
+      }
+    },
+    "cpu_accounting": {
+      "wall_seconds": 110.875102792
+    },
+    "timing": {
+      "queue_seconds": 8.0,
+      "job_seconds": 127.0
+    }
+  },
+  {
+    "schema_version": 1,
+    "benchmark_version": 6,
+    "spec": {
+      "provider": "depot",
+      "name": "Depot",
+      "label": "depot-macos-26",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": 0.08,
+      "billing": {
+        "increment_seconds": 1
+      },
+      "pricing_caveat": "Needs a plan: Developer is $20 a month with 2,000 minutes included.",
+      "enabled": true,
+      "notes": "M4 host with 10 cores; the job gets 9.",
+      "pricing_source": "https://depot.dev/docs/github-actions/runner-types",
+      "rep": 3,
+      "slug": "depot-macos-26"
+    },
+    "github": {
+      "repository": "lockyer-labs/runnersbench",
+      "run_id": "46535601969",
+      "run_attempt": "1",
+      "sha": "27f76c038676555a77aa4e0b9107800efab5ed20"
+    },
+    "started_at": "2026-11-30T23:20:17.269140+00:00",
+    "finished_at": "2026-11-30T23:22:08.021299+00:00",
+    "system": {
+      "cpu": {
+        "model": "Apple M4 (Virtual)",
+        "vendor": "Apple",
+        "arch": "arm64",
+        "logical_cpus": 8,
+        "available_cpus": 8,
+        "threads_per_core": null,
+        "sockets": null,
+        "max_mhz": null,
+        "l3_cache": null,
+        "hypervisor": null,
+        "flags": null,
+        "cgroup_cpu_max": null,
+        "lscpu": {}
+      },
+      "memory": {
+        "total_bytes": 21474836480,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/Users/runner/work/_temp",
+        "total_bytes": 423603732480,
+        "free_bytes": 184333205504,
+        "mount": null,
+        "devices": null
+      },
+      "os": {
+        "pretty_name": "macOS 26.6.2",
+        "kernel": "25.6.0",
+        "image_os": null,
+        "image_version": null
+      },
+      "virtualization": "apple",
+      "virtualization_layers": {
+        "vm": "apple",
+        "container": null
+      },
+      "dmi": {
+        "product_name": "VirtualMac2,1"
+      },
+      "network": {
+        "ip": "100.54.200.235",
+        "city": "Ashburn",
+        "region": "Virginia",
+        "country": "US",
+        "loc": "39.0437,-77.4875",
+        "org": "AS14618 Amazon.com, Inc."
+      },
+      "runner": {
+        "name": "depot-v77js629rz",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": null,
+        "gcc": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "python": "3.12.16"
+      },
+      "wall_seconds": 1.2136514999999974
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "brew",
+        "seconds": 4.8256165000000095,
+        "wall_seconds": 4.825621124999998
+      },
+      "cpu_single": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "cpu_multi": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "memory": {
+        "threads": 8,
+        "buffer": "256M",
+        "mib_per_second": 62235.05,
+        "wall_seconds": 15.257454624999994
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 1326.719727,
+          "iops": 1265.191898,
+          "p99_latency_us": 28966.912,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 2611.902409,
+          "iops": 2489.904711,
+          "p99_latency_us": 15794.176,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 184.171461,
+          "iops": 44962.735818,
+          "p99_latency_us": 528.384,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 90.654001,
+          "iops": 22131.324578,
+          "p99_latency_us": 1138.688,
+          "direct": true
+        },
+        "wall_seconds": 70.7810415
+      },
+      "fsync": {
+        "skipped": "fsync doesn't flush to disk on macOS"
+      },
+      "download": {
+        "mb_per_second": 365.2707343306977,
+        "bytes": 1000000000,
+        "seconds": 2.737695374999987,
+        "streams": 4,
+        "requests": 20,
+        "errors": [],
+        "wall_seconds": 2.7377768330000265
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 8,
+        "seconds": 14.942517916000014,
+        "github_download": {
+          "mb_per_second": 6.285665,
+          "bytes": 4780701,
+          "seconds": 0.760572,
+          "connect_seconds": 0.008767,
+          "ttfb_seconds": 0.149957
+        },
+        "cpu_accounting": {
+          "wall_seconds": 14.942524540999983
+        },
+        "wall_seconds": 15.935548708999988
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 3.8891279697418213,
+        "restore_seconds": 3.202416181564331
+      },
+      "docker": {
+        "skipped": "no Docker on macOS runners"
+      }
+    },
+    "cpu_accounting": {
+      "wall_seconds": 110.752000291
+    },
+    "timing": {
+      "queue_seconds": 10.0,
+      "job_seconds": 126.0
+    }
+  }
+]

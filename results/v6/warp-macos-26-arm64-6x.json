@@ -1,0 +1,533 @@
+[
+  {
+    "schema_version": 1,
+    "benchmark_version": 6,
+    "spec": {
+      "provider": "warpbuild",
+      "name": "WarpBuild",
+      "label": "warp-macos-26-arm64-6x",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": 0.08,
+      "billing": {
+        "increment_seconds": 60
+      },
+      "enabled": true,
+      "notes": "Smallest macOS size.",
+      "pricing_source": "https://docs.warpbuild.com/ci/cloud-runners",
+      "rep": 1,
+      "slug": "warp-macos-26-arm64-6x"
+    },
+    "github": {
+      "repository": "lockyer-labs/runnersbench",
+      "run_id": "46535601969",
+      "run_attempt": "1",
+      "sha": "27f76c038676555a77aa4e0b9107800efab5ed20"
+    },
+    "started_at": "2026-11-30T23:21:06.146547+00:00",
+    "finished_at": "2026-11-30T23:22:49.657262+00:00",
+    "system": {
+      "cpu": {
+        "model": "Apple M5 Pro (Virtual)",
+        "vendor": "Apple",
+        "arch": "arm64",
+        "logical_cpus": 6,
+        "available_cpus": 6,
+        "threads_per_core": null,
+        "sockets": null,
+        "max_mhz": null,
+        "l3_cache": null,
+        "hypervisor": null,
+        "flags": null,
+        "cgroup_cpu_max": null,
+        "lscpu": {}
+      },
+      "memory": {
+        "total_bytes": 23622320128,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/Users/runner/work/_temp",
+        "total_bytes": 423603732480,
+        "free_bytes": 106381590528,
+        "mount": null,
+        "devices": null
+      },
+      "os": {
+        "pretty_name": "macOS 26.6.2",
+        "kernel": "25.6.0",
+        "image_os": "macos26",
+        "image_version": "20261119.01"
+      },
+      "virtualization": "apple",
+      "virtualization_layers": {
+        "vm": "apple",
+        "container": null
+      },
+      "dmi": {
+        "product_name": "VirtualMac2,1"
+      },
+      "network": {
+        "ip": "207.186.192.24",
+        "city": "Las Vegas",
+        "region": "Nevada",
+        "country": "US",
+        "loc": "36.1750,-115.1372",
+        "org": "AS395337 MacStadium, Inc."
+      },
+      "runner": {
+        "name": "warp-6x-arm64-wcjou5ykryhopga6",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": null,
+        "gcc": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "python": "3.12.16"
+      },
+      "wall_seconds": 1.1508994579999978
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "brew",
+        "seconds": 4.14829862500001,
+        "wall_seconds": 4.148302458000003
+      },
+      "cpu_single": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "cpu_multi": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "memory": {
+        "threads": 6,
+        "buffer": "256M",
+        "mib_per_second": 161722.23,
+        "wall_seconds": 6.700037082999998
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 5774.506075,
+          "iops": 5505.9984,
+          "p99_latency_us": 7241.728,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 7587.236779,
+          "iops": 7234.753049,
+          "p99_latency_us": 4046.848,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 64.032049,
+          "iops": 15631.824545,
+          "p99_latency_us": 2506.752,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 36.54783,
+          "iops": 8921.810425,
+          "p99_latency_us": 4423.68,
+          "direct": true
+        },
+        "wall_seconds": 73.38057920799999
+      },
+      "fsync": {
+        "skipped": "fsync doesn't flush to disk on macOS"
+      },
+      "download": {
+        "mb_per_second": 441.26198943298886,
+        "bytes": 1000000000,
+        "seconds": 2.2662273749999997,
+        "streams": 4,
+        "requests": 20,
+        "errors": [],
+        "wall_seconds": 2.2663251250000087
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 6,
+        "seconds": 15.19098679199999,
+        "github_download": {
+          "mb_per_second": 12.549715,
+          "bytes": 4780701,
+          "seconds": 0.380941,
+          "connect_seconds": 0.044276,
+          "ttfb_seconds": 0.284328
+        },
+        "cpu_accounting": {
+          "wall_seconds": 15.19098979200001
+        },
+        "wall_seconds": 15.863499125000004
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 5.107780694961548,
+        "restore_seconds": 25.368122816085815
+      },
+      "docker": {
+        "skipped": "no Docker on macOS runners"
+      }
+    },
+    "cpu_accounting": {
+      "wall_seconds": 103.510623542
+    },
+    "timing": {
+      "queue_seconds": 27.0,
+      "job_seconds": 154.0
+    }
+  },
+  {
+    "schema_version": 1,
+    "benchmark_version": 6,
+    "spec": {
+      "provider": "warpbuild",
+      "name": "WarpBuild",
+      "label": "warp-macos-26-arm64-6x",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": 0.08,
+      "billing": {
+        "increment_seconds": 60
+      },
+      "enabled": true,
+      "notes": "Smallest macOS size.",
+      "pricing_source": "https://docs.warpbuild.com/ci/cloud-runners",
+      "rep": 2,
+      "slug": "warp-macos-26-arm64-6x"
+    },
+    "github": {
+      "repository": "lockyer-labs/runnersbench",
+      "run_id": "46535601969",
+      "run_attempt": "1",
+      "sha": "27f76c038676555a77aa4e0b9107800efab5ed20"
+    },
+    "started_at": "2026-11-30T23:20:56.145334+00:00",
+    "finished_at": "2026-11-30T23:22:39.187072+00:00",
+    "system": {
+      "cpu": {
+        "model": "Apple M5 Pro (Virtual)",
+        "vendor": "Apple",
+        "arch": "arm64",
+        "logical_cpus": 6,
+        "available_cpus": 6,
+        "threads_per_core": null,
+        "sockets": null,
+        "max_mhz": null,
+        "l3_cache": null,
+        "hypervisor": null,
+        "flags": null,
+        "cgroup_cpu_max": null,
+        "lscpu": {}
+      },
+      "memory": {
+        "total_bytes": 23622320128,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/Users/runner/work/_temp",
+        "total_bytes": 423603732480,
+        "free_bytes": 106388537344,
+        "mount": null,
+        "devices": null
+      },
+      "os": {
+        "pretty_name": "macOS 26.6.2",
+        "kernel": "25.6.0",
+        "image_os": "macos26",
+        "image_version": "20261119.01"
+      },
+      "virtualization": "apple",
+      "virtualization_layers": {
+        "vm": "apple",
+        "container": null
+      },
+      "dmi": {
+        "product_name": "VirtualMac2,1"
+      },
+      "network": {
+        "ip": "207.186.192.56",
+        "city": "Las Vegas",
+        "region": "Nevada",
+        "country": "US",
+        "loc": "36.1750,-115.1372",
+        "org": "AS395337 MacStadium, Inc."
+      },
+      "runner": {
+        "name": "warp-6x-arm64-wtm2lofehoa3cqgl",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": null,
+        "gcc": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "python": "3.12.16"
+      },
+      "wall_seconds": 1.2429513330000006
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "brew",
+        "seconds": 4.693075,
+        "wall_seconds": 4.693080375000001
+      },
+      "cpu_single": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "cpu_multi": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "memory": {
+        "threads": 6,
+        "buffer": "256M",
+        "mib_per_second": 166211.85,
+        "wall_seconds": 6.4529026669999965
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 6297.117555,
+          "iops": 6004.399413,
+          "p99_latency_us": 11337.728,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 6900.038271,
+          "iops": 6579.322757,
+          "p99_latency_us": 5210.112,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 60.041445,
+          "iops": 14657.556163,
+          "p99_latency_us": 2736.128,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 36.75588,
+          "iops": 8972.536995,
+          "p99_latency_us": 4145.152,
+          "direct": true
+        },
+        "wall_seconds": 73.205133833
+      },
+      "fsync": {
+        "skipped": "fsync doesn't flush to disk on macOS"
+      },
+      "download": {
+        "mb_per_second": 416.04442732747265,
+        "bytes": 1000000000,
+        "seconds": 2.4035894589999884,
+        "streams": 4,
+        "requests": 20,
+        "errors": [],
+        "wall_seconds": 2.403641625000006
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 6,
+        "seconds": 14.425680208999978,
+        "github_download": {
+          "mb_per_second": 14.259044,
+          "bytes": 4780701,
+          "seconds": 0.335275,
+          "connect_seconds": 0.033656,
+          "ttfb_seconds": 0.243542
+        },
+        "cpu_accounting": {
+          "wall_seconds": 14.425683082999996
+        },
+        "wall_seconds": 15.043086125000002
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 5.463871002197266,
+        "restore_seconds": 14.973044157028198
+      },
+      "docker": {
+        "skipped": "no Docker on macOS runners"
+      }
+    },
+    "cpu_accounting": {
+      "wall_seconds": 103.041559458
+    },
+    "timing": {
+      "queue_seconds": 31.0,
+      "job_seconds": 140.0
+    }
+  },
+  {
+    "schema_version": 1,
+    "benchmark_version": 6,
+    "spec": {
+      "provider": "warpbuild",
+      "name": "WarpBuild",
+      "label": "warp-macos-26-arm64-6x",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": 0.08,
+      "billing": {
+        "increment_seconds": 60
+      },
+      "enabled": true,
+      "notes": "Smallest macOS size.",
+      "pricing_source": "https://docs.warpbuild.com/ci/cloud-runners",
+      "rep": 3,
+      "slug": "warp-macos-26-arm64-6x"
+    },
+    "github": {
+      "repository": "lockyer-labs/runnersbench",
+      "run_id": "46535601969",
+      "run_attempt": "1",
+      "sha": "27f76c038676555a77aa4e0b9107800efab5ed20"
+    },
+    "started_at": "2026-11-30T23:20:37.746091+00:00",
+    "finished_at": "2026-11-30T23:22:26.406704+00:00",
+    "system": {
+      "cpu": {
+        "model": "Apple M5 Pro (Virtual)",
+        "vendor": "Apple",
+        "arch": "arm64",
+        "logical_cpus": 6,
+        "available_cpus": 6,
+        "threads_per_core": null,
+        "sockets": null,
+        "max_mhz": null,
+        "l3_cache": null,
+        "hypervisor": null,
+        "flags": null,
+        "cgroup_cpu_max": null,
+        "lscpu": {}
+      },
+      "memory": {
+        "total_bytes": 23622320128,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/Users/runner/work/_temp",
+        "total_bytes": 423603732480,
+        "free_bytes": 107417636864,
+        "mount": null,
+        "devices": null
+      },
+      "os": {
+        "pretty_name": "macOS 26.6.2",
+        "kernel": "25.6.0",
+        "image_os": "macos26",
+        "image_version": "20261119.01"
+      },
+      "virtualization": "apple",
+      "virtualization_layers": {
+        "vm": "apple",
+        "container": null
+      },
+      "dmi": {
+        "product_name": "VirtualMac2,1"
+      },
+      "network": {
+        "ip": "207.186.192.54",
+        "city": "Las Vegas",
+        "region": "Nevada",
+        "country": "US",
+        "loc": "36.1750,-115.1372",
+        "org": "AS395337 MacStadium, Inc."
+      },
+      "runner": {
+        "name": "warp-6x-arm64-wvob5trwjzmzm7an",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": null,
+        "gcc": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "python": "3.12.16"
+      },
+      "wall_seconds": 1.1658334589999981
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "brew",
+        "seconds": 4.337164332999997,
+        "wall_seconds": 4.337168750000004
+      },
+      "cpu_single": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "cpu_multi": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "memory": {
+        "threads": 6,
+        "buffer": "256M",
+        "mib_per_second": 148990.75,
+        "wall_seconds": 7.153056875000004
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 4209.960647,
+          "iops": 4013.864818,
+          "p99_latency_us": 16318.464,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 7143.275471,
+          "iops": 6811.358486,
+          "p99_latency_us": 4112.384,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 57.142517,
+          "iops": 13949.743385,
+          "p99_latency_us": 3129.344,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 35.506766,
+          "iops": 8667.644314,
+          "p99_latency_us": 4685.824,
+          "direct": true
+        },
+        "wall_seconds": 73.412875625
+      },
+      "fsync": {
+        "skipped": "fsync doesn't flush to disk on macOS"
+      },
+      "download": {
+        "mb_per_second": 154.77549638501793,
+        "bytes": 1000000000,
+        "seconds": 6.460971040999993,
+        "streams": 4,
+        "requests": 20,
+        "errors": [],
+        "wall_seconds": 6.461060500000002
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 6,
+        "seconds": 14.834407583,
+        "github_download": {
+          "mb_per_second": 4.780657,
+          "bytes": 4780701,
+          "seconds": 1.000009,
+          "connect_seconds": 0.044752,
+          "ttfb_seconds": 0.368354
+        },
+        "cpu_accounting": {
+          "wall_seconds": 14.834410625000004
+        },
+        "wall_seconds": 16.129658500000005
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 0.9422810077667236,
+        "error": "cache-hit='', restored 0 bytes"
+      },
+      "docker": {
+        "skipped": "no Docker on macOS runners"
+      }
+    },
+    "cpu_accounting": {
+      "wall_seconds": 108.66048362499998
+    },
+    "timing": {
+      "queue_seconds": 32.0,
+      "job_seconds": 125.0
+    }
+  }
+]
