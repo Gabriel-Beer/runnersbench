@@ -40,6 +40,7 @@ spread.
 | ![](https://img.shields.io/badge/-%20-2f4b7c?style=flat-square) | Luxor | ✓ |  | ✓ | [SOC 2 in progress](https://luxor.ai/company/security) |
 | ![](https://img.shields.io/badge/-%20-5f3dc4?style=flat-square) | Monk CI | ✓ |  |  | [SOC 2 Type I · ISO 27001](https://monkci.com/docs/faq) |
 | ![](https://img.shields.io/badge/-%20-d6336c?style=flat-square) | Namespace | ✓ |  |  | [SOC 2 Type II](https://trust.namespace.so/) |
+| ![](https://img.shields.io/badge/-%20-087f5b?style=flat-square) | Run Cloud | ✓ |  |  | – |
 | ![](https://img.shields.io/badge/-%20-c2255c?style=flat-square) | RunJob | ✓ |  |  | – |
 | ![](https://img.shields.io/badge/-%20-e8590c?style=flat-square) | Runloft | ✓ |  |  | – |
 | ![](https://img.shields.io/badge/-%20-8f2d56?style=flat-square) | StarSling | ✓ |  |  | [SOC 2 in progress](https://docs.starsling.dev/security/compliance) |
