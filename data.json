@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-30T20:19:58.319823+00:00",
- "sample_count": 105,
+ "generated_at": "2026-11-30T20:23:48.937164+00:00",
+ "sample_count": 108,
  "benchmark_versions": [
   5
  ],
@@ -64,6 +64,10 @@
   {
    "run_id": "46504005402",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46504005402"
+  },
+  {
+   "run_id": "46504714458",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46504714458"
   }
  ],
  "metrics": [
@@ -1059,6 +1063,106 @@
    "sample_count": 3,
    "measured_at": "2026-11-28T04:53:39.981358+00:00",
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46109503016"
+  },
+  {
+   "provider": "bitrise",
+   "provider_name": "Bitrise",
+   "label": "bitrise-runner-macos-26",
+   "arch": "arm64",
+   "platform": "macos",
+   "price_per_minute": 0.03,
+   "billing": "per minute, rounded up",
+   "pricing_caveat": "Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate.",
+   "cpu_models": [
+    "Apple M5 Pro (Virtual)"
+   ],
+   "vcpus": 9,
+   "memory_gib": 27.0,
+   "disk_gb": 302,
+   "virtualization": "apple",
+   "location": "Chicago, US",
+   "coordinates": [
+    41.85,
+    -87.65
+   ],
+   "network": "AS36480 Bitrise",
+   "medians": {
+    "queue": 32.0,
+    "apt_install": 11.199940083999998,
+    "cpu_single": null,
+    "cpu_multi": null,
+    "memory": 32243.16,
+    "seq_read": 9895.909789,
+    "seq_write": 9805.20964,
+    "rand_read": 70759.616026,
+    "rand_write": 34333.577761,
+    "fsync": null,
+    "download": 479.1619648898884,
+    "cache_save": 8.12876296043396,
+    "cache_restore": 6.151695966720581,
+    "docker_cold": null,
+    "docker_cached": null,
+    "redis_build": 14.899560167000004,
+    "redis_cost": 0.029999999999999995
+   },
+   "ranges": {
+    "queue": [
+     30.0,
+     33.0
+    ],
+    "apt_install": [
+     8.973570499999994,
+     11.279293958000004
+    ],
+    "cpu_single": null,
+    "cpu_multi": null,
+    "memory": [
+     32129.08,
+     34487.94
+    ],
+    "seq_read": [
+     9425.651201,
+     10719.57686
+    ],
+    "seq_write": [
+     9439.280872,
+     11342.249682
+    ],
+    "rand_read": [
+     70350.443304,
+     96398.640091
+    ],
+    "rand_write": [
+     33549.296714,
+     50799.280048
+    ],
+    "fsync": null,
+    "download": [
+     368.59372024342844,
+     514.6164140568304
+    ],
+    "cache_save": [
+     6.908533096313477,
+     8.807781219482422
+    ],
+    "cache_restore": [
+     4.530678987503052,
+     7.365900993347168
+    ],
+    "docker_cold": null,
+    "docker_cached": null,
+    "redis_build": [
+     12.714677959,
+     15.094016708000026
+    ],
+    "redis_cost": [
+     0.029999999999999995,
+     0.029999999999999995
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-11-30T20:21:18.174597+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46504714458"
   },
   {
    "provider": "blacksmith",

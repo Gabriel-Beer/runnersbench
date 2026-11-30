@@ -1,6 +1,6 @@
 # Runner benchmark report
 
-Benchmark version 5. 105 samples from 15 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
+Benchmark version 5. 108 samples from 16 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
 
 ## Runners
 
@@ -14,6 +14,7 @@ Benchmark version 5. 105 samples from 15 workflow run(s). Benchmark values are m
 | ubicloud | `ubicloud-standard-4-arm` | Neoverse-N1 | 4 | 11.6 | 155 | – | Falkenstein, DE | AS24940 Hetzner Online GmbH | 3 |
 | warpbuild | `warp-ubuntu-2404-arm64-4x` | Neoverse-V2 | 4 | 15.3 | 155 | amazon | Ashburn, US | AS14618 Amazon.com, Inc. | 3 |
 | avrea | `avrea-macos-26-8-vcpu` | Apple M5 Max (Virtual) | 8 | 24.0 | 361 | apple | Helsinki, FI | AS209378 Inios Oy | 3 |
+| bitrise | `bitrise-runner-macos-26` | Apple M5 Pro (Virtual) | 9 | 27.0 | 302 | apple | Chicago, US | AS36480 Bitrise | 3 |
 | blacksmith | `blacksmith-6vcpu-macos-26` | Apple M5 Max (Virtual) | 6 | 24.0 | 438 | apple | San Jose, US | AS402960 MACWEB | 3 |
 | depot | `depot-macos-26` | Apple M4 (Virtual) | 8 | 20.0 | 424 | apple | Ashburn, US | AS14618 Amazon.com, Inc. | 3 |
 | github | `macos-26` | Apple M1 (Virtual) | 3 | 7.0 | 343 | apple | San Jose, US | AS8075 Microsoft Corporation | 3 |
@@ -54,6 +55,7 @@ Benchmark version 5. 105 samples from 15 workflow run(s). Benchmark values are m
 | ubicloud | `ubicloud-standard-4-arm` | 22.0 (20.0 to 26.0) | 21.0 (20.2 to 21.2) | 3,340 (3,335 to 3,341) | 13,260 (13,239 to 13,314) | 15,115 (15,098 to 15,153) | 1,035 (1,028 to 1,038) | 994 (986 to 1,000) | 99,644 (95,848 to 100,894) | 85,137 (84,164 to 88,165) | 3,965 (3,543 to 4,129) | 210 (169 to 214) | 10.9 (10.7 to 11.1) | 13.1 (12.5 to 13.5) | 37.3 (35.7 to 39.4) | 15.3 (15.3 to 15.5) | 64.9 (63.9 to 66.4) | $0.0050 |
 | warpbuild | `warp-ubuntu-2404-arm64-4x` | 6.0 (6.0 to 20.0) | 23.4 (20.2 to 26.2) | 3,334 (3,323 to 3,335) | 13,267 (13,265 to 13,276) | 26,636 (26,412 to 26,646) | 315 (315 to 315) | 315 (315 to 315) | 4,197 (4,197 to 4,198) | 4,198 (4,198 to 4,198) | 537 (518 to 538) | 681 (646 to 748) | 3.5 (3.2 to 3.9) | 4.7 (4.2 to 6.3) | 17.3 (17.1 to 19.0) | 9.3 (9.2 to 9.3) | 42.9 (41.4 to 43.3) | $0.0060 |
 | avrea | `avrea-macos-26-8-vcpu` | 26.0 (25.0 to 36.0) | 4.0 (4.0 to 4.1) | – | – | 34,384 (34,082 to 34,415) | 17,862 (17,807 to 18,043) | 17,914 (17,805 to 17,948) | 102,157 (101,955 to 102,991) | 62,841 (62,297 to 63,234) | – | 407 (221 to 416) | 3.4 (3.2 to 3.5) | 2.8 (2.7 to 2.8) | – | – | 13.5 (13.5 to 13.6) | $0.0187 |
+| bitrise | `bitrise-runner-macos-26` | 32.0 (30.0 to 33.0) | 11.2 (9.0 to 11.3) | – | – | 32,243 (32,129 to 34,488) | 9,896 (9,426 to 10,720) | 9,805 (9,439 to 11,342) | 70,760 (70,350 to 96,399) | 34,334 (33,549 to 50,799) | – | 479 (369 to 515) | 8.1 (6.9 to 8.8) | 6.2 (4.5 to 7.4) | – | – | 14.9 (12.7 to 15.1) | $0.0300\* |
 | blacksmith | `blacksmith-6vcpu-macos-26` | 22.0 (20.0 to 26.0) | 2.8 (2.6 to 2.9) | – | – | 31,646 (30,297 to 32,228) | 12,875 (12,095 to 13,028) | 4,491 (2,620 to 12,335) | 49,831 (48,032 to 60,578) | 25,721 (25,467 to 26,304) | – | 178 (143 to 213) | 2.6 (2.6 to 3.0) | 3.8 (3.6 to 4.0) | – | – | 15.0 (13.9 to 16.6) | $0.0800 |
 | depot | `depot-macos-26` | 6.0 (6.0 to 714) | 4.9 (4.9 to 5.1) | – | – | 33,454 (33,445 to 33,516) | 2,600 (2,584 to 2,621) | 1,312 (1,304 to 1,317) | 43,921 (43,749 to 44,586) | 21,781 (21,656 to 21,907) | – | 562 (547 to 563) | 4.0 (3.9 to 4.0) | 3.3 (3.2 to 3.4) | – | – | 15.4 (15.3 to 15.7) | $0.0213\* |
 | github | `macos-26` | 4.0 | 7.6 (7.5 to 8.5) | – | – | 21,817 (20,968 to 23,734) | 9,451 (8,554 to 11,019) | 7,326 (6,414 to 10,018) | 48,561 (39,773 to 58,068) | 25,076 (19,023 to 26,067) | – | 210 (171 to 249) | 12.6 (11.4 to 13.9) | 20.7 (14.9 to 20.8) | – | – | 32.2 (28.1 to 33.5) | $0.0620 |
@@ -86,6 +88,7 @@ Benchmark version 5. 105 samples from 15 workflow run(s). Benchmark values are m
 
 - `depot-ubuntu-24.04-arm-4`: Needs a plan: Developer is $20 a month with 2,000 minutes included.
 - `ubuntu-24.04-arm`: Free on public repos. This is GitHub's 4-core larger runner rate, which needs a GitHub Team ($4 per user a month) or Enterprise Cloud plan.
+- `bitrise-runner-macos-26`: Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate.
 - `depot-macos-26`: Needs a plan: Developer is $20 a month with 2,000 minutes included.
 - `bitrise-runner-linux-x64`: Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate.
 - `boat`: Needs a plan from $20 a month, which comes back as VM time. Job starts above the plan's included number cost $0.03-0.07 each.

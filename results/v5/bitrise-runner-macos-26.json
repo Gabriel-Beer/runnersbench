@@ -1,0 +1,530 @@
+[
+  {
+    "schema_version": 1,
+    "benchmark_version": 5,
+    "spec": {
+      "provider": "bitrise",
+      "name": "Bitrise",
+      "label": "bitrise-runner-macos-26",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": 0.03,
+      "billing": {
+        "increment_seconds": 60
+      },
+      "pricing_caveat": "Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate.",
+      "enabled": true,
+      "notes": "Bitrise Build Hub. A machine pool on macOS M4 Large (5 vCPU, 14 GB) with macOS 26; the label is the pool's name. Billing increment not stated; assumed per minute.",
+      "pricing_source": "https://bitrise.io/pricing",
+      "rep": 1,
+      "slug": "bitrise-runner-macos-26"
+    },
+    "github": {
+      "repository": "lockyer-labs/runnersbench",
+      "run_id": "46504714458",
+      "run_attempt": "1",
+      "sha": "a9226926bd43192dce50027d75a1cebe61e791e5"
+    },
+    "started_at": "2026-11-30T20:21:18.174597+00:00",
+    "finished_at": "2026-11-30T20:23:17.550794+00:00",
+    "system": {
+      "cpu": {
+        "model": "Apple M5 Pro (Virtual)",
+        "vendor": "Apple",
+        "arch": "arm64",
+        "logical_cpus": 9,
+        "available_cpus": 9,
+        "threads_per_core": null,
+        "sockets": null,
+        "max_mhz": null,
+        "l3_cache": null,
+        "hypervisor": null,
+        "flags": null,
+        "cgroup_cpu_max": null,
+        "lscpu": {}
+      },
+      "memory": {
+        "total_bytes": 28991029248,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/Users/vagrant/actions-runner/_work/_temp",
+        "total_bytes": 302270906368,
+        "free_bytes": 101773561856,
+        "mount": null,
+        "devices": null
+      },
+      "os": {
+        "pretty_name": "macOS 26.6.1",
+        "kernel": "25.6.0",
+        "image_os": null,
+        "image_version": null
+      },
+      "virtualization": "apple",
+      "virtualization_layers": {
+        "vm": "apple",
+        "container": null
+      },
+      "dmi": {
+        "product_name": "VirtualMac2,1"
+      },
+      "network": {
+        "ip": "74.122.202.247",
+        "city": "Chicago",
+        "region": "Illinois",
+        "country": "US",
+        "loc": "41.8500,-87.6500",
+        "org": "AS36480 Bitrise"
+      },
+      "runner": {
+        "name": "vm-pool-g2-mac-m5pro-9c-27g-0235f98-77e102eb-1987",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": null,
+        "gcc": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "python": "3.12.11"
+      },
+      "wall_seconds": 2.0070144580000004
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "brew",
+        "seconds": 11.199940083999998,
+        "wall_seconds": 11.199943957999992
+      },
+      "cpu_single": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "cpu_multi": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "memory": {
+        "mib_per_second": 32129.08,
+        "wall_seconds": 15.013684792000006
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 9805.20964,
+          "iops": 9349.976668,
+          "p99_latency_us": 2408.448,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 9895.909789,
+          "iops": 9436.475137,
+          "p99_latency_us": 2473.984,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 288.159511,
+          "iops": 70350.443304,
+          "p99_latency_us": 407.552,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 140.63443,
+          "iops": 34333.577761,
+          "p99_latency_us": 1335.296,
+          "direct": true
+        },
+        "wall_seconds": 72.967903833
+      },
+      "fsync": {
+        "skipped": "fsync doesn't flush to disk on macOS"
+      },
+      "download": {
+        "mb_per_second": 479.1619648898884,
+        "bytes": 1000000000,
+        "seconds": 2.0869769999999903,
+        "streams": 4,
+        "requests": 20,
+        "errors": [],
+        "wall_seconds": 2.0870947909999984
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 9,
+        "seconds": 15.094016708000026,
+        "github_download": {
+          "mb_per_second": 5.789981,
+          "bytes": 4780701,
+          "seconds": 0.825685,
+          "connect_seconds": 0.049369,
+          "ttfb_seconds": 0.206488
+        },
+        "cpu_accounting": {
+          "wall_seconds": 15.094020666999995
+        },
+        "wall_seconds": 16.09948137500001
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 8.12876296043396,
+        "restore_seconds": 6.151695966720581
+      },
+      "docker": {
+        "skipped": "no Docker on macOS runners"
+      }
+    },
+    "cpu_accounting": {
+      "wall_seconds": 119.3762615
+    },
+    "timing": {
+      "queue_seconds": 33.0,
+      "job_seconds": 158.0
+    }
+  },
+  {
+    "schema_version": 1,
+    "benchmark_version": 5,
+    "spec": {
+      "provider": "bitrise",
+      "name": "Bitrise",
+      "label": "bitrise-runner-macos-26",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": 0.03,
+      "billing": {
+        "increment_seconds": 60
+      },
+      "pricing_caveat": "Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate.",
+      "enabled": true,
+      "notes": "Bitrise Build Hub. A machine pool on macOS M4 Large (5 vCPU, 14 GB) with macOS 26; the label is the pool's name. Billing increment not stated; assumed per minute.",
+      "pricing_source": "https://bitrise.io/pricing",
+      "rep": 2,
+      "slug": "bitrise-runner-macos-26"
+    },
+    "github": {
+      "repository": "lockyer-labs/runnersbench",
+      "run_id": "46504714458",
+      "run_attempt": "1",
+      "sha": "a9226926bd43192dce50027d75a1cebe61e791e5"
+    },
+    "started_at": "2026-11-30T20:21:16.651280+00:00",
+    "finished_at": "2026-11-30T20:23:16.615632+00:00",
+    "system": {
+      "cpu": {
+        "model": "Apple M5 Pro (Virtual)",
+        "vendor": "Apple",
+        "arch": "arm64",
+        "logical_cpus": 9,
+        "available_cpus": 9,
+        "threads_per_core": null,
+        "sockets": null,
+        "max_mhz": null,
+        "l3_cache": null,
+        "hypervisor": null,
+        "flags": null,
+        "cgroup_cpu_max": null,
+        "lscpu": {}
+      },
+      "memory": {
+        "total_bytes": 28991029248,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/Users/vagrant/actions-runner/_work/_temp",
+        "total_bytes": 302270906368,
+        "free_bytes": 101762928640,
+        "mount": null,
+        "devices": null
+      },
+      "os": {
+        "pretty_name": "macOS 26.6.1",
+        "kernel": "25.6.0",
+        "image_os": null,
+        "image_version": null
+      },
+      "virtualization": "apple",
+      "virtualization_layers": {
+        "vm": "apple",
+        "container": null
+      },
+      "dmi": {
+        "product_name": "VirtualMac2,1"
+      },
+      "network": {
+        "ip": "74.122.202.247",
+        "city": "Chicago",
+        "region": "Illinois",
+        "country": "US",
+        "loc": "41.8500,-87.6500",
+        "org": "AS36480 Bitrise"
+      },
+      "runner": {
+        "name": "vm-pool-g2-mac-m5pro-9c-27g-9a4d688-77e102eb-1987",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": null,
+        "gcc": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "python": "3.12.11"
+      },
+      "wall_seconds": 2.2248929169999982
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "brew",
+        "seconds": 11.279293958000004,
+        "wall_seconds": 11.279311458000002
+      },
+      "cpu_single": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "cpu_multi": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "memory": {
+        "mib_per_second": 32243.16,
+        "wall_seconds": 15.013562042000004
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 9439.280872,
+          "iops": 9000.999867,
+          "p99_latency_us": 2539.52,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 9425.651201,
+          "iops": 8988.0016,
+          "p99_latency_us": 2637.824,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 289.835482,
+          "iops": 70759.616026,
+          "p99_latency_us": 387.072,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 137.422015,
+          "iops": 33549.296714,
+          "p99_latency_us": 1368.064,
+          "direct": true
+        },
+        "wall_seconds": 72.646491459
+      },
+      "fsync": {
+        "skipped": "fsync doesn't flush to disk on macOS"
+      },
+      "download": {
+        "mb_per_second": 368.59372024342844,
+        "bytes": 1000000000,
+        "seconds": 2.713014208000004,
+        "streams": 4,
+        "requests": 20,
+        "errors": [],
+        "wall_seconds": 2.713210707999991
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 9,
+        "seconds": 14.899560167000004,
+        "github_download": {
+          "mb_per_second": 4.945361,
+          "bytes": 4780701,
+          "seconds": 0.966704,
+          "connect_seconds": 0.057614,
+          "ttfb_seconds": 0.310979
+        },
+        "cpu_accounting": {
+          "wall_seconds": 14.899563457999989
+        },
+        "wall_seconds": 16.084340959000002
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 8.807781219482422,
+        "restore_seconds": 7.365900993347168
+      },
+      "docker": {
+        "skipped": "no Docker on macOS runners"
+      }
+    },
+    "cpu_accounting": {
+      "wall_seconds": 119.962867875
+    },
+    "timing": {
+      "queue_seconds": 32.0,
+      "job_seconds": 158.0
+    }
+  },
+  {
+    "schema_version": 1,
+    "benchmark_version": 5,
+    "spec": {
+      "provider": "bitrise",
+      "name": "Bitrise",
+      "label": "bitrise-runner-macos-26",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": 0.03,
+      "billing": {
+        "increment_seconds": 60
+      },
+      "pricing_caveat": "Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate.",
+      "enabled": true,
+      "notes": "Bitrise Build Hub. A machine pool on macOS M4 Large (5 vCPU, 14 GB) with macOS 26; the label is the pool's name. Billing increment not stated; assumed per minute.",
+      "pricing_source": "https://bitrise.io/pricing",
+      "rep": 3,
+      "slug": "bitrise-runner-macos-26"
+    },
+    "github": {
+      "repository": "lockyer-labs/runnersbench",
+      "run_id": "46504714458",
+      "run_attempt": "1",
+      "sha": "a9226926bd43192dce50027d75a1cebe61e791e5"
+    },
+    "started_at": "2026-11-30T20:21:11.436560+00:00",
+    "finished_at": "2026-11-30T20:23:05.637857+00:00",
+    "system": {
+      "cpu": {
+        "model": "Apple M5 Pro (Virtual)",
+        "vendor": "Apple",
+        "arch": "arm64",
+        "logical_cpus": 9,
+        "available_cpus": 9,
+        "threads_per_core": null,
+        "sockets": null,
+        "max_mhz": null,
+        "l3_cache": null,
+        "hypervisor": null,
+        "flags": null,
+        "cgroup_cpu_max": null,
+        "lscpu": {}
+      },
+      "memory": {
+        "total_bytes": 28991029248,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/Users/vagrant/actions-runner/_work/_temp",
+        "total_bytes": 302270906368,
+        "free_bytes": 101776277504,
+        "mount": null,
+        "devices": null
+      },
+      "os": {
+        "pretty_name": "macOS 26.6.1",
+        "kernel": "25.6.0",
+        "image_os": null,
+        "image_version": null
+      },
+      "virtualization": "apple",
+      "virtualization_layers": {
+        "vm": "apple",
+        "container": null
+      },
+      "dmi": {
+        "product_name": "VirtualMac2,1"
+      },
+      "network": {
+        "ip": "74.122.201.249",
+        "city": "Ashburn",
+        "region": "Virginia",
+        "country": "US",
+        "loc": "39.0437,-77.4875",
+        "org": "AS36480 Bitrise"
+      },
+      "runner": {
+        "name": "vm-pool-g2-mac-m5pro-9c-27g-0a23310-77e102eb-1987",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": null,
+        "gcc": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "python": "3.12.11"
+      },
+      "wall_seconds": 1.6571735830000023
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "brew",
+        "seconds": 8.973570499999994,
+        "wall_seconds": 8.973575167
+      },
+      "cpu_single": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "cpu_multi": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "memory": {
+        "mib_per_second": 34487.94,
+        "wall_seconds": 15.002782332999999
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 11342.249682,
+          "iops": 10815.812279,
+          "p99_latency_us": 1908.736,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 10719.57686,
+          "iops": 10221.985201,
+          "p99_latency_us": 2179.072,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 394.849922,
+          "iops": 96398.640091,
+          "p99_latency_us": 268.288,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 208.077946,
+          "iops": 50799.280048,
+          "p99_latency_us": 700.416,
+          "direct": true
+        },
+        "wall_seconds": 72.86196825
+      },
+      "fsync": {
+        "skipped": "fsync doesn't flush to disk on macOS"
+      },
+      "download": {
+        "mb_per_second": 514.6164140568304,
+        "bytes": 1000000000,
+        "seconds": 1.9431949169999996,
+        "streams": 4,
+        "requests": 20,
+        "errors": [],
+        "wall_seconds": 1.9432974579999893
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 9,
+        "seconds": 12.714677959,
+        "github_download": {
+          "mb_per_second": 5.896552,
+          "bytes": 4780701,
+          "seconds": 0.810762,
+          "connect_seconds": 0.009918,
+          "ttfb_seconds": 0.211507
+        },
+        "cpu_accounting": {
+          "wall_seconds": 12.714684000000005
+        },
+        "wall_seconds": 13.737332209000016
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 6.908533096313477,
+        "restore_seconds": 4.530678987503052
+      },
+      "docker": {
+        "skipped": "no Docker on macOS runners"
+      }
+    },
+    "cpu_accounting": {
+      "wall_seconds": 114.177019625
+    },
+    "timing": {
+      "queue_seconds": 30.0,
+      "job_seconds": 147.0
+    }
+  }
+]
