@@ -1,6 +1,6 @@
 # Runner benchmark report
 
-Benchmark version 5. 102 samples from 14 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
+Benchmark version 5. 105 samples from 15 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
 
 ## Runners
 
@@ -21,6 +21,7 @@ Benchmark version 5. 102 samples from 14 workflow run(s). Benchmark values are m
 | luxor | `luxor-macos-26-small` | Apple M4 Pro (Virtual) | 4 | 8.0 | 449 | apple | Seattle, US | AS19538 Luxor | 3 |
 | warpbuild | `warp-macos-26-arm64-6x` | Apple M5 Pro (Virtual) | 6 | 22.0 | 424 | apple | Las Vegas, US | AS395337 MacStadium, Inc. | 3 |
 | avrea | `avrea-ubuntu-24.04-4-vcpu` | AMD EPYC 4585PX 16-Core Processor | 4 | 14.7 | 156 | kvm | Roubaix, FR | AS16276 OVH SAS | 3 |
+| bitrise | `bitrise-runner-linux-x64` | AMD EPYC-Genoa Processor | 4 | 15.6 | 155 | kvm | Amsterdam, NL | AS36480 Bitrise | 3 |
 | blacksmith | `blacksmith-4vcpu-ubuntu-2404` | AMD EPYC | 4 | 15.4 | 161 | kvm | Phoenix, US | AS20454 SECURED SERVERS LLC | 3 |
 | boat | `boat` | AMD EPYC 4585PX 16-Core Processor | 4 | 7.8 | 84 | kvm | Strasbourg, FR | AS16276 OVH SAS | 3 |
 | buildkite | `buildkite-linux-amd64-4x16` | AMD EPYC | 4 | 15.7 | 101 | kvm + container | Ashburn, US | AS401483 Namespace Labs | 3 |
@@ -45,7 +46,7 @@ Benchmark version 5. 102 samples from 14 workflow run(s). Benchmark values are m
 
 | Provider | Label | Queue (s) | Package install (s) | CPU 1 thread (events/s) | CPU all threads (events/s) | Memory (MiB/s) | Seq read (MB/s) | Seq write (MB/s) | 4k rand read (IOPS) | 4k rand write (IOPS) | fsync writes (/s) | Download (MB/s) | Cache save 1 GB (s) | Cache restore 1 GB (s) | Docker build, no cache (s) | Docker build, cached (s) | Redis build (s) | $ per Redis build |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| avrea | `avrea-ubuntu-24.04-arm-4-vcpu` | 14.0 (13.0 to 15.0) | 4.0 (3.9 to 4.1) | **13,494 (13,484 to 13,522)** | **50,072 (49,003 to 50,179)** | **54,601 (54,599 to 54,615)** | **32,043 (31,435 to 33,516)** | **26,871 (25,775 to 26,918)** | 99,126 (85,697 to 100,594) | 111,889 (111,776 to 111,914) | 4,136 (3,976 to 4,237) | 327 (301 to 333) | 3.2 (2.9 to 3.2) | 2.5 (2.3 to 2.7) | 8.8 (8.8 to 10.7) | 5.0 (5.0 to 5.1) | 19.2 (19.1 to 19.2) | $0.0080 |
+| avrea | `avrea-ubuntu-24.04-arm-4-vcpu` | 14.0 (13.0 to 15.0) | 4.0 (3.9 to 4.1) | **13,494 (13,484 to 13,522)** | **50,072 (49,003 to 50,179)** | **54,601 (54,599 to 54,615)** | 32,043 (31,435 to 33,516) | **26,871 (25,775 to 26,918)** | 99,126 (85,697 to 100,594) | 111,889 (111,776 to 111,914) | 4,136 (3,976 to 4,237) | 327 (301 to 333) | 3.2 (2.9 to 3.2) | 2.5 (2.3 to 2.7) | 8.8 (8.8 to 10.7) | 5.0 (5.0 to 5.1) | 19.2 (19.1 to 19.2) | $0.0080 |
 | blacksmith | `blacksmith-4vcpu-ubuntu-2404-arm` | 10.0 (10.0 to 11.0) | 13.8 (10.8 to 14.1) | 931 (930 to 932) | 3,658 (3,658 to 3,669) | 26,337 (26,294 to 26,367) | 1,746 (1,600 to 1,835) | 893 (765 to 1,031) | 247,450 (243,199 to 248,463) | 96,651 (96,278 to 100,106) | 11,784 (11,643 to 12,128) | 299 (212 to 314) | 4.6 (4.3 to 4.8) | 4.9 (4.4 to 5.1) | 14.0 (13.5 to 16.2) | 7.3 (7.0 to 7.4) | 49.6 (48.6 to 49.9) | $0.0050 |
 | depot | `depot-ubuntu-24.04-arm-4` | **1.0 (1.0 to 2.0)** | 8.2 (5.1 to 8.4) | 3,335 (3,318 to 3,359) | 13,160 (13,137 to 13,164) | 26,564 (26,476 to 26,608) | 7,852 (7,570 to 8,130) | 11,804 (11,803 to 12,166) | 295,891 (295,407 to 301,336) | 300,886 (293,976 to 303,990) | 72,010 (70,810 to 73,478) | 488 (455 to 515) | 4.3 (3.7 to 4.9) | 2.6 (2.5 to 3.3) | 17.6 (17.6 to 18.0) | 3.9 (3.7 to 4.9) | 39.7 (39.6 to 40.2) | $0.0080 ($0.0080 to $0.0082)\* |
 | flamewill | `flamewill-4vcpu-16gb-ubuntu-2404` | 39.0 (39.0 to 43.0) | 16.2 (14.0 to 18.8) | 3,016 (3,014 to 3,332) | 11,992 (11,991 to 13,296) | 20,465 (20,427 to 26,417) | 315 (315 to 472) | 151 (151 to 226) | 69,697 (67,092 to 69,710) | 33,539 (33,539 to 33,545) | 8,262 (8,075 to 20,551) | 689 (224 to 737) | 9.2 (4.0 to 9.3) | 4.9 (4.0 to 5.0) | 9.3 (9.2 to 9.6) | 4.8 (4.8 to 5.1) | 54.0 (39.2 to 56.0) | $0.0022 |
@@ -60,6 +61,7 @@ Benchmark version 5. 102 samples from 14 workflow run(s). Benchmark values are m
 | luxor | `luxor-macos-26-small` | 28.0 (27.0 to 30.0) | 5.5 (5.3 to 5.6) | – | – | 30,354 (30,321 to 33,799) | 13,646 (12,779 to 16,989) | 11,515 (10,795 to 14,684) | 97,272 (96,487 to 133,409) | 58,829 (57,674 to 77,134) | – | 252 (95.8 to 292) | 3.8 (3.8 to 4.1) | 2.8 (2.5 to 3.0) | – | – | 21.1 (18.2 to 21.6) | $0.0293 ($0.0253 to $0.0293) |
 | warpbuild | `warp-macos-26-arm64-6x` | 27.0 | 4.1 (4.1 to 4.2) | – | – | 32,777 (32,677 to 33,066) | 8,070 (7,894 to 8,184) | 7,423 (6,622 to 8,663) | 16,240 (16,036 to 16,288) | 9,023 (8,771 to 9,054) | – | 218 (196 to 270) | 4.7 (4.3 to 5.3) | 26.6 (25.3 to 28.1) | – | – | 14.2 (14.1 to 14.4) | $0.0800 |
 | avrea | `avrea-ubuntu-24.04-4-vcpu` | 8.0 (8.0 to 9.0) | 3.2 (2.9 to 3.3) | 6,757 (6,718 to 6,764) | 26,913 (26,865 to 26,914) | 42,267 (42,257 to 42,281) | 18,264 (15,837 to 19,055) | 10,367 (10,188 to 10,994) | 80,800 (80,456 to 213,814) | 183,136 (95,240 to 197,068) | 27,973 (25,883 to 29,707) | 570 (518 to 609) | 8.0 (7.9 to 8.4) | 2.8 (2.4 to 2.9) | 10.6 (10.5 to 10.8) | 4.8 (4.7 to 4.9) | 22.4 (22.3 to 22.5) | $0.0031 |
+| bitrise | `bitrise-runner-linux-x64` | 32.0 (30.0 to 32.0) | 10.0 (8.7 to 10.2) | 5,110 (5,008 to 5,126) | 10,678 (10,493 to 10,717) | 34,514 (32,999 to 34,577) | **41,731 (40,293 to 42,945)** | 4,277 (4,094 to 5,661) | 171,933 (149,656 to 184,860) | 157,800 (152,008 to 169,608) | 4,328 (3,163 to 6,259) | 183 (121 to 494) | 10.5 (8.0 to 11.2) | 5.8 (4.6 to 7.0) | 12.2 | – | 41.7 (41.2 to 44.4) | $0.0125\* |
 | blacksmith | `blacksmith-4vcpu-ubuntu-2404` | 7.0 (7.0 to 8.0) | 30.7 (11.6 to 37.6) | 6,639 (6,500 to 6,760) | 26,299 (25,071 to 26,377) | 41,155 (39,115 to 41,190) | 6,730 (6,548 to 12,774) | 1,963 (1,445 to 2,219) | 774,092 (745,618 to 816,420) | 396,957 (387,566 to 507,320) | 53,546 (45,874 to 59,848) | 468 (443 to 482) | 2.2 (2.1 to 2.2) | 2.1 (2.0 to 2.2) | **6.9 (6.6 to 7.3)** | 3.5 (3.3 to 3.7) | 25.3 (23.4 to 26.5) | $0.0080 |
 | boat | `boat` | 7.0 | 5.4 (5.1 to 6.0) | 6,423 (6,312 to 6,460) | 25,529 (25,298 to 25,645) | 39,253 (38,751 to 39,320) | 17,345 (16,453 to 19,722) | 8,128 (7,241 to 8,904) | 688,022 (584,554 to 711,957) | 299,970 (264,376 to 311,764) | 49,659 (42,762 to 50,510) | 282 (252 to 431) | 12.5 (10.3 to 59.8) | 1.9 (1.6 to 2.0) | 40.3 (34.5 to 42.0) | – | 24.5 (24.3 to 27.4) | $0.0003 ($0.0003 to $0.0003)\* |
 | buildkite | `buildkite-linux-amd64-4x16` | 5.2 (5.1 to 5.2) | 4.2 (2.9 to 4.7) | 6,958 (6,915 to 6,958) | 27,294 (26,946 to 27,481) | 42,602 (42,451 to 42,771) | 6,012 (5,920 to 6,096) | 3,463 (3,277 to 3,662) | 639,168 (636,946 to 641,761) | 570,057 (562,742 to 588,735) | 69,897 (67,628 to 72,349) | 643 (518 to 671) | 8.5 (7.8 to 11.9) | 10.0 (9.3 to 10.5) | – | – | 21.9 (21.8 to 22.3) | $0.0059 ($0.0059 to $0.0061)\* |
@@ -85,6 +87,7 @@ Benchmark version 5. 102 samples from 14 workflow run(s). Benchmark values are m
 - `depot-ubuntu-24.04-arm-4`: Needs a plan: Developer is $20 a month with 2,000 minutes included.
 - `ubuntu-24.04-arm`: Free on public repos. This is GitHub's 4-core larger runner rate, which needs a GitHub Team ($4 per user a month) or Enterprise Cloud plan.
 - `depot-macos-26`: Needs a plan: Developer is $20 a month with 2,000 minutes included.
+- `bitrise-runner-linux-x64`: Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate.
 - `boat`: Needs a plan from $20 a month, which comes back as VM time. Job starts above the plan's included number cost $0.03-0.07 each.
 - `buildkite-linux-amd64-4x16`: 4 vCPU hosted agents need the Pro plan, $30 per active user a month.
 - `depot-ubuntu-24.04-4`: Needs a plan: Developer is $20 a month with 2,000 minutes included.
@@ -101,3 +104,7 @@ Benchmark version 5. 102 samples from 14 workflow run(s). Benchmark values are m
 - `boat` docker: the cached build didn't reuse the npm ci layer
 - `homemade-small` docker: the cached build didn't reuse the npm ci layer
 - `homemade-small` docker: the cached build didn't reuse the npm ci layer
+- `bitrise-runner-linux-x64` docker: docker buildx build exited 1: ld /app/dist /usr/share/nginx/html
+- `bitrise-runner-linux-x64` cache: cache-hit='', restored 0 bytes
+- `bitrise-runner-linux-x64` docker: the cached build didn't reuse the npm ci layer
+- `bitrise-runner-linux-x64` docker: docker buildx build exited 1: ld /app/dist /usr/share/nginx/html

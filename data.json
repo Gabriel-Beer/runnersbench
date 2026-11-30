@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-30T18:47:18.374929+00:00",
- "sample_count": 102,
+ "generated_at": "2026-11-30T20:19:58.319823+00:00",
+ "sample_count": 105,
  "benchmark_versions": [
   5
  ],
@@ -60,6 +60,10 @@
   {
    "run_id": "46486990136",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46486990136"
+  },
+  {
+   "run_id": "46504005402",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46504005402"
   }
  ],
  "metrics": [
@@ -1770,6 +1774,115 @@
    "sample_count": 3,
    "measured_at": "2026-11-28T04:52:45.485854+00:00",
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46109503016"
+  },
+  {
+   "provider": "bitrise",
+   "provider_name": "Bitrise",
+   "label": "bitrise-runner-linux-x64",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.0125,
+   "billing": "per minute, rounded up",
+   "pricing_caveat": "Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate.",
+   "cpu_models": [
+    "AMD EPYC-Genoa Processor"
+   ],
+   "vcpus": 4,
+   "memory_gib": 15.6,
+   "disk_gb": 155,
+   "virtualization": "kvm",
+   "location": "Amsterdam, NL",
+   "coordinates": [
+    52.374,
+    4.8897
+   ],
+   "network": "AS36480 Bitrise",
+   "medians": {
+    "queue": 32.0,
+    "apt_install": 9.985654984999996,
+    "cpu_single": 5109.52,
+    "cpu_multi": 10677.57,
+    "memory": 34513.52,
+    "seq_read": 41730.962166,
+    "seq_write": 4276.619242,
+    "rand_read": 171933.271115,
+    "rand_write": 157800.479968,
+    "fsync": 4328.267173,
+    "download": 183.47298478033727,
+    "cache_save": 10.532113313674927,
+    "cache_restore": 5.825397968292236,
+    "docker_cold": 12.151612160000006,
+    "docker_cached": null,
+    "redis_build": 41.6954217,
+    "redis_cost": 0.0125
+   },
+   "ranges": {
+    "queue": [
+     30.0,
+     32.0
+    ],
+    "apt_install": [
+     8.745073042000001,
+     10.195093359000005
+    ],
+    "cpu_single": [
+     5008.37,
+     5126.1
+    ],
+    "cpu_multi": [
+     10493.31,
+     10717.32
+    ],
+    "memory": [
+     32998.68,
+     34577.09
+    ],
+    "seq_read": [
+     40293.320502,
+     42944.922528
+    ],
+    "seq_write": [
+     4094.100215,
+     5661.317946
+    ],
+    "rand_read": [
+     149656.356243,
+     184860.075995
+    ],
+    "rand_write": [
+     152007.732818,
+     169608.359443
+    ],
+    "fsync": [
+     3162.783722,
+     6259.274073
+    ],
+    "download": [
+     121.30180590080782,
+     494.0271111970771
+    ],
+    "cache_save": [
+     8.007321119308472,
+     11.166770219802856
+    ],
+    "cache_restore": [
+     4.647756338119507,
+     7.003039598464966
+    ],
+    "docker_cold": null,
+    "docker_cached": null,
+    "redis_build": [
+     41.20634329000001,
+     44.41904667
+    ],
+    "redis_cost": [
+     0.0125,
+     0.0125
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-11-30T20:16:21.812855+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46504005402"
   },
   {
    "provider": "blacksmith",
@@ -3941,6 +4054,7 @@
  ],
  "colors": {
   "avrea": "#4269d0",
+  "bitrise": "#492f5c",
   "blacksmith": "#efb118",
   "boat": "#ff725c",
   "buildkite": "#6cc5b0",
@@ -3998,6 +4112,30 @@
    "run_id": "46110496206",
    "benchmark": "docker",
    "error": "the cached build didn't reuse the npm ci layer"
+  },
+  {
+   "label": "bitrise-runner-linux-x64",
+   "run_id": "46504005402",
+   "benchmark": "docker",
+   "error": "docker buildx build exited 1: ld /app/dist /usr/share/nginx/html"
+  },
+  {
+   "label": "bitrise-runner-linux-x64",
+   "run_id": "46504005402",
+   "benchmark": "cache",
+   "error": "cache-hit='', restored 0 bytes"
+  },
+  {
+   "label": "bitrise-runner-linux-x64",
+   "run_id": "46504005402",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the npm ci layer"
+  },
+  {
+   "label": "bitrise-runner-linux-x64",
+   "run_id": "46504005402",
+   "benchmark": "docker",
+   "error": "docker buildx build exited 1: ld /app/dist /usr/share/nginx/html"
   }
  ],
  "compliance": {
@@ -4005,6 +4143,10 @@
    "soc2": "Type II",
    "iso27001": true,
    "source": "https://avrea.com/trust-security"
+  },
+  "bitrise": {
+   "soc2": "Type II",
+   "source": "https://bitrise.io/security"
   },
   "blacksmith": {
    "soc2": "Type II",
