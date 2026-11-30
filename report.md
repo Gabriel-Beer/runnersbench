@@ -1,6 +1,6 @@
 # Runner benchmark report
 
-Benchmark version 5. 96 samples from 10 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
+Benchmark version 5. 99 samples from 11 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
 
 ## Runners
 
@@ -34,6 +34,7 @@ Benchmark version 5. 96 samples from 10 workflow run(s). Benchmark values are me
 | luxor | `luxor-ubuntu-medium-4c-8g` | AMD Ryzen 9 9950X 16-Core Processor | 4 | 7.8 | 156 | kvm | Seattle, US | AS19538 Luxor | 3 |
 | monkci | `monkci-ubuntu-24.04-4` | AMD EPYC 9B45 | 4 | 14.6 | 144 | google | North Charleston, US | AS396982 Google LLC | 3 |
 | namespace | `nscloud-ubuntu-24.04-amd64-4x8` | AMD EPYC | 4 | 7.8 | 68 | kvm + container | Ashburn, US | AS401483 Namespace Labs | 3 |
+| runjob | `puzl-ubuntu-24.04` | AMD EPYC 7502 32-Core Processor | 12 | 30.7 | 158 | kvm | Tallinn, EE | AS57063 GPU Computing OU | 3 |
 | runloft | `runloft-ubuntu-24.04-4cpu` | AMD EPYC | 4 | 12.0 | 19 | – | Wheaton, US | AS13335 Cloudflare, Inc. | 3 |
 | starsling | `starsling-ubuntu-24.04` | AMD EPYC 9655P 96-Core Processor | 5 | 15.1 | 541 | kvm | Ashburn, US | AS398465 Rackdog, LLC | 3 |
 | ubicloud | `ubicloud-standard-4` | AMD Ryzen 9 7950X3D 16-Core Processor | 4 | 15.6 | 155 | kvm | Falkenstein, DE | AS24940 Hetzner Online GmbH | 3 |
@@ -71,6 +72,7 @@ Benchmark version 5. 96 samples from 10 workflow run(s). Benchmark values are me
 | luxor | `luxor-ubuntu-medium-4c-8g` | 9.0 (7.0 to 9.0) | 5.0 (5.0 to 5.1) | 6,876 (6,870 to 6,979) | 26,772 (26,743 to 27,159) | 42,663 (42,580 to 43,213) | 17,547 (17,056 to 19,457) | 14,139 (9,404 to 15,255) | 99,353 (81,196 to 126,150) | 127,463 (124,169 to 131,011) | 25,669 (23,708 to 26,710) | 115 (96.0 to 616) | 4.0 (3.9 to 4.4) | **1.5 (1.4 to 1.5)** | 10.7 (10.6 to 10.7) | 5.1 (5.0 to 5.1) | 23.6 (23.3 to 23.8) | $0.0032 |
 | monkci | `monkci-ubuntu-24.04-4` | 9.0 | 10.4 (9.7 to 11.4) | 5,109 (5,098 to 5,111) | 10,681 (10,662 to 10,699) | 31,620 (31,562 to 31,717) | 367 (367 to 367) | 367 (365 to 367) | 3,830 (3,825 to 3,834) | 3,827 (3,826 to 3,835) | 829 (784 to 920) | 611 (426 to 625) | 27.9 (25.7 to 28.7) | 11.0 (11.0 to 12.2) | 19.4 (17.3 to 20.9) | 9.5 (9.5 to 10.5) | 41.0 (40.6 to 42.8) | $0.0080\* |
 | namespace | `nscloud-ubuntu-24.04-amd64-4x8` | 7.0 (6.0 to 7.0) | 3.4 (3.4 to 5.2) | 6,749 (6,741 to 6,863) | 25,230 (25,149 to 27,067) | 40,996 (40,701 to 42,307) | 4,366 (4,233 to 5,924) | 2,580 (2,380 to 4,436) | 662,024 (642,840 to 684,483) | 392,385 (377,979 to 518,156) | 56,677 (54,249 to 70,029) | **806 (691 to 924)** | 3.3 (2.9 to 3.5) | 4.0 (3.6 to 4.5) | 9.6 (9.6 to 9.7) | 5.6 (5.5 to 6.5) | 25.8 (22.8 to 25.8) | $0.0040 |
+| runjob | `puzl-ubuntu-24.04` | 12.0 | 24.4 (22.2 to 24.7) | 1,224 (1,218 to 1,225) | 14,634 (14,579 to 14,679) | 15,544 (15,402 to 15,558) | 12,964 (11,371 to 14,224) | 4,313 (4,136 to 5,252) | 170,235 (115,944 to 180,325) | 147,568 (98,223 to 152,598) | 5,934 (5,065 to 6,098) | 46.1 (45.7 to 46.7) | 8.1 (7.5 to 10.6) | 22.1 (18.1 to 25.1) | 49.1 (47.6 to 58.3) | 20.2 (16.9 to 20.5) | 27.6 (27.4 to 27.7) | – |
 | runloft | `runloft-ubuntu-24.04-4cpu` | 7.0 (6.0 to 7.0) | 8.3 (7.8 to 9.4) | 4,078 (4,051 to 4,124) | 15,969 (14,447 to 16,086) | 27,104 (24,881 to 27,150) | 1,243 (1,133 to 1,280) | 1,221 (1,103 to 1,484) | 53,079 (52,644 to 56,434) | 115,714 (108,946 to 119,783) | 3,403 (2,983 to 3,446) | 475 (445 to 477) | 8.9 (8.7 to 10.4) | 12.9 (10.3 to 13.1) | – | – | 47.2 (43.7 to 47.7) | $0.0048 ($0.0044 to $0.0048) |
 | starsling | `starsling-ubuntu-24.04` | 7.0 | 9.1 (8.6 to 9.2) | 5,377 (5,179 to 5,507) | 27,088 (25,924 to 27,707) | 33,461 (32,493 to 33,835) | 11,912 (11,547 to 20,317) | 7,317 (5,121 to 11,742) | 205,502 (138,824 to 216,261) | 190,089 (189,899 to 192,172) | 23,251 (19,659 to 26,147) | 558 (537 to 629) | 3.0 (3.0 to 3.2) | 7.1 (6.2 to 7.9) | 24.2 (21.2 to 24.7) | 9.9 (9.1 to 10.6) | 23.3 (23.1 to 26.4) | $0.0032 ($0.0032 to $0.0036) |
 | ubicloud | `ubicloud-standard-4` | 16.0 | 10.8 (8.4 to 11.1) | 5,855 (5,815 to 5,960) | 12,328 (12,327 to 12,558) | 41,536 (37,035 to 41,615) | 2,765 (2,520 to 3,296) | 1,214 (1,046 to 1,260) | 159,230 (157,819 to 160,755) | 123,405 (102,676 to 130,419) | 3,921 (2,282 to 5,266) | 205 (107 to 355) | 10.5 (9.3 to 10.6) | 14.8 (12.0 to 16.3) | 27.9 (26.4 to 28.6) | 10.1 (8.4 to 10.9) | 40.6 (38.3 to 43.8) | $0.0040 |
