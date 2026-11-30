@@ -227,6 +227,31 @@
       "pricing_source": "https://monkci.com/docs/pricing"
     },
     {
+      "provider": "blaze",
+      "name": "Blaze",
+      "label": "blaze/compute/ubuntu-22.04",
+      "arch": "arm64",
+      "price_per_minute": null,
+      "billing": {"increment_seconds": 60},
+      "pricing_caveat": "Flat rate, not per minute: each unit is one concurrent job with unlimited minutes. This runner uses 2 Linux units, from €29 each a month.",
+      "enabled": true,
+      "notes": "runblaze.dev. Ubuntu 22.04 (no 24.04 image), 4 vCPU, 12 GB, in a VM on an Apple M2 Mac. x86_64 is on request.",
+      "pricing_source": "https://runblaze.dev/pricing"
+    },
+    {
+      "provider": "blaze",
+      "name": "Blaze",
+      "label": "blaze/macos-26",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": null,
+      "billing": {"increment_seconds": 60},
+      "pricing_caveat": "Flat rate, not per minute: each unit is one concurrent job with unlimited minutes. This runner uses 1 macOS unit, from €125 a month.",
+      "enabled": true,
+      "notes": "runblaze.dev. macOS 26 with Xcode 26.2, 4 vCPU, 12 GB, Apple M2.",
+      "pricing_source": "https://runblaze.dev/docs/runners/hardware"
+    },
+    {
       "provider": "fasterci",
       "name": "FasterCI",
       "label": "fasterci-large",
