@@ -10,6 +10,7 @@
     "github": {"soc2": "Type II", "iso27001": true, "source": "https://docs.github.com/en/enterprise-cloud@latest/admin/overview/accessing-compliance-reports-for-your-enterprise"},
     "groundbox": {"note": "Says it has no SOC 2 report.", "source": "https://groundbox.dev/compare/blacksmith"},
     "luxor": {"soc2": "In progress", "note": "Its parent company, Luxor Technology, has a SOC 2 Type II report.", "source": "https://luxor.ai/company/security"},
+    "monkci": {"soc2": "Type I", "iso27001": true, "source": "https://monkci.com/docs/faq"},
     "namespace": {"soc2": "Type II", "source": "https://trust.namespace.so/"},
     "starsling": {"soc2": "In progress", "note": "ISO 27001 is also in progress.", "source": "https://docs.starsling.dev/security/compliance"},
     "ubicloud": {"soc2": "Type II", "source": "https://www.ubicloud.com/docs/security/overview"},
@@ -212,6 +213,18 @@
       "enabled": true,
       "notes": "runloft.dev. No Docker daemon. Ubuntu 24.04, 4 vCPU, 16 GB, a fresh microVM per job. arm64 and macOS are enabled per account on request.",
       "pricing_source": "https://runloft.dev/docs/machine-types/"
+    },
+    {
+      "provider": "monkci",
+      "name": "Monk CI",
+      "label": "monkci-ubuntu-24.04-4",
+      "arch": "x64",
+      "price_per_minute": 0.008,
+      "billing": {"increment_seconds": 60},
+      "pricing_caveat": "Needs a plan: Pro is $20 a month with 5,000 2-vCPU minutes included.",
+      "enabled": true,
+      "notes": "monkci.com. Ubuntu 24.04, 4 vCPU, a dedicated ephemeral VM per job on GCP. actions/cache is served from a co-located cache. Its Docker layer cache needs MonkCi-Inc/build-push-action, so the Docker builds use type=gha. Billing increment not stated; assumed per minute.",
+      "pricing_source": "https://monkci.com/docs/pricing"
     },
     {
       "provider": "fasterci",
