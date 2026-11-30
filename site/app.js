@@ -40,7 +40,7 @@ function rangeText(runner, metric) {
 }
 
 function compact(value, metric) {
-  if (value !== null && value !== undefined && metric.label.startsWith("$")) return (value * 100).toFixed(2);
+  if (value !== null && value !== undefined && metric.label.startsWith("$")) return `${(value * 100).toFixed(2)}¢`;
   if (value === null || value === undefined || Math.abs(value) < 10000) return fmt(value, metric);
   return Math.abs(value) < 100000 ? `${(value / 1000).toFixed(1)}k` : `${Math.round(value / 1000)}k`;
 }
@@ -187,7 +187,7 @@ function renderTables(data) {
       const label = el(
         "td",
         {},
-        el("button", { className: "sort", type: "button", title: `Sort runners by ${m.label}`, textContent: m.label.replace(/^\$ per (.*)/, "Cost per $1 (¢)") }),
+        el("button", { className: "sort", type: "button", title: `Sort runners by ${m.label}`, textContent: m.label.replace(/^\$ per (.*)/, "Cost per $1") }),
         hint(m),
         el("span", { className: "sort-order" }),
       );
