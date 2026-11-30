@@ -177,7 +177,7 @@ function renderTables(data) {
     [
       el("th", { className: "corner" }, el("button", { className: "sort", type: "button", title: "Restore the default order", textContent: "Metric" })),
       ...runners.map((r, i) => {
-        const th = el("th", { className: "provider", title: r.label, style: `border-top-color:${color(r.provider)}` }, el("span", { textContent: r.provider_name }));
+        const th = el("th", { className: "provider", title: r.label, style: `--provider:${color(r.provider)}` }, el("span", { textContent: r.provider_name }));
         th.dataset.col = r.label;
         th.dataset.index = i;
         return th;
