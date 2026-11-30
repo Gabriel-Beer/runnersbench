@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T11:53:25.624576+00:00",
+ "generated_at": "2026-11-30T18:47:18.374929+00:00",
  "sample_count": 102,
  "benchmark_versions": [
   5
@@ -56,6 +56,10 @@
   {
    "run_id": "46412891965",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46412891965"
+  },
+  {
+   "run_id": "46486990136",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46486990136"
   }
  ],
  "metrics": [
@@ -1375,70 +1379,73 @@
    ],
    "network": "AS7922 Comcast Cable Communications, LLC",
    "medians": {
-    "queue": 21.0,
-    "apt_install": 5.581664375000003,
+    "queue": 20.0,
+    "apt_install": 5.558654083,
     "cpu_single": null,
     "cpu_multi": null,
-    "memory": 36260.8,
-    "seq_read": 14671.466823,
-    "seq_write": 12685.525796,
-    "rand_read": 113256.982868,
-    "rand_write": 60213.319112,
+    "memory": 36178.76,
+    "seq_read": 13862.718545,
+    "seq_write": 12428.641802,
+    "rand_read": 113277.181521,
+    "rand_write": 57985.400973,
     "fsync": null,
-    "download": 36.10265497694346,
-    "cache_save": 1.3247487545013428,
-    "cache_restore": null,
+    "download": 40.18510564481775,
+    "cache_save": 4.672230243682861,
+    "cache_restore": 2.751286029815674,
     "docker_cold": null,
     "docker_cached": null,
-    "redis_build": 12.115316041,
+    "redis_build": 12.11179287500002,
     "redis_cost": 0.010833333333333334
    },
    "ranges": {
     "queue": [
      20.0,
-     198.0
+     192.0
     ],
     "apt_install": [
-     5.453533874999998,
-     5.646583750000005
+     5.188938042000004,
+     7.0408389589999985
     ],
     "cpu_single": null,
     "cpu_multi": null,
     "memory": [
-     36248.84,
-     36298.94
+     36166.01,
+     36278.72
     ],
     "seq_read": [
-     14381.449462,
-     15019.080972
+     13546.908507,
+     13951.911464
     ],
     "seq_write": [
-     12260.622709,
-     13776.762523
+     11702.656179,
+     13391.589804
     ],
     "rand_read": [
-     112879.074728,
-     114099.726685
+     112680.221319,
+     113322.778481
     ],
     "rand_write": [
-     50942.603826,
-     61571.628558
+     44268.848743,
+     58668.955403
     ],
     "fsync": null,
     "download": [
-     32.7595280977929,
-     62.70744584659308
+     22.94979952701497,
+     60.763608953419336
     ],
     "cache_save": [
-     1.322329044342041,
-     1.3528602123260498
+     4.571306943893433,
+     4.761243104934692
     ],
-    "cache_restore": null,
+    "cache_restore": [
+     2.7038979530334473,
+     2.95271897315979
+    ],
     "docker_cold": null,
     "docker_cached": null,
     "redis_build": [
-     11.961921082999993,
-     12.283487665999985
+     11.949631124999996,
+     12.481263708
     ],
     "redis_cost": [
      0.010000000000000002,
@@ -1446,8 +1453,8 @@
     ]
    },
    "sample_count": 3,
-   "measured_at": "2026-11-28T04:55:58.478261+00:00",
-   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46109503016"
+   "measured_at": "2026-11-30T18:44:53.540198+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46486990136"
   },
   {
    "provider": "luxor",
@@ -2586,94 +2593,97 @@
    ],
    "network": "AS16276 OVH SAS",
    "medians": {
-    "queue": 5.0,
-    "apt_install": 3.1138320660000005,
-    "cpu_single": 6888.76,
-    "cpu_multi": 26217.1,
-    "memory": 42056.88,
-    "seq_read": 2179.815493,
-    "seq_write": 1897.599641,
-    "rand_read": 354938.670755,
-    "rand_write": 359944.603693,
-    "fsync": 52118.388161,
-    "download": 55.972523499781424,
-    "cache_save": 2.0907845497131348,
-    "cache_restore": 1.5436692237854004,
-    "docker_cold": 6.377031834499999,
-    "docker_cached": null,
-    "redis_build": 27.597390840000003,
-    "redis_cost": 0.0028
+    "queue": 6.0,
+    "apt_install": 2.226981081,
+    "cpu_single": 6887.11,
+    "cpu_multi": 26796.8,
+    "memory": 42190.07,
+    "seq_read": 6168.970185,
+    "seq_write": 1569.247741,
+    "rand_read": 419353.509766,
+    "rand_write": 383525.231651,
+    "fsync": 60909.709029,
+    "download": 60.58278799143712,
+    "cache_save": 1.7933824062347412,
+    "cache_restore": 1.3060799837112427,
+    "docker_cold": 10.223451138000001,
+    "docker_cached": 7.012086172,
+    "redis_build": 25.078310716999994,
+    "redis_cost": 0.0026
    },
    "ranges": {
     "queue": [
-     5.0,
+     6.0,
      6.0
     ],
     "apt_install": [
-     2.813727417999999,
-     3.559631481000002
+     2.0926529279999997,
+     2.3876137899999996
     ],
     "cpu_single": [
-     6661.88,
-     6895.69
+     6860.95,
+     6910.87
     ],
     "cpu_multi": [
-     26174.43,
-     26262.62
+     26654.79,
+     26820.05
     ],
     "memory": [
-     41522.76,
-     42082.54
+     41785.79,
+     42405.42
     ],
     "seq_read": [
-     1731.107447,
-     5058.97203
+     5652.566283,
+     8412.164437
     ],
     "seq_write": [
-     1861.587629,
-     2846.414458
+     1389.916645,
+     2134.688518
     ],
     "rand_read": [
-     325023.265116,
-     362483.701087
+     407867.408839,
+     430652.156523
     ],
     "rand_write": [
-     348776.081595,
-     362063.329111
+     383330.84461,
+     423974.135058
     ],
     "fsync": [
-     51404.459554,
-     59302.069793
+     58078.692131,
+     63611.338866
     ],
     "download": [
-     55.016056640965374,
-     112.38759539614588
+     54.943682185725876,
+     97.78532664853911
     ],
     "cache_save": [
-     1.8468973636627197,
-     2.672297954559326
+     0.650855302810669,
+     1.8729400634765625
     ],
     "cache_restore": [
-     1.2906184196472168,
-     2.3506438732147217
+     1.275428056716919,
+     1.3367319107055664
     ],
     "docker_cold": [
-     5.457019614999999,
-     7.297044054
+     8.713716530999998,
+     11.647331289999999
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     5.261209207,
+     7.580392531999999
+    ],
     "redis_build": [
-     24.152445246000013,
-     27.891015415000027
+     24.009521226000004,
+     25.152894470999996
     ],
     "redis_cost": [
      0.0025,
-     0.0028
+     0.0026
     ]
    },
    "sample_count": 3,
-   "measured_at": "2026-11-28T05:05:52.934212+00:00",
-   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46110496206"
+   "measured_at": "2026-11-30T18:41:42.015103+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46486990136"
   },
   {
    "provider": "homemade",
@@ -3955,21 +3965,9 @@
  "errors": [
   {
    "label": "groundbox-4vcpu",
-   "run_id": "46110496206",
-   "benchmark": "docker",
-   "error": "the cold build job didn't finish"
-  },
-  {
-   "label": "groundbox-4vcpu",
-   "run_id": "46110496206",
-   "benchmark": "docker",
-   "error": "the cached build didn't reuse the npm ci layer"
-  },
-  {
-   "label": "groundbox-4vcpu",
-   "run_id": "46110496206",
-   "benchmark": "docker",
-   "error": "the cached build didn't reuse the npm ci layer"
+   "run_id": "46486990136",
+   "benchmark": "cache",
+   "error": "cache-hit='', restored 0 bytes"
   },
   {
    "label": "boat",
@@ -4000,24 +3998,6 @@
    "run_id": "46110496206",
    "benchmark": "docker",
    "error": "the cached build didn't reuse the npm ci layer"
-  },
-  {
-   "label": "groundbox-macos",
-   "run_id": "46109503016",
-   "benchmark": "cache",
-   "error": "cache-hit='', restored 0 bytes"
-  },
-  {
-   "label": "groundbox-macos",
-   "run_id": "46109503016",
-   "benchmark": "cache",
-   "error": "cache-hit='', restored 0 bytes"
-  },
-  {
-   "label": "groundbox-macos",
-   "run_id": "46109503016",
-   "benchmark": "cache",
-   "error": "cache-hit='', restored 0 bytes"
   }
  ],
  "compliance": {
