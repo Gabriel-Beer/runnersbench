@@ -204,6 +204,19 @@
       "pricing_source": "https://bitrise.io/pricing"
     },
     {
+      "provider": "bitrise",
+      "name": "Bitrise",
+      "label": "bitrise-runner-macos-26",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": 0.03,
+      "billing": {"increment_seconds": 60},
+      "pricing_caveat": "Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate.",
+      "enabled": true,
+      "notes": "Bitrise Build Hub. A machine pool on macOS M4 Large (5 vCPU, 14 GB) with macOS 26; the label is the pool's name. Billing increment not stated; assumed per minute.",
+      "pricing_source": "https://bitrise.io/pricing"
+    },
+    {
       "provider": "instabox",
       "name": "Instabox",
       "label": "instabox-medium",
