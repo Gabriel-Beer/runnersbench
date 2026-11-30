@@ -60,7 +60,7 @@ jobs:
                 | select(.enabled)
                 | select(($wanted | length) == 0 or (.provider | IN($wanted[])))
                 | select(($wanted_platforms | length) == 0 or ((if .os == "macos" then "macos" else .arch end) | IN($wanted_platforms[])))
-                # Labels can contain slashes, which artifact and file names can't.
+                # Labels may contain slashes, which artifact and file names do not allow.
                 | (.label | gsub("/"; "-")) as $slug
                 | select($slug | IN($stored[]) | not)
                 | . as $runner
