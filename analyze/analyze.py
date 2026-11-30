@@ -170,7 +170,7 @@ METRICS = [
     ("apt_install", "Package install (s)", lambda r: get(r, "benchmarks", "apt_install", "seconds"), False),
     ("cpu_single", "CPU 1 thread (events/s)", lambda r: get(r, "benchmarks", "cpu_single", "events_per_second"), True),
     ("cpu_multi", "CPU all threads (events/s)", lambda r: get(r, "benchmarks", "cpu_multi", "events_per_second"), True),
-    ("memory", "Memory (MiB/s)", lambda r: get(r, "benchmarks", "memory", "mib_per_second"), True),
+    ("memory", "Memory bandwidth (MiB/s)", lambda r: get(r, "benchmarks", "memory", "mib_per_second"), True),
     ("seq_read", "Seq read (MB/s)", lambda r: get(r, "benchmarks", "disk", "seq_read", "mb_per_second"), True),
     ("seq_write", "Seq write (MB/s)", lambda r: get(r, "benchmarks", "disk", "seq_write", "mb_per_second"), True),
     ("rand_read", "4k rand read (IOPS)", lambda r: get(r, "benchmarks", "disk", "rand_read", "iops"), True),
