@@ -340,8 +340,10 @@ jobs:
         run: |
           python scripts/readme.py pages/data.json README.md
           if ! git diff --quiet README.md; then
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -q -m "Update README providers from run ${GITHUB_RUN_ID}" README.md
+            # The rebase also needs an identity when main moved during the run.
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -m "Update README providers from run ${GITHUB_RUN_ID}" README.md
             git pull -q --rebase origin main
             git push -q origin HEAD:main
           fi
