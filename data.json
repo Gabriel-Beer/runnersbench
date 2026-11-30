@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-30T02:58:24.858326+00:00",
- "sample_count": 93,
+ "generated_at": "2026-11-30T06:13:48.378790+00:00",
+ "sample_count": 96,
  "benchmark_versions": [
   5
  ],
@@ -40,6 +40,10 @@
   {
    "run_id": "46343711927",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46343711927"
+  },
+  {
+   "run_id": "46364307579",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46364307579"
   }
  ],
  "metrics": [
@@ -3002,6 +3006,121 @@
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46110496206"
   },
   {
+   "provider": "monkci",
+   "provider_name": "Monk CI",
+   "label": "monkci-ubuntu-24.04-4",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.008,
+   "billing": "per minute, rounded up",
+   "pricing_caveat": "Needs a plan: Pro is $20 a month with 5,000 2-vCPU minutes included.",
+   "cpu_models": [
+    "AMD EPYC 9B45"
+   ],
+   "vcpus": 4,
+   "memory_gib": 14.6,
+   "disk_gb": 144,
+   "virtualization": "google",
+   "location": "North Charleston, US",
+   "coordinates": [
+    32.8546,
+    -79.9748
+   ],
+   "network": "AS396982 Google LLC",
+   "medians": {
+    "queue": 9.0,
+    "apt_install": 10.426297258999966,
+    "cpu_single": 5108.72,
+    "cpu_multi": 10680.8,
+    "memory": 31620.3,
+    "seq_read": 366.834318,
+    "seq_write": 366.764617,
+    "rand_read": 3830.168566,
+    "rand_write": 3827.037111,
+    "fsync": 829.134173,
+    "download": 611.1547796819665,
+    "cache_save": 27.92822551727295,
+    "cache_restore": 10.983076572418213,
+    "docker_cold": 19.375401183000008,
+    "docker_cached": 9.490490448999935,
+    "redis_build": 41.025953104999985,
+    "redis_cost": 0.008
+   },
+   "ranges": {
+    "queue": [
+     9.0,
+     9.0
+    ],
+    "apt_install": [
+     9.714213795999967,
+     11.430189472999928
+    ],
+    "cpu_single": [
+     5097.85,
+     5110.86
+    ],
+    "cpu_multi": [
+     10661.67,
+     10699.05
+    ],
+    "memory": [
+     31562.17,
+     31716.8
+    ],
+    "seq_read": [
+     366.785556,
+     366.904019
+    ],
+    "seq_write": [
+     365.276624,
+     366.858704
+    ],
+    "rand_read": [
+     3825.171564,
+     3834.29942
+    ],
+    "rand_write": [
+     3825.571324,
+     3834.965687
+    ],
+    "fsync": [
+     783.621638,
+     920.007999
+    ],
+    "download": [
+     425.69774082927734,
+     625.0207526421774
+    ],
+    "cache_save": [
+     25.718045473098755,
+     28.69079041481018
+    ],
+    "cache_restore": [
+     10.968312501907349,
+     12.154801607131958
+    ],
+    "docker_cold": [
+     17.33989907900002,
+     20.91735987300001
+    ],
+    "docker_cached": [
+     9.485521828999936,
+     10.467832309999949
+    ],
+    "redis_build": [
+     40.616445837000015,
+     42.814302505
+    ],
+    "redis_cost": [
+     0.008,
+     0.008
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-11-30T06:10:13.677189+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46364307579"
+  },
+  {
    "provider": "namespace",
    "provider_name": "Namespace",
    "label": "nscloud-ubuntu-24.04-amd64-4x8",
@@ -3585,6 +3704,7 @@
   "homemade": "#a9c934",
   "instabox": "#2e9fd8",
   "luxor": "#2f4b7c",
+  "monkci": "#5f3dc4",
   "namespace": "#d6336c",
   "runloft": "#e8590c",
   "starsling": "#8f2d56",
@@ -3699,6 +3819,11 @@
    "soc2": "In progress",
    "note": "Its parent company, Luxor Technology, has a SOC 2 Type II report.",
    "source": "https://luxor.ai/company/security"
+  },
+  "monkci": {
+   "soc2": "Type I",
+   "iso27001": true,
+   "source": "https://monkci.com/docs/faq"
   },
   "namespace": {
    "soc2": "Type II",

@@ -1,6 +1,6 @@
 # Runner benchmark report
 
-Benchmark version 5. 93 samples from 9 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
+Benchmark version 5. 96 samples from 10 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
 
 ## Runners
 
@@ -32,6 +32,7 @@ Benchmark version 5. 93 samples from 9 workflow run(s). Benchmark values are med
 | homemade | `homemade-small` | AMD EPYC | 4 | 7.8 | 32 | kvm | Gravelines, FR | AS16276 OVH SAS | 3 |
 | instabox | `instabox-medium` | AMD EPYC | 4 | 7.8 | 21 | kvm | Boardman, US | AS16509 Amazon.com, Inc. | 3 |
 | luxor | `luxor-ubuntu-medium-4c-8g` | AMD Ryzen 9 9950X 16-Core Processor | 4 | 7.8 | 156 | kvm | Seattle, US | AS19538 Luxor | 3 |
+| monkci | `monkci-ubuntu-24.04-4` | AMD EPYC 9B45 | 4 | 14.6 | 144 | google | North Charleston, US | AS396982 Google LLC | 3 |
 | namespace | `nscloud-ubuntu-24.04-amd64-4x8` | AMD EPYC | 4 | 7.8 | 68 | kvm + container | Ashburn, US | AS401483 Namespace Labs | 3 |
 | runloft | `runloft-ubuntu-24.04-4cpu` | AMD EPYC | 4 | 12.0 | 19 | – | Wheaton, US | AS13335 Cloudflare, Inc. | 3 |
 | starsling | `starsling-ubuntu-24.04` | AMD EPYC 9655P 96-Core Processor | 5 | 15.1 | 541 | kvm | Ashburn, US | AS398465 Rackdog, LLC | 3 |
@@ -68,6 +69,7 @@ Benchmark version 5. 93 samples from 9 workflow run(s). Benchmark values are med
 | homemade | `homemade-small` | 6.0 | 13.4 (8.7 to 15.3) | 5,413 (5,392 to 5,506) | 20,600 (20,478 to 21,314) | 38,075 (37,866 to 38,381) | 5,560 (4,589 to 6,685) | 1,207 (1,189 to 1,357) | 279,048 (265,003 to 292,796) | 178,532 (166,666 to 237,437) | 29,679 (26,530 to 33,129) | 43.7 (43.0 to 51.4) | 5.4 (4.4 to 5.5) | 3.6 (3.0 to 3.9) | 16.0 (14.6 to 17.3) | 10.4 | 32.9 (29.8 to 33.0) | $0.0003 ($0.0003 to $0.0003)\* |
 | instabox | `instabox-medium` | 400 (87.0 to 755) | 10.3 (10.0 to 10.6) | 5,068 (5,060 to 5,085) | 19,588 (19,556 to 19,710) | 30,164 (30,113 to 31,190) | 1,690 (1,495 to 2,325) | 1,025 (754 to 1,085) | 171,382 (157,406 to 180,897) | 96,734 (91,221 to 139,349) | 1,552 (1,032 to 2,432) | 303 (268 to 406) | 71.2 (54.1 to 71.3) | 23.6 (20.6 to 24.2) | 28.8 (25.7 to 45.2) | 19.3 (19.2 to 22.9) | 40.5 (33.8 to 40.6) | $0.0004 ($0.0003 to $0.0004)\* |
 | luxor | `luxor-ubuntu-medium-4c-8g` | 9.0 (7.0 to 9.0) | 5.0 (5.0 to 5.1) | 6,876 (6,870 to 6,979) | 26,772 (26,743 to 27,159) | 42,663 (42,580 to 43,213) | 17,547 (17,056 to 19,457) | 14,139 (9,404 to 15,255) | 99,353 (81,196 to 126,150) | 127,463 (124,169 to 131,011) | 25,669 (23,708 to 26,710) | 115 (96.0 to 616) | 4.0 (3.9 to 4.4) | **1.5 (1.4 to 1.5)** | 10.7 (10.6 to 10.7) | 5.1 (5.0 to 5.1) | 23.6 (23.3 to 23.8) | $0.0032 |
+| monkci | `monkci-ubuntu-24.04-4` | 9.0 | 10.4 (9.7 to 11.4) | 5,109 (5,098 to 5,111) | 10,681 (10,662 to 10,699) | 31,620 (31,562 to 31,717) | 367 (367 to 367) | 367 (365 to 367) | 3,830 (3,825 to 3,834) | 3,827 (3,826 to 3,835) | 829 (784 to 920) | 611 (426 to 625) | 27.9 (25.7 to 28.7) | 11.0 (11.0 to 12.2) | 19.4 (17.3 to 20.9) | 9.5 (9.5 to 10.5) | 41.0 (40.6 to 42.8) | $0.0080\* |
 | namespace | `nscloud-ubuntu-24.04-amd64-4x8` | 7.0 (6.0 to 7.0) | 3.4 (3.4 to 5.2) | 6,749 (6,741 to 6,863) | 25,230 (25,149 to 27,067) | 40,996 (40,701 to 42,307) | 4,366 (4,233 to 5,924) | 2,580 (2,380 to 4,436) | 662,024 (642,840 to 684,483) | 392,385 (377,979 to 518,156) | 56,677 (54,249 to 70,029) | **806 (691 to 924)** | 3.3 (2.9 to 3.5) | 4.0 (3.6 to 4.5) | 9.6 (9.6 to 9.7) | 5.6 (5.5 to 6.5) | 25.8 (22.8 to 25.8) | $0.0040 |
 | runloft | `runloft-ubuntu-24.04-4cpu` | 7.0 (6.0 to 7.0) | 8.3 (7.8 to 9.4) | 4,078 (4,051 to 4,124) | 15,969 (14,447 to 16,086) | 27,104 (24,881 to 27,150) | 1,243 (1,133 to 1,280) | 1,221 (1,103 to 1,484) | 53,079 (52,644 to 56,434) | 115,714 (108,946 to 119,783) | 3,403 (2,983 to 3,446) | 475 (445 to 477) | 8.9 (8.7 to 10.4) | 12.9 (10.3 to 13.1) | – | – | 47.2 (43.7 to 47.7) | $0.0048 ($0.0044 to $0.0048) |
 | starsling | `starsling-ubuntu-24.04` | 7.0 | 9.1 (8.6 to 9.2) | 5,377 (5,179 to 5,507) | 27,088 (25,924 to 27,707) | 33,461 (32,493 to 33,835) | 11,912 (11,547 to 20,317) | 7,317 (5,121 to 11,742) | 205,502 (138,824 to 216,261) | 190,089 (189,899 to 192,172) | 23,251 (19,659 to 26,147) | 558 (537 to 629) | 3.0 (3.0 to 3.2) | 7.1 (6.2 to 7.9) | 24.2 (21.2 to 24.7) | 9.9 (9.1 to 10.6) | 23.3 (23.1 to 26.4) | $0.0032 ($0.0032 to $0.0036) |
@@ -85,6 +87,7 @@ Benchmark version 5. 93 samples from 9 workflow run(s). Benchmark values are med
 - `ubuntu-24.04`: Free on public repos. This is GitHub's 4-core larger runner rate, which needs a GitHub Team ($4 per user a month) or Enterprise Cloud plan.
 - `homemade-small`: Pro is $20 a month and includes $20 of running time. Hobby is free with lower limits.
 - `instabox-medium`: Pro is $20 a month and includes $20 of usage. The free plan runs one instabox-medium machine at a time.
+- `monkci-ubuntu-24.04-4`: Needs a plan: Pro is $20 a month with 5,000 2-vCPU minutes included.
 
 ## Errors
 
