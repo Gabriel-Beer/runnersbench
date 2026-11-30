@@ -213,7 +213,7 @@
       "billing": {"increment_seconds": 60},
       "pricing_caveat": "Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate.",
       "enabled": true,
-      "notes": "Bitrise Build Hub. A machine pool on macOS M4 Large (5 vCPU, 14 GB) with macOS 26; the label is the pool's name. Billing increment not stated; assumed per minute.",
+      "notes": "Bitrise Build Hub, with macOS 26; the label is the pool's name. The pool ran on an M5 Pro (9 vCPU, 27 GB), but the price is the smallest Mac's, the M4 Large (5 vCPU, 14 GB); Bitrise doesn't list an M5 Pro rate. Billing increment not stated; assumed per minute.",
       "pricing_source": "https://bitrise.io/pricing"
     },
     {

@@ -26,6 +26,7 @@ spread.
 | | Provider | Linux x64 | Linux arm64 | macOS | Compliance |
 |---|---|:-:|:-:|:-:|---|
 | ![](https://img.shields.io/badge/-%20-4269d0?style=flat-square) | Avrea | ✓ | ✓ | ✓ | [SOC 2 Type II · ISO 27001](https://avrea.com/trust-security) |
+| ![](https://img.shields.io/badge/-%20-492f5c?style=flat-square) | Bitrise | ✓ |  | ✓ | [SOC 2 Type II](https://bitrise.io/security) |
 | ![](https://img.shields.io/badge/-%20-efb118?style=flat-square) | Blacksmith | ✓ | ✓ | ✓ | [SOC 2 Type II](https://www.blacksmith.sh/security) |
 | ![](https://img.shields.io/badge/-%20-ff725c?style=flat-square) | boat | ✓ |  |  | [SOC 2 in progress](https://docs.boat.dev/compliance) |
 | ![](https://img.shields.io/badge/-%20-6cc5b0?style=flat-square) | Buildkite | ✓ |  |  | [SOC 2 Type II](https://buildkite.com/about/security/) |
