@@ -2,6 +2,7 @@
   "_compliance": "SOC 2 and ISO 27001 as each provider states on its own site; providers left out make no claim we could find.",
   "compliance": {
     "avrea": {"soc2": "Type II", "iso27001": true, "source": "https://avrea.com/trust-security"},
+    "bitrise": {"soc2": "Type II", "source": "https://bitrise.io/security"},
     "blacksmith": {"soc2": "Type II", "source": "https://www.blacksmith.sh/security"},
     "boat": {"soc2": "In progress", "source": "https://docs.boat.dev/compliance"},
     "buildkite": {"soc2": "Type II", "source": "https://buildkite.com/about/security/"},
@@ -189,6 +190,18 @@
       "enabled": true,
       "notes": "run.cloud. Ubuntu 24.04, 4 vCPU, 16 GB, one fresh Firecracker microVM per job, restored from a prewarmed snapshot. Billed per second as sandbox usage: $0.00000492 per physical core-second (one core is two vCPUs) plus $0.00000083175 per GiB-second.",
       "pricing_source": "https://run.cloud/pricing"
+    },
+    {
+      "provider": "bitrise",
+      "name": "Bitrise",
+      "label": "bitrise-runner-linux-x64",
+      "arch": "x64",
+      "price_per_minute": 0.0125,
+      "billing": {"increment_seconds": 60},
+      "pricing_caveat": "Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate.",
+      "enabled": true,
+      "notes": "Bitrise Build Hub. A machine pool on Linux Medium (4 vCPU, 16 GB, AMD EPYC), a fresh VM per job; the label is the pool's name. Billing increment not stated; assumed per minute.",
+      "pricing_source": "https://bitrise.io/pricing"
     },
     {
       "provider": "instabox",
