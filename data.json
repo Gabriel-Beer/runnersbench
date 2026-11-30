@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T14:33:02.282945+00:00",
+ "generated_at": "2026-11-30T02:58:24.858326+00:00",
  "sample_count": 93,
  "benchmark_versions": [
   5
@@ -36,6 +36,10 @@
   {
    "run_id": "46273026048",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46273026048"
+  },
+  {
+   "run_id": "46343711927",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46343711927"
   }
  ],
  "metrics": [
@@ -1994,85 +1998,91 @@
    ],
    "network": "AS401483 Namespace Labs",
    "medians": {
-    "queue": 5.101,
-    "apt_install": 5.546816142000001,
-    "cpu_single": 6885.73,
-    "cpu_multi": 27234.31,
-    "memory": 42403.36,
-    "seq_read": 5883.657027,
-    "seq_write": 4340.395849,
-    "rand_read": 634127.924805,
-    "rand_write": 516649.756683,
-    "fsync": 67052.994701,
-    "download": 904.3835679546978,
-    "cache_save": null,
-    "cache_restore": null,
+    "queue": 5.177,
+    "apt_install": 4.193713182,
+    "cpu_single": 6958.12,
+    "cpu_multi": 27293.55,
+    "memory": 42602.1,
+    "seq_read": 6011.784473,
+    "seq_write": 3462.726344,
+    "rand_read": 639167.65549,
+    "rand_write": 570057.329511,
+    "fsync": 69897.210279,
+    "download": 643.1595756465852,
+    "cache_save": 8.532816171646118,
+    "cache_restore": 10.01919150352478,
     "docker_cold": null,
     "docker_cached": null,
-    "redis_build": 21.918888553999977,
+    "redis_build": 21.874482502999996,
     "redis_cost": 0.005866666666666667
    },
    "ranges": {
     "queue": [
-     4.718,
-     5.25
+     5.052,
+     5.238
     ],
     "apt_install": [
-     4.712556365999999,
-     5.580798363
+     2.9327815530000017,
+     4.719454574
     ],
     "cpu_single": [
-     6752.56,
-     6943.93
+     6915.39,
+     6958.24
     ],
     "cpu_multi": [
-     25308.88,
-     27451.97
+     26946.19,
+     27481.45
     ],
     "memory": [
-     40747.17,
-     42656.48
+     42451.18,
+     42771.12
     ],
     "seq_read": [
-     4235.055937,
-     6069.382408
+     5919.935338,
+     6095.59506
     ],
     "seq_write": [
-     2893.806934,
-     4520.389396
+     3277.070864,
+     3661.942503
     ],
     "rand_read": [
-     633745.816946,
-     643182.787814
+     636946.270249,
+     641761.215919
     ],
     "rand_write": [
-     364324.445037,
-     542609.226052
+     562742.150523,
+     588735.350977
     ],
     "fsync": [
-     52381.756419,
-     67576.442356
+     67628.137186,
+     72349.265073
     ],
     "download": [
-     829.1966591520784,
-     990.0766439715725
+     517.6171185583906,
+     670.5186667736648
     ],
-    "cache_save": null,
-    "cache_restore": null,
+    "cache_save": [
+     7.8374364376068115,
+     11.869576692581177
+    ],
+    "cache_restore": [
+     9.332903623580933,
+     10.536029577255249
+    ],
     "docker_cold": null,
     "docker_cached": null,
     "redis_build": [
-     21.903120075000004,
-     24.963734638000005
+     21.82522484400002,
+     22.292206373
     ],
     "redis_cost": [
      0.005866666666666667,
-     0.006666666666666667
+     0.0061333333333333335
     ]
    },
    "sample_count": 3,
-   "measured_at": "2026-11-28T04:52:37.835475+00:00",
-   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46109503016"
+   "measured_at": "2026-11-30T02:55:15.677413+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46343711927"
   },
   {
    "provider": "celesto",
