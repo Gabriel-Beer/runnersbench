@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-30T07:02:00.939131+00:00",
- "sample_count": 99,
+ "generated_at": "2026-11-30T07:33:37.258060+00:00",
+ "sample_count": 102,
  "benchmark_versions": [
   5
  ],
@@ -48,6 +48,10 @@
   {
    "run_id": "46370033389",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46370033389"
+  },
+  {
+   "run_id": "46373836028",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46373836028"
   }
  ],
  "metrics": [
@@ -3240,6 +3244,121 @@
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46109503016"
   },
   {
+   "provider": "runcloud",
+   "provider_name": "Run Cloud",
+   "label": "runcloud-standard-4",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.00138888,
+   "billing": "per second",
+   "pricing_caveat": null,
+   "cpu_models": [
+    "AMD EPYC"
+   ],
+   "vcpus": 4,
+   "memory_gib": 17.2,
+   "disk_gb": 42,
+   "virtualization": null,
+   "location": "Falkenstein, DE",
+   "coordinates": [
+    50.4779,
+    12.3713
+   ],
+   "network": "AS24940 Hetzner Online GmbH",
+   "medians": {
+    "queue": 10.0,
+    "apt_install": 4.910150842999997,
+    "cpu_single": 6239.35,
+    "cpu_multi": 23724.58,
+    "memory": 42776.17,
+    "seq_read": 2391.432711,
+    "seq_write": 950.086327,
+    "rand_read": 180594.560363,
+    "rand_write": 162014.065729,
+    "fsync": 6640.035996,
+    "download": 83.4029627800211,
+    "cache_save": 34.008723974227905,
+    "cache_restore": 67.49914598464966,
+    "docker_cold": 37.21113520200001,
+    "docker_cached": 23.064563724999992,
+    "redis_build": 30.60681513100002,
+    "redis_cost": 0.000717588
+   },
+   "ranges": {
+    "queue": [
+     10.0,
+     11.0
+    ],
+    "apt_install": [
+     4.470015020999995,
+     5.362498996999989
+    ],
+    "cpu_single": [
+     6042.68,
+     6274.98
+    ],
+    "cpu_multi": [
+     22123.45,
+     24008.92
+    ],
+    "memory": [
+     42008.57,
+     43101.36
+    ],
+    "seq_read": [
+     1870.744582,
+     5859.191885
+    ],
+    "seq_write": [
+     631.534283,
+     1269.236874
+    ],
+    "rand_read": [
+     165258.916072,
+     205417.105526
+    ],
+    "rand_write": [
+     84471.5019,
+     185158.05613
+    ],
+    "fsync": [
+     6449.455054,
+     6765.923408
+    ],
+    "download": [
+     37.0356729550485,
+     95.91755891147085
+    ],
+    "cache_save": [
+     20.286920309066772,
+     57.74221324920654
+    ],
+    "cache_restore": [
+     63.398531436920166,
+     72.11441898345947
+    ],
+    "docker_cold": [
+     30.945709140999995,
+     45.629820541
+    ],
+    "docker_cached": [
+     22.001305143999993,
+     41.898705693000004
+    ],
+    "redis_build": [
+     29.487619756000015,
+     31.55887232500004
+    ],
+    "redis_cost": [
+     0.00069444,
+     0.0007407360000000001
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-11-30T07:29:58.333304+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46373836028"
+  },
+  {
    "provider": "runjob",
    "provider_name": "RunJob",
    "label": "puzl-ubuntu-24.04",
@@ -3822,6 +3941,7 @@
   "luxor": "#2f4b7c",
   "monkci": "#5f3dc4",
   "namespace": "#d6336c",
+  "runcloud": "#087f5b",
   "runjob": "#c2255c",
   "runloft": "#e8590c",
   "starsling": "#8f2d56",
