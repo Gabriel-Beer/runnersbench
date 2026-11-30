@@ -92,7 +92,7 @@ def merge(docker_dir, results_dir):
         spec = result.get("spec", {})
         if spec.get("os") == "macos" or "buildkite" in spec or spec.get("docker") is False:
             continue
-        docker = found.get(f"docker-{spec.get('label')}-{spec.get('rep')}", {"error": "docker jobs didn't finish"})
+        docker = found.get(f"docker-{spec.get('slug') or spec.get('label')}-{spec.get('rep')}", {"error": "docker jobs didn't finish"})
         result.setdefault("benchmarks", {})["docker"] = docker
         with open(path, "w") as f:
             json.dump(result, f, indent=2)

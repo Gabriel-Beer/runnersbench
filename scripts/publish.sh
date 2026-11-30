@@ -13,13 +13,13 @@ store="$pages/results/v$version"
 mkdir -p "$store"
 
 jq -r '[.[].spec.label] | unique[]' "$new" | while read -r label; do
-  jq --arg label "$label" '[.[] | select(.spec.label == $label)]' "$new" > "$store/$label.json"
+  jq --arg label "$label" '[.[] | select(.spec.label == $label)]' "$new" > "$store/${label//\//-}.json"
 done
 
 files=()
 while read -r label; do
-  if [ -f "$store/$label.json" ]; then
-    files+=("$store/$label.json")
+  if [ -f "$store/${label//\//-}.json" ]; then
+    files+=("$store/${label//\//-}.json")
   fi
 done < <(jq -r '.runners[] | select(.enabled) | .label' providers.json)
 

@@ -60,10 +60,12 @@ jobs:
                 | select(.enabled)
                 | select(($wanted | length) == 0 or (.provider | IN($wanted[])))
                 | select(($wanted_platforms | length) == 0 or ((if .os == "macos" then "macos" else .arch end) | IN($wanted_platforms[])))
-                | select(.label | IN($stored[]) | not)
+                # Labels can contain slashes, which artifact and file names can't.
+                | (.label | gsub("/"; "-")) as $slug
+                | select($slug | IN($stored[]) | not)
                 | . as $runner
                 | range(1; $reps + 1)
-                | $runner + {rep: .}
+                | $runner + {rep: ., slug: $slug}
               ]}' providers.json)
           if [ "$stored" != '[]' ]; then
             echo "Already benchmarked at version $version (run with force to repeat): $(jq -r 'join(", ")' <<<"$stored")" >> "$GITHUB_STEP_SUMMARY"
@@ -94,7 +96,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.setup.outputs.github) }}
     env:
-      CACHE_KEY: bench-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.label }}-${{ matrix.rep }}
+      CACHE_KEY: bench-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.slug }}-${{ matrix.rep }}
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
@@ -129,7 +131,7 @@ jobs:
         run: python bench/run.py --output "$RUNNER_TEMP/result.json"
       - uses: actions/upload-artifact@v7
         with:
-          name: result-${{ matrix.label }}-${{ matrix.rep }}
+          name: result-${{ matrix.slug }}-${{ matrix.rep }}
           path: ${{ runner.temp }}/result.json
           if-no-files-found: error
       - name: Delete the cache
@@ -156,7 +158,7 @@ jobs:
         run: python3 bench/buildkite.py --output "$RUNNER_TEMP/result.json"
       - uses: actions/upload-artifact@v7
         with:
-          name: result-${{ matrix.label }}-${{ matrix.rep }}
+          name: result-${{ matrix.slug }}-${{ matrix.rep }}
           path: ${{ runner.temp }}/result.json
           if-no-files-found: error
 
@@ -177,7 +179,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.setup.outputs.docker) }}
     env:
-      DOCKER_SCOPE: docker-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.label }}-${{ matrix.rep }}
+      DOCKER_SCOPE: docker-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.slug }}-${{ matrix.rep }}
       DOCKER_CACHE: ${{ matrix.docker_cache || 'gha' }}
       DOCKER_CACHE_URL: ${{ matrix.docker_cache_url }}
     steps:
@@ -213,7 +215,7 @@ jobs:
         run: python bench/docker.py cold "$DOCKER_SCOPE"
       - uses: actions/upload-artifact@v7
         with:
-          name: docker-cold-${{ matrix.label }}-${{ matrix.rep }}
+          name: docker-cold-${{ matrix.slug }}-${{ matrix.rep }}
           path: ${{ runner.temp }}/docker-cold.json
 
   docker-cached:
@@ -231,7 +233,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.setup.outputs.docker) }}
     env:
-      DOCKER_SCOPE: docker-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.label }}-${{ matrix.rep }}
+      DOCKER_SCOPE: docker-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.slug }}-${{ matrix.rep }}
       DOCKER_CACHE: ${{ matrix.docker_cache || 'gha' }}
       DOCKER_CACHE_URL: ${{ matrix.docker_cache_url }}
     steps:
@@ -265,13 +267,13 @@ jobs:
       - uses: actions/download-artifact@v8
         continue-on-error: true
         with:
-          name: docker-cold-${{ matrix.label }}-${{ matrix.rep }}
+          name: docker-cold-${{ matrix.slug }}-${{ matrix.rep }}
           path: ${{ runner.temp }}/cold
       - name: Cached build
         run: python bench/docker.py cached "$DOCKER_SCOPE" "$RUNNER_TEMP/cold/docker-cold.json"
       - uses: actions/upload-artifact@v7
         with:
-          name: docker-${{ matrix.label }}-${{ matrix.rep }}
+          name: docker-${{ matrix.slug }}-${{ matrix.rep }}
           path: ${{ runner.temp }}/docker.json
 
   analyze:
