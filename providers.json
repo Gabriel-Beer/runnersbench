@@ -199,8 +199,8 @@
       "price_per_minute": null,
       "billing": {"increment_seconds": 60},
       "pricing_caveat": "Early access: free for the first 3 months, and no price is published for afterwards.",
-      "enabled": true,
-      "notes": "Incredibuild Build Runners (early access), with Incredibuild's build cache built in. The machine size isn't published.",
+      "enabled": false,
+      "notes": "Incredibuild Build Runners (early access), with Incredibuild's build cache built in. Parked: incredibuild-runner is 8 vCPU and 16 GB, on Namespace's infrastructure, and there's no 4 vCPU size.",
       "pricing_source": "https://www.incredibuild.com/ci-runners"
     },
     {
