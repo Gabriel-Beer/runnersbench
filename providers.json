@@ -200,7 +200,7 @@
       "price_per_minute": 0.009,
       "billing": {"increment_seconds": 60},
       "pricing_caveat": "Needs the Developer plan, with a $10 monthly minimum that usage counts toward. Uploads such as cache saves cost $0.07 per GB.",
-      "enabled": true,
+      "enabled": false,
       "notes": "archil.com (preview). Ubuntu 24.04, 4 vCPU, 16 GiB, a fresh Firecracker microVM per job. Billed as sandbox compute at $0.055 per vCPU-hour plus $0.020 per GiB-hour, sampled each minute.",
       "pricing_source": "https://docs.archil.com/compute/ci-runners"
     },
