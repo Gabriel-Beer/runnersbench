@@ -25,6 +25,7 @@ spread.
 <!-- providers:start -->
 | | Provider | Linux x64 | Linux arm64 | macOS | Compliance |
 |---|---|:-:|:-:|:-:|---|
+| ![](https://img.shields.io/badge/-%20-66a80f?style=flat-square) | Archil | ✓ |  |  | [SOC 2 Type II](https://archil.com/) |
 | ![](https://img.shields.io/badge/-%20-4269d0?style=flat-square) | Avrea | ✓ | ✓ | ✓ | [SOC 2 Type II · ISO 27001](https://avrea.com/trust-security) |
 | ![](https://img.shields.io/badge/-%20-492f5c?style=flat-square) | Bitrise | ✓ |  | ✓ | [SOC 2 Type II](https://bitrise.io/security) |
 | ![](https://img.shields.io/badge/-%20-efb118?style=flat-square) | Blacksmith | ✓ | ✓ | ✓ | [SOC 2 Type II](https://www.blacksmith.sh/security) |
