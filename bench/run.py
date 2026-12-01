@@ -7,6 +7,7 @@ failure is recorded as {"error": ...} instead of aborting the whole run.
 
 import argparse
 import json
+import math
 import os
 import platform
 import re
@@ -43,6 +44,8 @@ REDIS_URL = f"https://github.com/redis/redis/archive/refs/tags/{REDIS_VERSION}.t
 APT_PACKAGES = ["sysbench", "fio", "build-essential"]
 # macOS runners already have the Xcode command line tools, so only the benchmarks come from Homebrew.
 BREW_PACKAGES = ["sysbench", "fio"]
+# The slowest successful install takes about 80 s; a stalled mirror can hang apt for over 20 minutes.
+PACKAGE_INSTALL_TIMEOUT = 300
 MACOS = sys.platform == "darwin"
 CPU_FLAGS = ["avx2", "avx512f", "sha_ni", "aes", "vaes", "asimd", "sve", "sve2", "sha2"]
 # Buildkite hosted agents run jobs as root without sudo installed.
@@ -54,8 +57,11 @@ class CommandError(Exception):
     pass
 
 
-def sh(cmd, cwd=None):
-    proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, shell=isinstance(cmd, str))
+def sh(cmd, cwd=None, timeout=None):
+    try:
+        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, shell=isinstance(cmd, str), timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise CommandError(f"{cmd!r} timed out after {timeout:.0f}s")
     if proc.returncode != 0:
         tail = "\n".join((proc.stderr or proc.stdout).strip().splitlines()[-20:])
         raise CommandError(f"{cmd!r} exited {proc.returncode}: {tail}")
@@ -218,20 +224,31 @@ def system_info(workdir):
 
 
 def bench_package_install():
+    start = time.monotonic()
+    deadline = start + PACKAGE_INSTALL_TIMEOUT
     if MACOS:
-        start = time.monotonic()
         try:
             sh(["env", "HOMEBREW_NO_AUTO_UPDATE=1", "HOMEBREW_NO_INSTALL_CLEANUP=1", "HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1",
-                "brew", "install", "--quiet", *BREW_PACKAGES])
+                "brew", "install", "--quiet", *BREW_PACKAGES], timeout=PACKAGE_INSTALL_TIMEOUT)
         except CommandError:
             # brew exits 1 when a dependency's post-install step fails, even though the packages installed.
             if not all(shutil.which(p) for p in BREW_PACKAGES):
                 raise
         return {"manager": "brew", "seconds": time.monotonic() - start}
-    start = time.monotonic()
-    sh([*SUDO, "apt-get", "update", "-qq"])
+
+    def apt(*args):
+        # timeout runs under sudo so it can stop apt itself; killing sudo would leave apt downloading in the background.
+        left = max(1, math.ceil(deadline - time.monotonic()))
+        try:
+            sh([*SUDO, "timeout", "-k", "10", str(left), "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", *args])
+        except CommandError:
+            if time.monotonic() >= deadline:
+                raise CommandError(f"package install timed out after {PACKAGE_INSTALL_TIMEOUT}s")
+            raise
+
+    apt("update", "-qq")
     update = time.monotonic() - start
-    sh([*SUDO, "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", "-qq", *APT_PACKAGES])
+    apt("install", "-y", "-qq", *APT_PACKAGES)
     return {"manager": "apt", "update_seconds": update, "seconds": time.monotonic() - start}
 
 
