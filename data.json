@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T15:13:55.378497+00:00",
+ "generated_at": "2026-12-01T16:40:22.196596+00:00",
  "sample_count": 111,
  "benchmark_versions": [
   6
@@ -10,8 +10,8 @@
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
   },
   {
-   "run_id": "46671625896",
-   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46671625896"
+   "run_id": "46693162666",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46693162666"
   }
  ],
  "metrics": [
@@ -1725,61 +1725,88 @@
    ],
    "network": "AS16509 Amazon.com, Inc.",
    "medians": {
-    "queue": 7.0,
-    "apt_install": null,
-    "cpu_single": null,
-    "cpu_multi": null,
-    "memory": null,
-    "seq_read": null,
-    "seq_write": null,
-    "rand_read": null,
-    "rand_write": null,
-    "fsync": null,
-    "download": 469.2529901538489,
-    "cache_save": 5.994181394577026,
-    "cache_restore": 16.967719078063965,
-    "docker_cold": 30.393481578000003,
-    "docker_cached": 16.406945222,
-    "redis_build": 26.68798484900003,
+    "queue": 8.0,
+    "apt_install": 4.505802961999997,
+    "cpu_single": 5603.16,
+    "cpu_multi": 22187.38,
+    "memory": 108510.6,
+    "seq_read": 108.778944,
+    "seq_write": 703.267147,
+    "rand_read": 96209.386041,
+    "rand_write": 80039.864009,
+    "fsync": 2321.267873,
+    "download": 403.362755914265,
+    "cache_save": 6.232208967208862,
+    "cache_restore": 17.9667866230011,
+    "docker_cold": 33.353272851999996,
+    "docker_cached": 18.493679717000003,
+    "redis_build": 26.290796393000022,
     "redis_cost": 0.009
    },
    "ranges": {
     "queue": [
-     7.0,
-     25.0
+     8.0,
+     8.0
     ],
-    "apt_install": null,
-    "cpu_single": null,
-    "cpu_multi": null,
-    "memory": null,
-    "seq_read": null,
-    "seq_write": null,
-    "rand_read": null,
-    "rand_write": null,
-    "fsync": null,
+    "apt_install": [
+     4.038136729000001,
+     4.599720036000001
+    ],
+    "cpu_single": [
+     5588.8,
+     5606.91
+    ],
+    "cpu_multi": [
+     22148.28,
+     22196.45
+    ],
+    "memory": [
+     83270.48,
+     115585.69
+    ],
+    "seq_read": [
+     73.875834,
+     130.234479
+    ],
+    "seq_write": [
+     703.197261,
+     818.71953
+    ],
+    "rand_read": [
+     90787.614159,
+     97807.946137
+    ],
+    "rand_write": [
+     75843.877075,
+     89594.4937
+    ],
+    "fsync": [
+     2233.476652,
+     2676.932307
+    ],
     "download": [
-     452.5118768665685,
-     536.4772159985739
+     354.83467632888676,
+     589.6938571258952
     ],
     "cache_save": [
-     5.885163307189941,
-     6.323756217956543
+     5.765927314758301,
+     6.896434545516968
     ],
     "cache_restore": [
-     16.39429807662964,
-     18.25861120223999
+     17.57726263999939,
+     18.02612018585205
     ],
     "docker_cold": [
-     29.042320849,
-     39.860650284
+     31.277321726,
+     38.389782671999996
     ],
     "docker_cached": [
-     13.794816098000002,
-     17.064616562999998
+     16.319816167,
+     23.700496388
     ],
     "redis_build": [
-     26.378158507999842,
-     26.780999704000124
+     26.19508663900001,
+     26.659547000999993
     ],
     "redis_cost": [
      0.009,
@@ -1787,8 +1814,8 @@
     ]
    },
    "sample_count": 3,
-   "measured_at": "2026-12-01T14:49:42.089499+00:00",
-   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46671625896"
+   "measured_at": "2026-12-01T16:37:10.463371+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46693162666"
   },
   {
    "provider": "avrea",
@@ -4249,114 +4276,6 @@
    "run_id": "46535601969",
    "benchmark": "docker",
    "error": "the cached build didn't reuse the npm ci layer"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "apt_install",
-   "error": "['sudo', 'env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', '-qq', 'sysbench', 'fio', 'build-essential'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/l/luajit2/libluajit2-5.1-2_2.1-20230410-1build1_amd64.deb  Connection failed [IP: 104.20.28.246 80]"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "cpu_single",
-   "error": "[Errno 2] No such file or directory: 'sysbench'"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "cpu_multi",
-   "error": "[Errno 2] No such file or directory: 'sysbench'"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "memory",
-   "error": "[Errno 2] No such file or directory: 'sysbench'"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "disk",
-   "error": "[Errno 2] No such file or directory: 'fio'"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "fsync",
-   "error": "[Errno 2] No such file or directory: 'fio'"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "apt_install",
-   "error": "['sudo', 'env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', '-qq', 'sysbench', 'fio', 'build-essential'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/l/luajit2/libluajit2-5.1-common_2.1-20230410-1build1_all.deb  Connection failed [IP: 172.66.152.176 80]"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "cpu_single",
-   "error": "[Errno 2] No such file or directory: 'sysbench'"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "cpu_multi",
-   "error": "[Errno 2] No such file or directory: 'sysbench'"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "memory",
-   "error": "[Errno 2] No such file or directory: 'sysbench'"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "disk",
-   "error": "[Errno 2] No such file or directory: 'fio'"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "fsync",
-   "error": "[Errno 2] No such file or directory: 'fio'"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "apt_install",
-   "error": "['sudo', 'env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', '-qq', 'sysbench', 'fio', 'build-essential'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/l/luajit2/libluajit2-5.1-2_2.1-20230410-1build1_amd64.deb  Connection failed [IP: 172.66.152.176 80]"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "cpu_single",
-   "error": "[Errno 2] No such file or directory: 'sysbench'"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "cpu_multi",
-   "error": "[Errno 2] No such file or directory: 'sysbench'"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "memory",
-   "error": "[Errno 2] No such file or directory: 'sysbench'"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "disk",
-   "error": "[Errno 2] No such file or directory: 'fio'"
-  },
-  {
-   "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46671625896",
-   "benchmark": "fsync",
-   "error": "[Errno 2] No such file or directory: 'fio'"
   },
   {
    "label": "bitrise-runner-linux-x64",

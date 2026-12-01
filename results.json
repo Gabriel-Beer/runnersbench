@@ -13788,12 +13788,12 @@
     },
     "github": {
       "repository": "lockyer-labs/runnersbench",
-      "run_id": "46671625896",
+      "run_id": "46693162666",
       "run_attempt": "1",
-      "sha": "537b4b343aabd56c7896d8fad1d5e31227761da8"
+      "sha": "c900ea3a56889aaa8c4e28acef5868df641e0fef"
     },
-    "started_at": "2026-12-01T14:49:23.426760+00:00",
-    "finished_at": "2026-12-01T15:13:08.431664+00:00",
+    "started_at": "2026-12-01T16:37:10.463371+00:00",
+    "finished_at": "2026-12-01T16:39:48.030765+00:00",
     "system": {
       "cpu": {
         "model": "AMD EPYC",
@@ -13871,7 +13871,7 @@
       "disk": {
         "workdir": "/home/runner/_work/_temp",
         "total_bytes": 1081101176832,
-        "free_bytes": 1021753655296,
+        "free_bytes": 1021753647104,
         "mount": "/dev/mapper/archil-root ext4   rw,relatime,noinit_itable,errors=remount-ro,stripe=16,data=ordered",
         "devices": [
           {
@@ -13924,7 +13924,7 @@
         "chassis_vendor": null
       },
       "network": {
-        "ip": "35.89.108.12",
+        "ip": "34.220.137.240",
         "city": "Boardman",
         "region": "Oregon",
         "country": "US",
@@ -13932,7 +13932,7 @@
         "org": "AS16509 Amazon.com, Inc."
       },
       "runner": {
-        "name": "archil-ubuntu-24-04-4cpu-f01e2cf9",
+        "name": "archil-ubuntu-24-04-4cpu-bd7f601c",
         "environment": "self-hosted"
       },
       "tools": {
@@ -13940,89 +13940,121 @@
         "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "python": "3.12.16"
       },
-      "wall_seconds": 0.13908866200000602
+      "wall_seconds": 0.1498507710000041
     },
     "benchmarks": {
       "apt_install": {
-        "error": "['sudo', 'env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', '-qq', 'sysbench', 'fio', 'build-essential'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/l/luajit2/libluajit2-5.1-2_2.1-20230410-1build1_amd64.deb  Connection failed [IP: 104.20.28.246 80]\nE: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?",
-        "wall_seconds": 1395.5415705389998
+        "manager": "apt",
+        "update_seconds": 1.5771840359999985,
+        "seconds": 4.038136729000001,
+        "wall_seconds": 4.038140609000003
       },
       "cpu_single": {
-        "error": "[Errno 2] No such file or directory: 'sysbench'",
-        "wall_seconds": 0.0001850000001013541
+        "threads": 1,
+        "events_per_second": 5588.8,
+        "wall_seconds": 15.004888556000004
       },
       "cpu_multi": {
-        "error": "[Errno 2] No such file or directory: 'sysbench'",
-        "wall_seconds": 0.00016897000000426488,
+        "threads": 4,
+        "events_per_second": 22187.38,
+        "wall_seconds": 15.005060645,
         "cpu_accounting": {
-          "wall_seconds": 0.00027946999989580945,
-          "cpu_per_wall": 0.0,
+          "wall_seconds": 15.005250705000009,
+          "steal_pct": 0.0,
+          "cpu_per_wall": 3.9902821470386063,
           "nr_throttled": 0,
           "throttled_ms": 0.0
         }
       },
       "memory": {
-        "error": "[Errno 2] No such file or directory: 'sysbench'",
-        "wall_seconds": 0.00014310999995359452
+        "threads": 4,
+        "buffer": "256M",
+        "mib_per_second": 115585.69,
+        "wall_seconds": 9.531411272
       },
       "disk": {
-        "error": "[Errno 2] No such file or directory: 'fio'",
-        "wall_seconds": 0.00013181000008444244
+        "seq_write": {
+          "mb_per_second": 818.71953,
+          "iops": 779.725407,
+          "p99_latency_us": 28442.624,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 108.778944,
+          "iops": 102.675007,
+          "p99_latency_us": 183500.8,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 394.082109,
+          "iops": 96209.386041,
+          "p99_latency_us": 1011.712,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 310.664985,
+          "iops": 75843.877075,
+          "p99_latency_us": 798.72,
+          "direct": true
+        },
+        "wall_seconds": 69.24790667299999
       },
       "fsync": {
-        "error": "[Errno 2] No such file or directory: 'fio'",
-        "wall_seconds": 8.035000018935534e-05
+        "writes_per_second": 2233.476652,
+        "sync_mean_us": 443.99003098,
+        "sync_p99_us": 1384.448,
+        "wall_seconds": 10.265517648000014
       },
       "download": {
-        "mb_per_second": 469.2529901538489,
+        "mb_per_second": 403.362755914265,
         "bytes": 1000000000,
-        "seconds": 2.1310466229999747,
+        "seconds": 2.4791579920000117,
         "streams": 4,
         "requests": 20,
         "errors": [],
-        "wall_seconds": 2.1311807030001546
+        "wall_seconds": 2.479257751999995
       },
       "compile_redis": {
         "version": "8.10.3",
         "jobs": 4,
-        "seconds": 26.780999704000124,
+        "seconds": 26.290796393000022,
         "github_download": {
-          "mb_per_second": 16.275779,
+          "mb_per_second": 11.001371,
           "bytes": 4780701,
-          "seconds": 0.293731,
-          "connect_seconds": 0.074625,
-          "ttfb_seconds": 0.181289
+          "seconds": 0.434555,
+          "connect_seconds": 0.058989,
+          "ttfb_seconds": 0.304558
         },
         "cpu_accounting": {
-          "wall_seconds": 26.781001584000023,
-          "steal_pct": 0.009347541596560104,
-          "cpu_per_wall": 3.6503568656075065,
+          "wall_seconds": 26.290797562999984,
+          "steal_pct": 0.03806623524933384,
+          "cpu_per_wall": 3.6653376440590586,
           "nr_throttled": 0,
           "throttled_ms": 0.0
         },
-        "wall_seconds": 27.19103768900004
+        "wall_seconds": 26.83946949
       },
       "cache": {
         "size_mb": 1024,
-        "save_seconds": 6.323756217956543,
-        "restore_seconds": 16.39429807662964
+        "save_seconds": 6.896434545516968,
+        "restore_seconds": 18.02612018585205
       },
       "docker": {
-        "cold_seconds": 30.393481578000003,
+        "cold_seconds": 38.389782671999996,
         "cache": "gha",
-        "cached_seconds": 13.794816098000002
+        "cached_seconds": 16.319816167
       }
     },
     "cpu_accounting": {
-      "wall_seconds": 1425.004908543,
-      "steal_pct": 0.004211619859191509,
-      "cpu_per_wall": 0.07412758536249807,
+      "wall_seconds": 157.567398618,
+      "steal_pct": 0.018966934311184167,
+      "cpu_per_wall": 1.6078743904010755,
       "nr_throttled": 0,
       "throttled_ms": 0.0
     },
     "timing": {
-      "queue_seconds": 7.0,
-      "job_seconds": 1464.0
+      "queue_seconds": 8.0,
+      "job_seconds": 203.0
     }
   },
   {
@@ -14046,12 +14078,12 @@
     },
     "github": {
       "repository": "lockyer-labs/runnersbench",
-      "run_id": "46671625896",
+      "run_id": "46693162666",
       "run_attempt": "1",
-      "sha": "537b4b343aabd56c7896d8fad1d5e31227761da8"
+      "sha": "c900ea3a56889aaa8c4e28acef5868df641e0fef"
     },
-    "started_at": "2026-12-01T14:49:30.834609+00:00",
-    "finished_at": "2026-12-01T15:11:59.371464+00:00",
+    "started_at": "2026-12-01T16:37:04.649239+00:00",
+    "finished_at": "2026-12-01T16:39:43.827367+00:00",
     "system": {
       "cpu": {
         "model": "AMD EPYC",
@@ -14129,7 +14161,7 @@
       "disk": {
         "workdir": "/home/runner/_work/_temp",
         "total_bytes": 1081101176832,
-        "free_bytes": 1021753655296,
+        "free_bytes": 1021753647104,
         "mount": "/dev/mapper/archil-root ext4   rw,relatime,noinit_itable,errors=remount-ro,stripe=16,data=ordered",
         "devices": [
           {
@@ -14182,7 +14214,7 @@
         "chassis_vendor": null
       },
       "network": {
-        "ip": "44.248.231.71",
+        "ip": "184.36.175.126",
         "city": "Boardman",
         "region": "Oregon",
         "country": "US",
@@ -14190,7 +14222,7 @@
         "org": "AS16509 Amazon.com, Inc."
       },
       "runner": {
-        "name": "archil-ubuntu-24-04-4cpu-6c20369a",
+        "name": "archil-ubuntu-24-04-4cpu-06559634",
         "environment": "self-hosted"
       },
       "tools": {
@@ -14198,89 +14230,121 @@
         "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "python": "3.12.16"
       },
-      "wall_seconds": 0.19569250900000412
+      "wall_seconds": 0.23877783599999702
     },
     "benchmarks": {
       "apt_install": {
-        "error": "['sudo', 'env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', '-qq', 'sysbench', 'fio', 'build-essential'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/l/luajit2/libluajit2-5.1-common_2.1-20230410-1build1_all.deb  Connection failed [IP: 172.66.152.176 80]\nE: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/l/luajit2/libluajit2-5.1-2_2.1-20230410-1build1_amd64.deb  Connection failed [IP: 172.66.152.176 80]\nE: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?",
-        "wall_seconds": 1318.736077277
+        "manager": "apt",
+        "update_seconds": 1.7337430170000019,
+        "seconds": 4.599720036000001,
+        "wall_seconds": 4.599724176000002
       },
       "cpu_single": {
-        "error": "[Errno 2] No such file or directory: 'sysbench'",
-        "wall_seconds": 0.00020617000018319231
+        "threads": 1,
+        "events_per_second": 5606.91,
+        "wall_seconds": 15.005637006
       },
       "cpu_multi": {
-        "error": "[Errno 2] No such file or directory: 'sysbench'",
-        "wall_seconds": 0.00016395000011470984,
+        "threads": 4,
+        "events_per_second": 22196.45,
+        "wall_seconds": 15.004971776000005,
         "cpu_accounting": {
-          "wall_seconds": 0.0002680499999314634,
-          "cpu_per_wall": 0.0,
+          "wall_seconds": 15.005159935999998,
+          "steal_pct": 0.0,
+          "cpu_per_wall": 3.9964261131351666,
           "nr_throttled": 0,
           "throttled_ms": 0.0
         }
       },
       "memory": {
-        "error": "[Errno 2] No such file or directory: 'sysbench'",
-        "wall_seconds": 0.00010436999991725315
+        "threads": 4,
+        "buffer": "256M",
+        "mib_per_second": 108510.6,
+        "wall_seconds": 10.201282901999988
       },
       "disk": {
-        "error": "[Errno 2] No such file or directory: 'fio'",
-        "wall_seconds": 0.00014070999986870447
+        "seq_write": {
+          "mb_per_second": 703.197261,
+          "iops": 669.554785,
+          "p99_latency_us": 33816.576,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 130.234479,
+          "iops": 123.136315,
+          "p99_latency_us": 152043.52,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 400.629811,
+          "iops": 97807.946137,
+          "p99_latency_us": 954.368,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 366.98751,
+          "iops": 89594.4937,
+          "p99_latency_us": 602.112,
+          "direct": true
+        },
+        "wall_seconds": 69.239664673
       },
       "fsync": {
-        "error": "[Errno 2] No such file or directory: 'fio'",
-        "wall_seconds": 0.00010687000008147152
+        "writes_per_second": 2321.267873,
+        "sync_mean_us": 427.542502908,
+        "sync_p99_us": 1449.984,
+        "wall_seconds": 10.266830008
       },
       "download": {
-        "mb_per_second": 536.4772159985739,
+        "mb_per_second": 589.6938571258952,
         "bytes": 1000000000,
-        "seconds": 1.8640120589998332,
+        "seconds": 1.6957951789999868,
         "streams": 4,
         "requests": 20,
         "errors": [],
-        "wall_seconds": 1.8640674389998821
+        "wall_seconds": 1.6958534290000102
       },
       "compile_redis": {
         "version": "8.10.3",
         "jobs": 4,
-        "seconds": 26.378158507999842,
+        "seconds": 26.659547000999993,
         "github_download": {
-          "mb_per_second": 3.834579,
+          "mb_per_second": 4.176408,
           "bytes": 4780701,
-          "seconds": 1.246734,
-          "connect_seconds": 0.082419,
-          "ttfb_seconds": 0.428863
+          "seconds": 1.144692,
+          "connect_seconds": 0.067501,
+          "ttfb_seconds": 0.451949
         },
         "cpu_accounting": {
-          "wall_seconds": 26.378160347999938,
-          "steal_pct": 0.0,
-          "cpu_per_wall": 3.5939791763070463,
+          "wall_seconds": 26.659548290999993,
+          "steal_pct": 0.009392317084624777,
+          "cpu_per_wall": 3.5476960812546587,
           "nr_throttled": 0,
           "throttled_ms": 0.0
         },
-        "wall_seconds": 27.73908742599997
+        "wall_seconds": 27.919189004999993
       },
       "cache": {
         "size_mb": 1024,
-        "save_seconds": 5.994181394577026,
-        "restore_seconds": 18.25861120223999
+        "save_seconds": 5.765927314758301,
+        "restore_seconds": 17.9667866230011
       },
       "docker": {
-        "cold_seconds": 29.042320849,
+        "cold_seconds": 33.353272851999996,
         "cache": "gha",
-        "cached_seconds": 16.406945222
+        "cached_seconds": 18.493679717000003
       }
     },
     "cpu_accounting": {
-      "wall_seconds": 1348.5368601409998,
-      "steal_pct": 0.00018544068123488658,
-      "cpu_per_wall": 0.07466353866624932,
+      "wall_seconds": 159.17813221199998,
+      "steal_pct": 0.0062810124992148724,
+      "cpu_per_wall": 1.577411761972359,
       "nr_throttled": 0,
       "throttled_ms": 0.0
     },
     "timing": {
-      "queue_seconds": 7.0,
-      "job_seconds": 1395.0
+      "queue_seconds": 8.0,
+      "job_seconds": 199.0
     }
   },
   {
@@ -14304,12 +14368,12 @@
     },
     "github": {
       "repository": "lockyer-labs/runnersbench",
-      "run_id": "46671625896",
+      "run_id": "46693162666",
       "run_attempt": "1",
-      "sha": "537b4b343aabd56c7896d8fad1d5e31227761da8"
+      "sha": "c900ea3a56889aaa8c4e28acef5868df641e0fef"
     },
-    "started_at": "2026-12-01T14:49:42.089499+00:00",
-    "finished_at": "2026-12-01T15:13:18.576258+00:00",
+    "started_at": "2026-12-01T16:37:04.893183+00:00",
+    "finished_at": "2026-12-01T16:39:47.362246+00:00",
     "system": {
       "cpu": {
         "model": "AMD EPYC",
@@ -14387,7 +14451,7 @@
       "disk": {
         "workdir": "/home/runner/_work/_temp",
         "total_bytes": 1081101176832,
-        "free_bytes": 1021753655296,
+        "free_bytes": 1021753647104,
         "mount": "/dev/mapper/archil-root ext4   rw,relatime,noinit_itable,errors=remount-ro,stripe=16,data=ordered",
         "devices": [
           {
@@ -14440,7 +14504,7 @@
         "chassis_vendor": null
       },
       "network": {
-        "ip": "35.93.43.219",
+        "ip": "54.149.70.79",
         "city": "Boardman",
         "region": "Oregon",
         "country": "US",
@@ -14448,7 +14512,7 @@
         "org": "AS16509 Amazon.com, Inc."
       },
       "runner": {
-        "name": "archil-ubuntu-24-04-4cpu-3a829b17",
+        "name": "archil-ubuntu-24-04-4cpu-df96d3f1",
         "environment": "self-hosted"
       },
       "tools": {
@@ -14456,89 +14520,121 @@
         "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
         "python": "3.12.16"
       },
-      "wall_seconds": 0.26622889400000105
+      "wall_seconds": 0.1934458479999961
     },
     "benchmarks": {
       "apt_install": {
-        "error": "['sudo', 'env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', '-qq', 'sysbench', 'fio', 'build-essential'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/l/luajit2/libluajit2-5.1-2_2.1-20230410-1build1_amd64.deb  Connection failed [IP: 172.66.152.176 80]\nE: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?",
-        "wall_seconds": 1386.8059285699999
+        "manager": "apt",
+        "update_seconds": 1.5719033170000003,
+        "seconds": 4.505802961999997,
+        "wall_seconds": 4.505807082000004
       },
       "cpu_single": {
-        "error": "[Errno 2] No such file or directory: 'sysbench'",
-        "wall_seconds": 0.00014830999998594052
+        "threads": 1,
+        "events_per_second": 5603.16,
+        "wall_seconds": 15.005148864999995
       },
       "cpu_multi": {
-        "error": "[Errno 2] No such file or directory: 'sysbench'",
-        "wall_seconds": 0.00013955999997961044,
+        "threads": 4,
+        "events_per_second": 22148.28,
+        "wall_seconds": 15.004869536000001,
         "cpu_accounting": {
-          "wall_seconds": 0.0002442400000290945,
-          "cpu_per_wall": 0.0,
+          "wall_seconds": 15.00504345600001,
+          "steal_pct": 0.0,
+          "cpu_per_wall": 3.996970097145446,
           "nr_throttled": 0,
           "throttled_ms": 0.0
         }
       },
       "memory": {
-        "error": "[Errno 2] No such file or directory: 'sysbench'",
-        "wall_seconds": 9.389999991071818e-05
+        "threads": 4,
+        "buffer": "256M",
+        "mib_per_second": 83270.48,
+        "wall_seconds": 13.131405497000003
       },
       "disk": {
-        "error": "[Errno 2] No such file or directory: 'fio'",
-        "wall_seconds": 0.000107549999938783
+        "seq_write": {
+          "mb_per_second": 703.267147,
+          "iops": 669.621434,
+          "p99_latency_us": 31326.208,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 73.875834,
+          "iops": 69.388027,
+          "p99_latency_us": 283115.52,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 371.874532,
+          "iops": 90787.614159,
+          "p99_latency_us": 897.024,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 327.851747,
+          "iops": 80039.864009,
+          "p99_latency_us": 700.416,
+          "direct": true
+        },
+        "wall_seconds": 69.259690172
       },
       "fsync": {
-        "error": "[Errno 2] No such file or directory: 'fio'",
-        "wall_seconds": 7.602999994560378e-05
+        "writes_per_second": 2676.932307,
+        "sync_mean_us": 370.068222098,
+        "sync_p99_us": 1155.072,
+        "wall_seconds": 10.264030587999997
       },
       "download": {
-        "mb_per_second": 452.5118768665685,
+        "mb_per_second": 354.83467632888676,
         "bytes": 1000000000,
-        "seconds": 2.209886747999917,
+        "seconds": 2.8182138519999853,
         "streams": 4,
         "requests": 20,
         "errors": [],
-        "wall_seconds": 2.2099512180000147
+        "wall_seconds": 2.818256192000007
       },
       "compile_redis": {
         "version": "8.10.3",
         "jobs": 4,
-        "seconds": 26.68798484900003,
+        "seconds": 26.19508663900001,
         "github_download": {
-          "mb_per_second": 11.994151,
+          "mb_per_second": 4.924973,
           "bytes": 4780701,
-          "seconds": 0.398586,
-          "connect_seconds": 0.060476,
-          "ttfb_seconds": 0.286874
+          "seconds": 0.970706,
+          "connect_seconds": 0.074671,
+          "ttfb_seconds": 0.349292
         },
         "cpu_accounting": {
-          "wall_seconds": 26.687986468999952,
-          "steal_pct": 0.009377344336084021,
-          "cpu_per_wall": 3.595513101427156,
+          "wall_seconds": 26.195088059,
+          "steal_pct": 0.009560229445506692,
+          "cpu_per_wall": 3.6138495807604416,
           "nr_throttled": 0,
           "throttled_ms": 0.0
         },
-        "wall_seconds": 27.202823199000022
+        "wall_seconds": 27.280475663999994
       },
       "cache": {
         "size_mb": 1024,
-        "save_seconds": 5.885163307189941,
-        "restore_seconds": 16.967719078063965
+        "save_seconds": 6.232208967208862,
+        "restore_seconds": 17.57726263999939
       },
       "docker": {
-        "cold_seconds": 39.860650284,
+        "cold_seconds": 31.277321726,
         "cache": "gha",
-        "cached_seconds": 17.064616562999998
+        "cached_seconds": 23.700496388
       }
     },
     "cpu_accounting": {
-      "wall_seconds": 1416.486764191,
-      "steal_pct": 0.0045899983935005625,
-      "cpu_per_wall": 0.07280823415169846,
+      "wall_seconds": 162.46906846599998,
+      "steal_pct": 0.003078391232741769,
+      "cpu_per_wall": 1.5701825117153683,
       "nr_throttled": 0,
       "throttled_ms": 0.0
     },
     "timing": {
-      "queue_seconds": 25.0,
-      "job_seconds": 1456.0
+      "queue_seconds": 8.0,
+      "job_seconds": 203.0
     }
   },
   {
