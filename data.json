@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-01T08:21:07.303277+00:00",
- "sample_count": 108,
+ "generated_at": "2026-12-01T14:46:57.908986+00:00",
+ "sample_count": 111,
  "benchmark_versions": [
   6
  ],
@@ -8,6 +8,10 @@
   {
    "run_id": "46535601969",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
+  },
+  {
+   "run_id": "46670070072",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46670070072"
   }
  ],
  "metrics": [
@@ -1697,6 +1701,94 @@
    "sample_count": 3,
    "measured_at": "2026-11-30T23:21:06.146547+00:00",
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
+  },
+  {
+   "provider": "archil",
+   "provider_name": "Archil",
+   "label": "archil-ubuntu-24.04-4cpu",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.009,
+   "billing": "per minute, rounded up",
+   "pricing_caveat": "Needs the Developer plan, with a $10 monthly minimum that usage counts toward. Uploads such as cache saves cost $0.07 per GB.",
+   "cpu_models": [
+    "AMD EPYC"
+   ],
+   "vcpus": 4,
+   "memory_gib": 15.6,
+   "disk_gb": 1081,
+   "virtualization": "kvm",
+   "location": "Boardman, US",
+   "coordinates": [
+    45.8399,
+    -119.7006
+   ],
+   "network": "AS16509 Amazon.com, Inc.",
+   "medians": {
+    "queue": 8.0,
+    "apt_install": null,
+    "cpu_single": null,
+    "cpu_multi": null,
+    "memory": null,
+    "seq_read": null,
+    "seq_write": null,
+    "rand_read": null,
+    "rand_write": null,
+    "fsync": null,
+    "download": 225.70746009240767,
+    "cache_save": 6.304993391036987,
+    "cache_restore": 18.944108486175537,
+    "docker_cold": 33.423212448,
+    "docker_cached": 14.808552146999997,
+    "redis_build": 26.959282653000002,
+    "redis_cost": 0.009
+   },
+   "ranges": {
+    "queue": [
+     8.0,
+     11.0
+    ],
+    "apt_install": null,
+    "cpu_single": null,
+    "cpu_multi": null,
+    "memory": null,
+    "seq_read": null,
+    "seq_write": null,
+    "rand_read": null,
+    "rand_write": null,
+    "fsync": null,
+    "download": [
+     106.78177375117214,
+     238.66859507072832
+    ],
+    "cache_save": [
+     6.201435565948486,
+     6.464969873428345
+    ],
+    "cache_restore": [
+     18.508614778518677,
+     21.43172025680542
+    ],
+    "docker_cold": [
+     32.500186463000006,
+     43.312478248999994
+    ],
+    "docker_cached": [
+     13.833947944999998,
+     18.365505655
+    ],
+    "redis_build": [
+     26.08631807500001,
+     27.22976892700001
+    ],
+    "redis_cost": [
+     0.009,
+     0.009
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-12-01T14:41:24.609372+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46670070072"
   },
   {
    "provider": "avrea",
@@ -4091,6 +4183,7 @@
   }
  ],
  "colors": {
+  "archil": "#66a80f",
   "avrea": "#4269d0",
   "bitrise": "#492f5c",
   "blacksmith": "#efb118",
@@ -4158,6 +4251,114 @@
    "error": "the cached build didn't reuse the npm ci layer"
   },
   {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "apt_install",
+   "error": "['sudo', 'apt-get', 'update', '-qq'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.gz  File has unexpected size (1862480 != 1862525). Mirror sync in progress? [IP: 104.20.28.246 80]"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "cpu_single",
+   "error": "[Errno 2] No such file or directory: 'sysbench'"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "cpu_multi",
+   "error": "[Errno 2] No such file or directory: 'sysbench'"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "memory",
+   "error": "[Errno 2] No such file or directory: 'sysbench'"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "disk",
+   "error": "[Errno 2] No such file or directory: 'fio'"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "fsync",
+   "error": "[Errno 2] No such file or directory: 'fio'"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "apt_install",
+   "error": "['sudo', 'apt-get', 'update', '-qq'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.gz  File has unexpected size (1862480 != 1862525). Mirror sync in progress? [IP: 104.20.28.246 80]"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "cpu_single",
+   "error": "[Errno 2] No such file or directory: 'sysbench'"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "cpu_multi",
+   "error": "[Errno 2] No such file or directory: 'sysbench'"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "memory",
+   "error": "[Errno 2] No such file or directory: 'sysbench'"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "disk",
+   "error": "[Errno 2] No such file or directory: 'fio'"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "fsync",
+   "error": "[Errno 2] No such file or directory: 'fio'"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "apt_install",
+   "error": "['sudo', 'apt-get', 'update', '-qq'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.gz  File has unexpected size (1862480 != 1862525). Mirror sync in progress? [IP: 104.20.28.246 80]"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "cpu_single",
+   "error": "[Errno 2] No such file or directory: 'sysbench'"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "cpu_multi",
+   "error": "[Errno 2] No such file or directory: 'sysbench'"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "memory",
+   "error": "[Errno 2] No such file or directory: 'sysbench'"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "disk",
+   "error": "[Errno 2] No such file or directory: 'fio'"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46670070072",
+   "benchmark": "fsync",
+   "error": "[Errno 2] No such file or directory: 'fio'"
+  },
+  {
    "label": "bitrise-runner-linux-x64",
    "run_id": "46535601969",
    "benchmark": "docker",
@@ -4219,6 +4420,10 @@
   }
  ],
  "compliance": {
+  "archil": {
+   "soc2": "Type II",
+   "source": "https://archil.com/"
+  },
   "avrea": {
    "soc2": "Type II",
    "iso27001": true,
