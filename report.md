@@ -63,7 +63,7 @@ Benchmark version 6. 111 samples from 2 workflow run(s). Benchmark values are me
 | groundbox | `groundbox-macos` | 21.0 (20.0 to 186) | 5.5 (5.4 to 5.7) | – | – | 98,902 (97,840 to 99,031) | 14,186 (14,137 to 14,313) | 12,140 (11,649 to 14,051) | 113,718 (112,995 to 114,185) | 62,886 (60,886 to 64,214) | – | 37.6 (33.8 to 62.8) | **1.2 (1.2 to 1.2)** | – | – | – | **12.3 (12.2 to 12.7)** | $0.0108 |
 | luxor | `luxor-macos-26-small` | 27.0 (26.0 to 27.0) | 4.9 (4.7 to 5.1) | – | – | 107,173 (100,024 to 107,756) | 13,571 (13,550 to 16,967) | 11,901 (10,625 to 14,720) | 97,205 (95,917 to 131,728) | 59,602 (59,095 to 75,994) | – | 241 (94.4 to 243) | 4.0 (3.0 to 4.0) | 3.6 (3.1 to 4.6) | – | – | 19.5 (18.3 to 19.7) | $0.0267 ($0.0253 to $0.0267) |
 | warpbuild | `warp-macos-26-arm64-6x` | 31.0 (27.0 to 32.0) | 4.3 (4.1 to 4.7) | – | – | 161,722 (148,991 to 166,212) | 7,143 (6,900 to 7,587) | 5,775 (4,210 to 6,297) | 14,658 (13,950 to 15,632) | 8,922 (8,668 to 8,973) | – | 416 (155 to 441) | 5.1 (0.9 to 5.5) | 20.2 (15.0 to 25.4) | – | – | 14.8 (14.4 to 15.2) | $0.0800 |
-| archil | `archil-ubuntu-24.04-4cpu` | 8.0 (8.0 to 11.0) | – | – | – | – | – | – | – | – | – | 226 (107 to 239) | 6.3 (6.2 to 6.5) | 18.9 (18.5 to 21.4) | 33.4 (32.5 to 43.3) | 14.8 (13.8 to 18.4) | 27.0 (26.1 to 27.2) | $0.0090\* |
+| archil | `archil-ubuntu-24.04-4cpu` | 7.0 (7.0 to 25.0) | – | – | – | – | – | – | – | – | – | 469 (453 to 536) | 6.0 (5.9 to 6.3) | 17.0 (16.4 to 18.3) | 30.4 (29.0 to 39.9) | 16.4 (13.8 to 17.1) | 26.7 (26.4 to 26.8) | $0.0090\* |
 | avrea | `avrea-ubuntu-24.04-4-vcpu` | 8.0 (8.0 to 9.0) | 3.1 (3.0 to 3.1) | 6,778 (6,764 to 6,799) | 26,808 (26,643 to 26,863) | 21,313 (21,225 to 21,351) | 15,854 (15,509 to 18,098) | 10,191 (10,012 to 10,217) | 242,340 (105,913 to 295,226) | 101,391 (88,394 to 135,036) | 28,803 (26,771 to 30,052) | 355 (308 to 637) | 3.9 (3.8 to 4.0) | 2.3 (2.1 to 2.4) | 10.2 (9.9 to 11.3) | 4.2 (3.9 to 4.3) | 22.6 (22.5 to 22.8) | $0.0031 |
 | bitrise | `bitrise-runner-linux-x64` | 38.0 (38.0 to 41.0) | 14.3 (14.1 to 15.2) | 4,829 (4,812 to 5,119) | 9,933 (9,883 to 10,666) | 31,020 (28,120 to 62,033) | **44,516 (42,821 to 45,665)** | 5,086 (5,013 to 5,102) | 188,294 (183,715 to 194,730) | 192,787 (190,912 to 196,905) | 6,488 (6,381 to 6,507) | 455 (434 to 461) | 6.8 (6.5 to 7.0) | 4.8 (4.7 to 5.0) | – | – | 46.6 (40.6 to 50.5) | $0.0125\* |
 | blacksmith | `blacksmith-4vcpu-ubuntu-2404` | 10.0 | 11.8 (11.2 to 13.3) | 5,645 (5,253 to 5,875) | 21,549 (18,769 to 22,383) | 12,411 (11,687 to 16,821) | 3,956 (2,633 to 4,725) | 1,424 (1,104 to 1,841) | 394,199 (380,414 to 562,985) | 259,653 (243,538 to 357,034) | 25,111 (19,484 to 30,242) | 242 (172 to 382) | 3.3 (3.1 to 3.8) | 3.5 (3.4 to 4.4) | **7.5 (5.9 to 9.8)** | 4.5 (4.2 to 4.8) | 36.6 (32.0 to 42.6) | $0.0080 |
@@ -111,19 +111,19 @@ Benchmark version 6. 111 samples from 2 workflow run(s). Benchmark values are me
 - `boat` docker: the cached build didn't reuse the npm ci layer
 - `boat` docker: the cached build didn't reuse the npm ci layer
 - `boat` docker: the cached build didn't reuse the npm ci layer
-- `archil-ubuntu-24.04-4cpu` apt_install: ['sudo', 'apt-get', 'update', '-qq'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.gz  File has unexpected size (1862480 != 1862525). Mirror sync in progress? [IP: 104.20.28.246 80]
+- `archil-ubuntu-24.04-4cpu` apt_install: ['sudo', 'env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', '-qq', 'sysbench', 'fio', 'build-essential'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/l/luajit2/libluajit2-5.1-2_2.1-20230410-1build1_amd64.deb  Connection failed [IP: 104.20.28.246 80]
 - `archil-ubuntu-24.04-4cpu` cpu_single: [Errno 2] No such file or directory: 'sysbench'
 - `archil-ubuntu-24.04-4cpu` cpu_multi: [Errno 2] No such file or directory: 'sysbench'
 - `archil-ubuntu-24.04-4cpu` memory: [Errno 2] No such file or directory: 'sysbench'
 - `archil-ubuntu-24.04-4cpu` disk: [Errno 2] No such file or directory: 'fio'
 - `archil-ubuntu-24.04-4cpu` fsync: [Errno 2] No such file or directory: 'fio'
-- `archil-ubuntu-24.04-4cpu` apt_install: ['sudo', 'apt-get', 'update', '-qq'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.gz  File has unexpected size (1862480 != 1862525). Mirror sync in progress? [IP: 104.20.28.246 80]
+- `archil-ubuntu-24.04-4cpu` apt_install: ['sudo', 'env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', '-qq', 'sysbench', 'fio', 'build-essential'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/l/luajit2/libluajit2-5.1-common_2.1-20230410-1build1_all.deb  Connection failed [IP: 172.66.152.176 80]
 - `archil-ubuntu-24.04-4cpu` cpu_single: [Errno 2] No such file or directory: 'sysbench'
 - `archil-ubuntu-24.04-4cpu` cpu_multi: [Errno 2] No such file or directory: 'sysbench'
 - `archil-ubuntu-24.04-4cpu` memory: [Errno 2] No such file or directory: 'sysbench'
 - `archil-ubuntu-24.04-4cpu` disk: [Errno 2] No such file or directory: 'fio'
 - `archil-ubuntu-24.04-4cpu` fsync: [Errno 2] No such file or directory: 'fio'
-- `archil-ubuntu-24.04-4cpu` apt_install: ['sudo', 'apt-get', 'update', '-qq'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.gz  File has unexpected size (1862480 != 1862525). Mirror sync in progress? [IP: 104.20.28.246 80]
+- `archil-ubuntu-24.04-4cpu` apt_install: ['sudo', 'env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', '-qq', 'sysbench', 'fio', 'build-essential'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/l/luajit2/libluajit2-5.1-2_2.1-20230410-1build1_amd64.deb  Connection failed [IP: 172.66.152.176 80]
 - `archil-ubuntu-24.04-4cpu` cpu_single: [Errno 2] No such file or directory: 'sysbench'
 - `archil-ubuntu-24.04-4cpu` cpu_multi: [Errno 2] No such file or directory: 'sysbench'
 - `archil-ubuntu-24.04-4cpu` memory: [Errno 2] No such file or directory: 'sysbench'

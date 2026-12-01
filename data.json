@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T14:46:57.908986+00:00",
+ "generated_at": "2026-12-01T15:13:55.378497+00:00",
  "sample_count": 111,
  "benchmark_versions": [
   6
@@ -10,8 +10,8 @@
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
   },
   {
-   "run_id": "46670070072",
-   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46670070072"
+   "run_id": "46671625896",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46671625896"
   }
  ],
  "metrics": [
@@ -1725,7 +1725,7 @@
    ],
    "network": "AS16509 Amazon.com, Inc.",
    "medians": {
-    "queue": 8.0,
+    "queue": 7.0,
     "apt_install": null,
     "cpu_single": null,
     "cpu_multi": null,
@@ -1735,18 +1735,18 @@
     "rand_read": null,
     "rand_write": null,
     "fsync": null,
-    "download": 225.70746009240767,
-    "cache_save": 6.304993391036987,
-    "cache_restore": 18.944108486175537,
-    "docker_cold": 33.423212448,
-    "docker_cached": 14.808552146999997,
-    "redis_build": 26.959282653000002,
+    "download": 469.2529901538489,
+    "cache_save": 5.994181394577026,
+    "cache_restore": 16.967719078063965,
+    "docker_cold": 30.393481578000003,
+    "docker_cached": 16.406945222,
+    "redis_build": 26.68798484900003,
     "redis_cost": 0.009
    },
    "ranges": {
     "queue": [
-     8.0,
-     11.0
+     7.0,
+     25.0
     ],
     "apt_install": null,
     "cpu_single": null,
@@ -1758,28 +1758,28 @@
     "rand_write": null,
     "fsync": null,
     "download": [
-     106.78177375117214,
-     238.66859507072832
+     452.5118768665685,
+     536.4772159985739
     ],
     "cache_save": [
-     6.201435565948486,
-     6.464969873428345
+     5.885163307189941,
+     6.323756217956543
     ],
     "cache_restore": [
-     18.508614778518677,
-     21.43172025680542
+     16.39429807662964,
+     18.25861120223999
     ],
     "docker_cold": [
-     32.500186463000006,
-     43.312478248999994
+     29.042320849,
+     39.860650284
     ],
     "docker_cached": [
-     13.833947944999998,
-     18.365505655
+     13.794816098000002,
+     17.064616562999998
     ],
     "redis_build": [
-     26.08631807500001,
-     27.22976892700001
+     26.378158507999842,
+     26.780999704000124
     ],
     "redis_cost": [
      0.009,
@@ -1787,8 +1787,8 @@
     ]
    },
    "sample_count": 3,
-   "measured_at": "2026-12-01T14:41:24.609372+00:00",
-   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46670070072"
+   "measured_at": "2026-12-01T14:49:42.089499+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46671625896"
   },
   {
    "provider": "avrea",
@@ -4252,109 +4252,109 @@
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "apt_install",
-   "error": "['sudo', 'apt-get', 'update', '-qq'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.gz  File has unexpected size (1862480 != 1862525). Mirror sync in progress? [IP: 104.20.28.246 80]"
+   "error": "['sudo', 'env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', '-qq', 'sysbench', 'fio', 'build-essential'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/l/luajit2/libluajit2-5.1-2_2.1-20230410-1build1_amd64.deb  Connection failed [IP: 104.20.28.246 80]"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "cpu_single",
    "error": "[Errno 2] No such file or directory: 'sysbench'"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "cpu_multi",
    "error": "[Errno 2] No such file or directory: 'sysbench'"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "memory",
    "error": "[Errno 2] No such file or directory: 'sysbench'"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "disk",
    "error": "[Errno 2] No such file or directory: 'fio'"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "fsync",
    "error": "[Errno 2] No such file or directory: 'fio'"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "apt_install",
-   "error": "['sudo', 'apt-get', 'update', '-qq'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.gz  File has unexpected size (1862480 != 1862525). Mirror sync in progress? [IP: 104.20.28.246 80]"
+   "error": "['sudo', 'env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', '-qq', 'sysbench', 'fio', 'build-essential'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/l/luajit2/libluajit2-5.1-common_2.1-20230410-1build1_all.deb  Connection failed [IP: 172.66.152.176 80]"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "cpu_single",
    "error": "[Errno 2] No such file or directory: 'sysbench'"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "cpu_multi",
    "error": "[Errno 2] No such file or directory: 'sysbench'"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "memory",
    "error": "[Errno 2] No such file or directory: 'sysbench'"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "disk",
    "error": "[Errno 2] No such file or directory: 'fio'"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "fsync",
    "error": "[Errno 2] No such file or directory: 'fio'"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "apt_install",
-   "error": "['sudo', 'apt-get', 'update', '-qq'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.gz  File has unexpected size (1862480 != 1862525). Mirror sync in progress? [IP: 104.20.28.246 80]"
+   "error": "['sudo', 'env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', '-qq', 'sysbench', 'fio', 'build-essential'] exited 100: E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/l/luajit2/libluajit2-5.1-2_2.1-20230410-1build1_amd64.deb  Connection failed [IP: 172.66.152.176 80]"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "cpu_single",
    "error": "[Errno 2] No such file or directory: 'sysbench'"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "cpu_multi",
    "error": "[Errno 2] No such file or directory: 'sysbench'"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "memory",
    "error": "[Errno 2] No such file or directory: 'sysbench'"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "disk",
    "error": "[Errno 2] No such file or directory: 'fio'"
   },
   {
    "label": "archil-ubuntu-24.04-4cpu",
-   "run_id": "46670070072",
+   "run_id": "46671625896",
    "benchmark": "fsync",
    "error": "[Errno 2] No such file or directory: 'fio'"
   },
