@@ -405,13 +405,24 @@
         "wall_seconds": 10.269249830999996
       },
       "download": {
-        "mb_per_second": 766.4446568255726,
+        "mb_per_second": 677.6032834958398,
         "bytes": 1000000000,
-        "seconds": 1.3047256460000085,
+        "seconds": 1.4757897790000003,
         "streams": 4,
         "requests": 20,
         "errors": [],
-        "wall_seconds": 1.304816155999987
+        "cache_status": {
+          "HIT": 20
+        },
+        "warmup": {
+          "mb_per_second": 675.1851987931678,
+          "bytes": 1000000000,
+          "requests": 20,
+          "cache_status": {
+            "HIT": 20
+          }
+        },
+        "wall_seconds": 2.9570001379999997
       },
       "compile_redis": {
         "version": "8.10.3",
@@ -458,7 +469,21 @@
     "buildkite": {
       "build_url": "https://buildkite.com/daniel-lockyer/runners/builds/43",
       "job_url": "https://buildkite.com/daniel-lockyer/runners/builds/43#01a23792-98cc-4f72-a31a-83d19315d7bc"
-    }
+    },
+    "updates": [
+      {
+        "benchmarks": [
+          "download"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "46930592280",
+          "run_attempt": "1",
+          "sha": "b002ac7c22230a322d6a4afda23337d922114fcf"
+        },
+        "started_at": "2026-12-02T17:01:08.586063+00:00"
+      }
+    ]
   },
   {
     "schema_version": 1,
@@ -866,13 +891,24 @@
         "wall_seconds": 10.268104662000013
       },
       "download": {
-        "mb_per_second": 742.5478635251736,
+        "mb_per_second": 724.5844158038799,
         "bytes": 1000000000,
-        "seconds": 1.3467145340000002,
+        "seconds": 1.3801014460000003,
         "streams": 4,
         "requests": 20,
         "errors": [],
-        "wall_seconds": 1.346786686999991
+        "cache_status": {
+          "HIT": 20
+        },
+        "warmup": {
+          "mb_per_second": 707.9626485448205,
+          "bytes": 1000000000,
+          "requests": 20,
+          "cache_status": {
+            "HIT": 20
+          }
+        },
+        "wall_seconds": 2.792751812
       },
       "compile_redis": {
         "version": "8.10.3",
@@ -919,7 +955,21 @@
     "buildkite": {
       "build_url": "https://buildkite.com/daniel-lockyer/runners/builds/45",
       "job_url": "https://buildkite.com/daniel-lockyer/runners/builds/45#01a23792-9ca4-4abf-976b-2cca3f097720"
-    }
+    },
+    "updates": [
+      {
+        "benchmarks": [
+          "download"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "46930592280",
+          "run_attempt": "1",
+          "sha": "b002ac7c22230a322d6a4afda23337d922114fcf"
+        },
+        "started_at": "2026-12-02T17:01:07.940075+00:00"
+      }
+    ]
   },
   {
     "schema_version": 1,
@@ -1327,13 +1377,24 @@
         "wall_seconds": 10.26874171999998
       },
       "download": {
-        "mb_per_second": 584.4368625852904,
+        "mb_per_second": 816.9613589392758,
         "bytes": 1000000000,
-        "seconds": 1.7110488129999908,
+        "seconds": 1.2240481010000002,
         "streams": 4,
         "requests": 20,
         "errors": [],
-        "wall_seconds": 1.711099163
+        "cache_status": {
+          "HIT": 20
+        },
+        "warmup": {
+          "mb_per_second": 617.8142045316282,
+          "bytes": 1000000000,
+          "requests": 20,
+          "cache_status": {
+            "HIT": 20
+          }
+        },
+        "wall_seconds": 2.8428248730000005
       },
       "compile_redis": {
         "version": "8.10.3",
@@ -1380,6 +1441,20 @@
     "buildkite": {
       "build_url": "https://buildkite.com/daniel-lockyer/runners/builds/44",
       "job_url": "https://buildkite.com/daniel-lockyer/runners/builds/44#01a23792-9954-4e3a-b60a-60bfa57fcc32"
-    }
+    },
+    "updates": [
+      {
+        "benchmarks": [
+          "download"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "46930592280",
+          "run_attempt": "1",
+          "sha": "b002ac7c22230a322d6a4afda23337d922114fcf"
+        },
+        "started_at": "2026-12-02T17:01:08.923592+00:00"
+      }
+    ]
   }
 ]

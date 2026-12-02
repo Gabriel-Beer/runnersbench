@@ -395,13 +395,24 @@
         "wall_seconds": 10.270224794
       },
       "download": {
-        "mb_per_second": 488.87455035042336,
+        "mb_per_second": 639.0086622052489,
         "bytes": 1000000000,
-        "seconds": 2.045514537999992,
+        "seconds": 1.5649240130000006,
         "streams": 4,
         "requests": 20,
         "errors": [],
-        "wall_seconds": 2.0456181540000102
+        "cache_status": {
+          "HIT": 20
+        },
+        "warmup": {
+          "mb_per_second": 617.5539570246856,
+          "bytes": 1000000000,
+          "requests": 20,
+          "cache_status": {
+            "HIT": 20
+          }
+        },
+        "wall_seconds": 3.184365207999999
       },
       "compile_redis": {
         "version": "8.10.3",
@@ -444,7 +455,21 @@
     "timing": {
       "queue_seconds": 12.0,
       "job_seconds": 176.0
-    }
+    },
+    "updates": [
+      {
+        "benchmarks": [
+          "download"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "46930592280",
+          "run_attempt": "1",
+          "sha": "b002ac7c22230a322d6a4afda23337d922114fcf"
+        },
+        "started_at": "2026-12-02T17:01:00.378081+00:00"
+      }
+    ]
   },
   {
     "schema_version": 1,
@@ -842,13 +867,24 @@
         "wall_seconds": 10.270186335999995
       },
       "download": {
-        "mb_per_second": 466.0520902068281,
+        "mb_per_second": 627.3956058162901,
         "bytes": 1000000000,
-        "seconds": 2.1456828990000076,
+        "seconds": 1.593890666,
         "streams": 4,
         "requests": 20,
         "errors": [],
-        "wall_seconds": 2.14580994100001
+        "cache_status": {
+          "HIT": 20
+        },
+        "warmup": {
+          "mb_per_second": 594.8894751334301,
+          "bytes": 1000000000,
+          "requests": 20,
+          "cache_status": {
+            "HIT": 20
+          }
+        },
+        "wall_seconds": 3.2749882790000004
       },
       "compile_redis": {
         "version": "8.10.3",
@@ -891,7 +927,21 @@
     "timing": {
       "queue_seconds": 12.0,
       "job_seconds": 179.0
-    }
+    },
+    "updates": [
+      {
+        "benchmarks": [
+          "download"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "46930592280",
+          "run_attempt": "1",
+          "sha": "b002ac7c22230a322d6a4afda23337d922114fcf"
+        },
+        "started_at": "2026-12-02T17:00:58.969332+00:00"
+      }
+    ]
   },
   {
     "schema_version": 1,
@@ -1289,13 +1339,24 @@
         "wall_seconds": 10.267486935000022
       },
       "download": {
-        "mb_per_second": 567.5591200483095,
+        "mb_per_second": 695.47539592072,
         "bytes": 1000000000,
-        "seconds": 1.7619309859999817,
+        "seconds": 1.4378653880000005,
         "streams": 4,
         "requests": 20,
         "errors": [],
-        "wall_seconds": 1.7620002230000011
+        "cache_status": {
+          "HIT": 20
+        },
+        "warmup": {
+          "mb_per_second": 448.98922613759265,
+          "bytes": 1000000000,
+          "requests": 20,
+          "cache_status": {
+            "HIT": 20
+          }
+        },
+        "wall_seconds": 3.6652510629999995
       },
       "compile_redis": {
         "version": "8.10.3",
@@ -1338,6 +1399,20 @@
     "timing": {
       "queue_seconds": 12.0,
       "job_seconds": 182.0
-    }
+    },
+    "updates": [
+      {
+        "benchmarks": [
+          "download"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "46930592280",
+          "run_attempt": "1",
+          "sha": "b002ac7c22230a322d6a4afda23337d922114fcf"
+        },
+        "started_at": "2026-12-02T17:00:58.442446+00:00"
+      }
+    ]
   }
 ]

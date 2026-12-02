@@ -135,13 +135,24 @@
         "skipped": "fsync doesn't flush to disk on macOS"
       },
       "download": {
-        "mb_per_second": 425.10927794269946,
+        "mb_per_second": 308.6663438496171,
         "bytes": 1000000000,
-        "seconds": 2.3523363329999825,
+        "seconds": 3.2397442090000013,
         "streams": 4,
         "requests": 20,
         "errors": [],
-        "wall_seconds": 2.352428458999981
+        "cache_status": {
+          "HIT, HIT": 20
+        },
+        "warmup": {
+          "mb_per_second": 318.4594207063905,
+          "bytes": 1000000000,
+          "requests": 20,
+          "cache_status": {
+            "HIT, HIT": 20
+          }
+        },
+        "wall_seconds": 6.3800339579999985
       },
       "compile_redis": {
         "version": "8.10.3",
@@ -174,7 +185,21 @@
     "timing": {
       "queue_seconds": 35.0,
       "job_seconds": 133.0
-    }
+    },
+    "updates": [
+      {
+        "benchmarks": [
+          "download"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "46930592280",
+          "run_attempt": "1",
+          "sha": "b002ac7c22230a322d6a4afda23337d922114fcf"
+        },
+        "started_at": "2026-12-02T17:02:01.144144+00:00"
+      }
+    ]
   },
   {
     "schema_version": 1,
@@ -312,13 +337,24 @@
         "skipped": "fsync doesn't flush to disk on macOS"
       },
       "download": {
-        "mb_per_second": 113.34629266004627,
+        "mb_per_second": 287.15540588537186,
         "bytes": 1000000000,
-        "seconds": 8.822520583,
+        "seconds": 3.4824348750000027,
         "streams": 4,
         "requests": 20,
         "errors": [],
-        "wall_seconds": 8.822600082999998
+        "cache_status": {
+          "HIT, HIT": 20
+        },
+        "warmup": {
+          "mb_per_second": 252.54457601175048,
+          "bytes": 1000000000,
+          "requests": 20,
+          "cache_status": {
+            "HIT, HIT": 20
+          }
+        },
+        "wall_seconds": 7.442269916999997
       },
       "compile_redis": {
         "version": "8.10.3",
@@ -351,7 +387,21 @@
     "timing": {
       "queue_seconds": 25.0,
       "job_seconds": 138.0
-    }
+    },
+    "updates": [
+      {
+        "benchmarks": [
+          "download"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "46930592280",
+          "run_attempt": "1",
+          "sha": "b002ac7c22230a322d6a4afda23337d922114fcf"
+        },
+        "started_at": "2026-12-02T17:02:10.641529+00:00"
+      }
+    ]
   },
   {
     "schema_version": 1,
@@ -489,13 +539,24 @@
         "skipped": "fsync doesn't flush to disk on macOS"
       },
       "download": {
-        "mb_per_second": 129.65090058614845,
+        "mb_per_second": 293.4585377158212,
         "bytes": 1000000000,
-        "seconds": 7.7130200830000035,
+        "seconds": 3.407636416999999,
         "streams": 4,
         "requests": 20,
         "errors": [],
-        "wall_seconds": 7.713099458000002
+        "cache_status": {
+          "HIT, HIT": 20
+        },
+        "warmup": {
+          "mb_per_second": 306.1731784073743,
+          "bytes": 1000000000,
+          "requests": 20,
+          "cache_status": {
+            "HIT, HIT": 20
+          }
+        },
+        "wall_seconds": 6.673901542000003
       },
       "compile_redis": {
         "version": "8.10.3",
@@ -528,6 +589,20 @@
     "timing": {
       "queue_seconds": 26.0,
       "job_seconds": 137.0
-    }
+    },
+    "updates": [
+      {
+        "benchmarks": [
+          "download"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "46930592280",
+          "run_attempt": "1",
+          "sha": "b002ac7c22230a322d6a4afda23337d922114fcf"
+        },
+        "started_at": "2026-12-02T17:02:10.054722+00:00"
+      }
+    ]
   }
 ]
