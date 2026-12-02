@@ -301,6 +301,18 @@
       "pricing_source": "https://heaven.dev/pricing"
     },
     {
+      "provider": "latchkey",
+      "name": "Latchkey",
+      "label": "latchkey-medium",
+      "arch": "x64",
+      "price_per_minute": 0.005,
+      "billing": {"increment_seconds": 60},
+      "pricing_caveat": "Needs a plan: Developer is $5 a month with 2,000 free small-equivalent minutes (1,000 on this size), and extra seats are $5 a month each.",
+      "enabled": true,
+      "notes": "latchkey.dev. Ubuntu 24.04, 4 vCPU, 16 GB, 100 GB disk, a fresh VM per job on AWS m6a-class hardware. Its GitHub App asks for write access to code, workflows and pull requests, for its self-healing.",
+      "pricing_source": "https://latchkey.dev/pricing"
+    },
+    {
       "provider": "blaze",
       "name": "Blaze",
       "label": "blaze/compute/ubuntu-22.04",
