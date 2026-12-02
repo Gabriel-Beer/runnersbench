@@ -19,6 +19,15 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
+const NS = "http://www.w3.org/2000/svg";
+
+function svg(tag, attrs = {}, ...children) {
+  const node = document.createElementNS(NS, tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  node.append(...children.filter((c) => c !== null && c !== undefined));
+  return node;
+}
+
 function fmt(value, metric) {
   if (value === null || value === undefined) return "–";
   if (metric.label.startsWith("$")) return `$${value.toFixed(4)}`;
@@ -159,6 +168,26 @@ function ratioToBest(value, bestValue, metric) {
   return value > 0 ? Math.min(bestValue / value, 1) : 1;
 }
 
+// How many times better a value is than a baseline's: above 1 is better, whichever way the metric points.
+function relative(value, base, metric) {
+  if (value === null || value === undefined || base === null || base === undefined) return null;
+  if (metric.higher_is_better) return base > 0 ? value / base : null;
+  return value > 0 ? base / value : null;
+}
+
+function times(ratio) {
+  if (ratio >= 9.95) return `${Math.round(ratio)}×`;
+  return `${ratio >= 0.095 ? ratio.toFixed(1) : ratio.toFixed(2)}×`;
+}
+
+// "2.1× faster than GitHub", in the metric's own terms. Within 5% counts as the same.
+function comparison(ratio, metric, other) {
+  if (Math.abs(Math.log(ratio)) < Math.log(1.05)) return other ? `about the same as ${other}` : "about the same";
+  const [up, down] = metric.key === "redis_cost" ? ["cheaper", "more expensive"] : unit(metric) === " s" ? ["faster", "slower"] : ["better", "worse"];
+  const text = ratio > 1 ? `${times(ratio)} ${up}` : `${times(1 / ratio)} ${down}`;
+  return other ? `${text} than ${other}` : text;
+}
+
 // Green at the best, amber at half as good, red at a quarter or worse.
 function heatHue(ratio) {
   const t = Math.min(Math.max(1 + Math.log2(ratio) / 2, 0), 1);
@@ -169,6 +198,9 @@ function renderTables(data) {
   const { runners, metrics } = data;
   const bests = Object.fromEntries(metrics.map((m) => [m.key, best(runners, m)]));
   const withFees = Object.fromEntries(metrics.map((m) => [m.key, lowestWithFees(runners, m)]));
+  const baseline = runners.find((r) => r.provider === "github") ?? null;
+  document.getElementById("vs-control").hidden = !baseline;
+  document.getElementById("vs-legend").textContent = baseline ? `Multiples of ${baseline.label} · above 1× is better` : "";
   document.getElementById("benchmarks-caption").textContent =
     `${runners.length} runners · ${metrics.length} metrics · median of ${Math.max(...runners.map((r) => r.sample_count))} runs · benchmark v${data.benchmark_versions.join(", ")}`;
   const benchmarks = document.getElementById("benchmarks");
@@ -199,9 +231,13 @@ function renderTables(data) {
           const value = r.medians[m.key];
           const isBest = value !== null && value === bests[m.key] && eligible(r, m);
           const className = isBest ? "num best" : withFees[m.key] === r ? "num lowest-fees" : eligible(r, m) ? "num" : "num caveated";
-          const cell = textCell(compact(value, m), className);
+          const vsBase = baseline && r !== baseline ? relative(value, baseline.medians[m.key], m) : null;
+          const cell = el("td", { className },
+            el("span", { className: "raw-value", textContent: compact(value, m) }),
+            el("span", { className: "vs-value", textContent: r === baseline && value !== null ? "1×" : vsBase === null ? "–" : times(vsBase) }));
           if (value !== null) cell.append(caveat(r, m) ?? "");
           cell.title = rangeText(r, m);
+          if (vsBase !== null) cell.title += ` · ${comparison(vsBase, m, "GitHub")}`;
           const ratio = eligible(r, m) ? ratioToBest(value, bests[m.key], m) : null;
           if (ratio !== null) {
             cell.style.setProperty("--heat", heatHue(ratio));
@@ -464,6 +500,233 @@ function renderBoards(data) {
   }
 }
 
+// Runners that no other runner beats on both build time and cost.
+function frontier(runners) {
+  const t = (r) => r.medians.redis_build;
+  const c = (r) => r.medians.redis_cost;
+  return runners.filter((r) => !runners.some((o) => o !== r && t(o) <= t(r) && c(o) <= c(r) && (t(o) < t(r) || c(o) < c(r))));
+}
+
+function niceStep(span, count) {
+  const raw = span / count || 1;
+  const power = 10 ** Math.floor(Math.log10(raw));
+  return [1, 2, 5, 10].map((f) => f * power).find((step) => step >= raw);
+}
+
+// 1-2-5 steps in cents, from the last one at or below low to the first one at or above high.
+function centTicks(low, high) {
+  const steps = [];
+  for (let e = -3; e <= 3; e++) for (const f of [1, 2, 5]) steps.push(Number((f * 10 ** e).toPrecision(1)));
+  const from = steps.findLastIndex((v) => v <= low);
+  const to = steps.findIndex((v) => v >= high);
+  return steps.slice(Math.max(from, 0), to + 1);
+}
+
+let measurer;
+function textWidth(text, font) {
+  measurer ??= document.createElement("canvas").getContext("2d");
+  measurer.font = font;
+  return measurer.measureText(text).width;
+}
+
+let scatterView = null;
+
+function renderScatter(view) {
+  scatterView = view;
+  drawScatter();
+}
+
+// Drawn at the container's pixel width, so text stays the same size on every screen.
+function drawScatter() {
+  const node = document.getElementById("scatter");
+  const { runners, metrics } = scatterView;
+  const cost = metrics.find((m) => m.key === "redis_cost");
+  const points = runners.filter((r) => r.medians.redis_build && r.medians.redis_cost);
+  const unpriced = runners.filter((r) => !points.includes(r));
+  node.replaceChildren();
+  if (points.length < 2) return;
+  const front = frontier(points.filter((r) => eligible(r, cost))).sort((a, b) => a.medians.redis_build - b.medians.redis_build);
+
+  const width = node.clientWidth;
+  node.dataset.width = width;
+  const height = Math.round(Math.min(Math.max(width * 0.5, 340), 540));
+  const pad = { top: 36, right: 16, bottom: 52, left: 56 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+  const secs = points.map((r) => r.medians.redis_build);
+  const step = niceStep(Math.max(...secs) - Math.min(...secs), width < 600 ? 4 : 7);
+  const x0 = Math.floor(Math.min(...secs) / step) * step;
+  const x1 = Math.max(Math.ceil(Math.max(...secs) / step) * step, x0 + step);
+  const cents = points.map((r) => r.medians.redis_cost * 100);
+  const yTicks = centTicks(Math.min(...cents), Math.max(...cents));
+  const [lo, hi] = [Math.log(yTicks[0]), Math.log(yTicks.at(-1))];
+  const sx = (v) => pad.left + ((v - x0) / (x1 - x0)) * plotW;
+  const sy = (c) => pad.top + ((hi - Math.log(c)) / (hi - lo || 1)) * plotH;
+
+  const chart = svg("svg", { width, height, viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": "Redis build time against cost per build for each runner" });
+  const grid = svg("g", { class: "axis" });
+  for (let v = x0; v <= x1 + step / 1000; v += step) {
+    grid.append(svg("line", { x1: sx(v), x2: sx(v), y1: pad.top, y2: pad.top + plotH }),
+      svg("text", { x: sx(v), y: pad.top + plotH + 18, "text-anchor": "middle" }, `${Math.round(v * 10) / 10}`));
+  }
+  for (const c of yTicks) {
+    grid.append(svg("line", { x1: pad.left, x2: pad.left + plotW, y1: sy(c), y2: sy(c) }),
+      svg("text", { x: pad.left - 8, y: sy(c) + 4, "text-anchor": "end" }, `${c}¢`));
+  }
+  grid.append(svg("text", { class: "title", x: pad.left + plotW / 2, y: height - 10, "text-anchor": "middle" }, "Redis build (s) · further left is faster"),
+    svg("text", { class: "title", x: pad.left - 8, y: 16 }, "Cost per Redis build, log scale · lower is cheaper"));
+  chart.append(grid);
+  if (front.length > 1) {
+    chart.append(svg("polyline", { class: "frontier", points: front.map((r) => `${sx(r.medians.redis_build)},${sy(r.medians.redis_cost * 100)}`).join(" ") }));
+  }
+
+  // Each label goes in the first spot around its dot that doesn't overlap a dot or another label.
+  // The far spots get a leader line back to the dot.
+  const family = getComputedStyle(node).fontFamily;
+  const taken = points.map((r) => {
+    const [x, y] = [sx(r.medians.redis_build), sy(r.medians.redis_cost * 100)];
+    return [x - 7, y - 7, x + 7, y + 7];
+  });
+  const clear = (box) => box[0] >= pad.left + 2 && box[2] <= width && box[1] >= pad.top - 6 && box[3] <= pad.top + plotH
+    && !taken.some((t) => box[0] < t[2] + 2 && box[2] + 2 > t[0] && box[1] < t[3] + 1 && box[3] + 1 > t[1]);
+  const order = [...front, ...points.filter((r) => !front.includes(r)).sort((a, b) => a.medians.redis_build - b.medians.redis_build)];
+  const groups = new Map();
+  for (const r of order) {
+    const [x, y] = [sx(r.medians.redis_build), sy(r.medians.redis_cost * 100)];
+    const onFront = front.includes(r);
+    const w = textWidth(r.provider_name, `${onFront ? 600 : 400} 12px ${family}`);
+    const near = [[10, 0], [-10 - w, 0], [-w / 2, -16], [-w / 2, 15], [8, -12], [8, 12], [-8 - w, -12], [-8 - w, 12]];
+    const far = [[18, -26], [18, 26], [-18 - w, -26], [-18 - w, 26], [-w / 2, -34], [-w / 2, 34]];
+    const spots = [...near, ...far].map(([dx, dy]) => [x + dx, y + dy + 4]);
+    const box = ([tx, ty]) => [tx, ty - 11, tx + w, ty + 2];
+    const index = spots.findIndex((s) => clear(box(s)));
+    const spot = spots[index];
+    const [tx, ty] = spot ?? spots[0];
+    let leader = null;
+    if (spot) {
+      taken.push(box(spot));
+      if (index >= near.length) {
+        const [ax, ay] = [Math.min(Math.max(x, tx), tx + w), ty < y ? ty + 2 : ty - 11];
+        const d = Math.hypot(ax - x, ay - y);
+        leader = svg("line", { class: "leader", x1: x + ((ax - x) / d) * 7, y1: y + ((ay - y) / d) * 7, x2: ax, y2: ay });
+      }
+    }
+    const tip = `${r.provider_name} · ${r.label}\n${fmt(r.medians.redis_build, { label: "" })} s · ${compact(r.medians.redis_cost, cost)} per build${eligible(r, cost) ? "" : " + fees"}`;
+    groups.set(r, svg("g", { class: onFront ? "pt front" : "pt" },
+      svg("title", {}, tip),
+      leader,
+      svg("circle", { class: eligible(r, cost) ? "dot" : "dot hollow", cx: x, cy: y, r: 6, style: `--provider:${color(r.provider)}` }),
+      svg("text", { class: spot ? "name" : "name spare", x: tx, y: ty }, r.provider_name)));
+  }
+  chart.append(...points.map((r) => groups.get(r)));
+  node.append(chart);
+
+  const notes = ["Bottom left is best."];
+  if (front.length) notes.push(`The dashed line joins the runners that nothing beats on both speed and cost: ${front.map((r) => r.provider_name).join(", ")}.`);
+  if (points.some((r) => !eligible(r, cost))) notes.push("Hollow dots leave out plan or other fees.");
+  if (chart.querySelector(".spare")) notes.push("Where dots crowd together, hover or tap one to see its name.");
+  if (unpriced.length) notes.push(`Not shown, no price: ${unpriced.map((r) => r.provider_name).join(", ")}.`);
+  node.append(el("p", { className: "caption scatter-notes", textContent: notes.join(" ") }));
+}
+
+function enableScatterResize() {
+  const node = document.getElementById("scatter");
+  new ResizeObserver(() => {
+    if (scatterView && String(node.clientWidth) !== node.dataset.width) drawScatter();
+  }).observe(node);
+}
+
+let comparePicks = (new URLSearchParams(location.search).get("compare") ?? "").split(",").filter(Boolean);
+
+function saveCompare() {
+  const url = new URL(location.href);
+  url.searchParams.set("compare", comparePicks.join(","));
+  history.replaceState(null, "", url);
+}
+
+// GitHub against the fastest Redis build, or the two fastest when there's no GitHub runner.
+function defaultCompare(runners, metrics) {
+  const order = ranked(runners, metrics.find((m) => m.key === "redis_build"));
+  const first = runners.find((r) => r.provider === "github") ?? order[1];
+  return [first, order.find((r) => r !== first)].filter(Boolean).map((r) => r.label);
+}
+
+function compareValue(value, metric) {
+  return metric.key === "redis_cost" ? compact(value, metric) : fmt(value, metric);
+}
+
+function renderCompare(data) {
+  const node = document.getElementById("compare");
+  const { runners, metrics } = data;
+  const byLabel = new Map(runners.map((r) => [r.label, r]));
+  let chosen = comparePicks.filter((label) => byLabel.has(label));
+  if (chosen.length < 2) chosen = defaultCompare(runners, metrics);
+  if (chosen.length < 2) return;
+  const picked = chosen.map((label) => byLabel.get(label));
+  const [base, ...others] = picked;
+
+  const sorted = [...runners].sort((a, b) => a.provider_name.localeCompare(b.provider_name) || a.label.localeCompare(b.label));
+  const selects = [0, 1, 2].map((i) => {
+    const select = el("select", {},
+      ...(i === 2 ? [el("option", { value: "", textContent: "Add a third runner" })] : []),
+      ...sorted.map((r) => el("option", { value: r.label, textContent: `${r.provider_name} · ${r.label}`, selected: r.label === chosen[i] })));
+    select.setAttribute("aria-label", i === 2 ? "Third runner" : i ? "Second runner" : "First runner");
+    select.addEventListener("change", () => {
+      const next = [...chosen];
+      next[i] = select.value;
+      comparePicks = [...new Set(next.filter(Boolean))];
+      saveCompare();
+      renderCompare(data);
+    });
+    return select;
+  });
+
+  const summary = others.map((r) => {
+    let better = 0;
+    let worse = 0;
+    let counted = 0;
+    for (const m of metrics) {
+      const ratio = relative(r.medians[m.key], base.medians[m.key], m);
+      if (ratio === null) continue;
+      counted++;
+      if (ratio >= 1.05) better++;
+      else if (ratio <= 1 / 1.05) worse++;
+    }
+    const same = counted - better - worse;
+    return el("li", {}, swatch(r), el("strong", { textContent: r.provider_name }),
+      ` is better than ${base.provider_name} on ${better} of ${counted} metrics, worse on ${worse}${same ? ` and about the same on ${same}` : ""}.`);
+  });
+
+  const tableNode = el("table", { id: "compare-table" });
+  table(
+    tableNode,
+    ["Metric", ...picked.map((r) => el("th", { className: "provider", style: `--provider:${color(r.provider)}` },
+      r.provider_name, el("span", { className: "sub", textContent: r.label })))],
+    metrics.filter((m) => picked.some((r) => r.medians[m.key] !== null)).map((m) => {
+      const values = picked.map((r) => (eligible(r, m) ? r.medians[m.key] : null)).filter((v) => v !== null);
+      const top = values.length > 1 ? (m.higher_is_better ? Math.max(...values) : Math.min(...values)) : null;
+      return [
+        el("td", {}, m.label.replace(/^\$ per (.*)/, "Cost per $1"), hint(m)),
+        ...picked.map((r) => {
+          const value = r.medians[m.key];
+          const ratio = r === base ? null : relative(value, base.medians[m.key], m);
+          const className = value !== null && value === top && eligible(r, m) ? "num win" : eligible(r, m) ? "num" : "num caveated";
+          const cell = el("td", { className, title: rangeText(r, m) }, compareValue(value, m), value === null ? null : caveat(r, m),
+            ratio === null ? null : el("span", { className: "sub", textContent: comparison(ratio, m) }));
+          return cell;
+        }),
+      ];
+    }),
+  );
+
+  node.replaceChildren(
+    el("div", { className: "compare-picks" }, selects[0], el("span", { className: "versus", textContent: "vs" }), selects[1], selects[2]),
+    el("ul", { className: "compare-summary" }, ...summary),
+    el("p", { className: "caption", textContent: `Each multiple compares with ${base.provider_name} · bold is the best of these runners` }),
+    el("div", { className: "scroll" }, tableNode),
+  );
+}
+
 // Miller projection in degree units, matching scripts/worldmap.py.
 function project([lat, lon]) {
   return [lon, (-180 / Math.PI) * 1.25 * Math.log(Math.tan(Math.PI / 4 + (0.4 * lat * Math.PI) / 180))];
@@ -502,14 +765,8 @@ function renderMap(data, everyRunner) {
     else markers.push({ point: city.point, cities: [city] });
   }
 
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", `${frame.x} ${frame.y} ${frame.width} ${frame.height}`);
-  svg.setAttribute("aria-hidden", "true");
-  const land = document.createElementNS(NS, "use");
-  land.setAttribute("href", "land.svg#land");
-  svg.append(land);
-  const canvas = el("div", { className: "map-canvas", style: `aspect-ratio:${frame.width} / ${frame.height}` }, svg);
+  const world = svg("svg", { viewBox: `${frame.x} ${frame.y} ${frame.width} ${frame.height}`, "aria-hidden": "true" }, svg("use", { href: "land.svg#land" }));
+  const canvas = el("div", { className: "map-canvas", style: `aspect-ratio:${frame.width} / ${frame.height}` }, world);
   const list = el("ul", { className: "map-list" });
 
   markers.forEach((marker, i) => {
@@ -552,15 +809,17 @@ function render(data, platform, afterRender) {
   const runners = data.runners.filter((r) => r.platform === platform);
   const labels = new Set(runners.map((r) => r.label));
   const view = { ...data, runners, errors: data.errors.filter((e) => labels.has(e.label)) };
-  for (const id of ["stats", "benchmarks", "runners", "map", "custom", "boards", "errors"]) {
+  for (const id of ["stats", "benchmarks", "runners", "map", "custom", "boards", "compare", "errors"]) {
     document.getElementById(id).replaceChildren();
   }
   document.getElementById("meta").textContent =
     `Updated ${new Date(data.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} · median of 3 runs · benchmark v${data.benchmark_versions.join(", ")}`;
   renderStats(view);
   renderTables(view);
+  renderScatter(view);
   renderCustom(view);
   renderBoards(view);
+  renderCompare(view);
   renderMap(view, data.runners);
   renderErrors(view);
   renderCaveats(runners);
@@ -605,6 +864,24 @@ function enableHeatMap(node) {
   apply();
 }
 
+// Off unless the visitor turned it on, which stores "1".
+function enableVsGithub(node) {
+  const toggle = document.getElementById("vs-toggle");
+  const control = document.getElementById("vs-control");
+  const legend = document.getElementById("vs-legend");
+  const apply = () => {
+    const on = toggle.checked && !control.hidden;
+    node.classList.toggle("vs", on);
+    legend.hidden = !on;
+  };
+  toggle.checked = localStorage.getItem("vs") === "1";
+  toggle.addEventListener("change", () => {
+    localStorage.setItem("vs", toggle.checked ? "1" : "");
+    apply();
+  });
+  return apply;
+}
+
 // Scrolls without touching location.hash, which holds the selected platform tab.
 function enableSectionNav() {
   const nav = document.querySelector(".section-nav");
@@ -641,11 +918,14 @@ async function main() {
   const resetHighlights = enableHighlighting(document.getElementById("benchmarks"));
   const applySort = enableSorting(document.getElementById("benchmarks"));
   enableHeatMap(document.getElementById("benchmarks"));
+  const applyVs = enableVsGithub(document.getElementById("benchmarks"));
+  enableScatterResize();
   document.querySelectorAll(".scroll").forEach(showOverflow);
   renderTabs(data, (platform) =>
     render(data, platform, () => {
       resetHighlights();
       applySort();
+      applyVs();
     }),
   );
   enableSectionNav();

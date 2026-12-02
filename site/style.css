@@ -241,6 +241,10 @@ td.lowest-fees { outline: 1.5px dashed var(--accent); outline-offset: -4px; }
 .heat-controls { display: inline-flex; align-items: center; gap: 20px; font-size: 13px; color: var(--muted); }
 .toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .toggle input { margin: 0; accent-color: var(--accent); }
+.toggle[hidden], .vs-legend[hidden] { display: none; }
+.vs-legend { font-size: 12px; }
+#benchmarks .vs-value, #benchmarks.vs .raw-value { display: none; }
+#benchmarks.vs .vs-value { display: inline; }
 .heat-legend { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; }
 .heat-legend[hidden] { display: none; }
 .heat-scale { width: 96px; height: 8px; background: linear-gradient(to left, hsl(10 65% 80%), hsl(70 65% 80%), hsl(130 65% 80%)); }
@@ -262,6 +266,39 @@ td.muted, td.muted a { color: var(--muted); }
   vertical-align: 0;
 }
 .row .val { text-align: right; min-width: 7ch; font-variant-numeric: tabular-nums; }
+
+/* Price and speed */
+
+.scatter { min-height: 340px; }
+.scatter svg { display: block; overflow: visible; font: 12px var(--body); }
+.scatter .axis line { stroke: var(--line); }
+.scatter .axis text { fill: var(--muted); font: 11px var(--mono); }
+.scatter .axis .title { font: 12px var(--body); }
+.scatter .frontier { fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: 0.5; }
+.scatter .dot { fill: var(--provider); stroke: var(--bg); stroke-width: 1.5; }
+.scatter .dot.hollow { fill: color-mix(in srgb, var(--provider) 25%, var(--bg)); stroke: var(--provider); stroke-width: 2.5; }
+.scatter .name { fill: var(--fg); }
+.scatter .leader { stroke: var(--muted); stroke-width: 1; }
+.scatter .front .name { font-weight: 600; }
+.scatter .name.spare { display: none; }
+.scatter .pt { cursor: default; transition: opacity 0.15s; }
+.scatter .pt:hover .name.spare { display: inline; }
+.scatter svg:has(.pt:hover) .pt:not(:hover) { opacity: 0.3; }
+.scatter-notes { margin-top: 10px; max-width: 110ch; white-space: normal; line-height: 1.6; }
+
+/* Compare */
+
+.compare-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; }
+.compare-picks select { font: 14px var(--body); max-width: 100%; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.compare-picks select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.compare-picks .versus { color: var(--muted); font-size: 13px; }
+.compare-summary { list-style: none; margin: 0 0 20px; padding: 0; }
+.compare-summary li { margin: 2px 0; }
+#compare-table th.provider { border-bottom: 3px solid var(--provider); vertical-align: bottom; }
+#compare-table .sub { display: block; font: 12px var(--body); color: var(--muted); }
+#compare-table th .sub { font-family: var(--mono); font-weight: 400; }
+#compare-table td.num { min-width: 12ch; }
+#compare-table td.win { font-weight: 600; }
 
 /* Errors */
 
@@ -321,4 +358,9 @@ footer a { color: var(--on-accent); }
   .custom .raw, .custom .row:not(.head) .raw { grid-row: 2; padding-left: 0; border-left: 0; font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
   .custom .head .raw { grid-row: 1; max-width: none; font-size: 11px; overflow-wrap: anywhere; }
   .custom .raw .caveat { display: none; }
+  #compare-table td:first-child { white-space: normal; min-width: 7.5em; }
+  #compare-table td.num { min-width: 0; }
+  #compare-table th .sub { display: none; }
+  .compare-picks select { width: 100%; }
+  .compare-picks .versus { display: none; }
 }

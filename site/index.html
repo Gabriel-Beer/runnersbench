@@ -61,7 +61,9 @@
   <nav class="section-nav" aria-label="Sections">
     <div class="wrap">
       <a href="#s-benchmarks">Benchmarks</a>
+      <a href="#s-value">Price and speed</a>
       <a href="#s-leaderboards">Leaderboards</a>
+      <a href="#s-compare">Compare</a>
       <a href="#s-runners">Runners</a>
       <a href="#s-locations">Locations</a>
       <a href="#questions">Questions</a>
@@ -74,17 +76,29 @@
         <p class="caption" id="benchmarks-caption"></p>
         <span class="heat-controls">
           <span class="heat-legend" id="heat-legend" hidden><span>best</span><span class="heat-scale" aria-hidden="true"></span><span>¼ or worse</span></span>
+          <span class="vs-legend" id="vs-legend" hidden></span>
+          <label class="toggle" id="vs-control"><input type="checkbox" id="vs-toggle"> Compared with GitHub</label>
           <label class="toggle"><input type="checkbox" id="heat-toggle"> Heat map</label>
         </span>
       </div>
       <div class="scroll bleed"><table id="benchmarks"></table></div>
       <p class="caption pricing-notes" hidden></p>
     </section>
+    <section id="s-value">
+      <h2>Price and speed</h2>
+      <p class="note">How long each runner takes to build Redis, against what that build costs.</p>
+      <div id="scatter" class="scatter"></div>
+    </section>
     <section id="s-leaderboards">
       <h2>Leaderboards</h2>
       <p class="note">Each metric ranked from best to worst, or combine the ones you care about.</p>
       <div id="custom" class="board custom"></div>
       <div id="boards" class="grid"></div>
+    </section>
+    <section id="s-compare">
+      <h2>Compare</h2>
+      <p class="note">Two or three runners side by side, with how many times better or worse each is than the first. The link keeps your picks.</p>
+      <div id="compare"></div>
     </section>
     <section id="s-runners">
       <h2>Runners</h2>
