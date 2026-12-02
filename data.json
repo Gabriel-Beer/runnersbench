@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T10:18:45.360329+00:00",
+ "generated_at": "2026-12-02T11:47:39.406917+00:00",
  "sample_count": 111,
  "benchmark_versions": [
   6
@@ -12,6 +12,10 @@
   {
    "run_id": "46693162666",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46693162666"
+  },
+  {
+   "run_id": "46873261125",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46873261125"
   }
  ],
  "metrics": [
@@ -2291,91 +2295,94 @@
    ],
    "network": "AS401483 Namespace Labs",
    "medians": {
-    "queue": 6.157,
-    "apt_install": 3.3228297149999975,
-    "cpu_single": 6774.61,
-    "cpu_multi": 25651.84,
-    "memory": 8622.83,
-    "seq_read": 4364.441589,
-    "seq_write": 2260.708048,
-    "rand_read": 606320.378641,
-    "rand_write": 359598.69342,
-    "fsync": 56681.731827,
-    "download": 552.3450350035316,
-    "cache_save": 4.2684478759765625,
-    "cache_restore": 5.2139506340026855,
-    "docker_cold": null,
-    "docker_cached": null,
-    "redis_build": 25.150792427,
-    "redis_cost": 0.006933333333333334
+    "queue": 5.987,
+    "apt_install": null,
+    "cpu_single": 6908.97,
+    "cpu_multi": 27046.07,
+    "memory": 21276.11,
+    "seq_read": 5576.584541,
+    "seq_write": 3359.972746,
+    "rand_read": 685925.671622,
+    "rand_write": 538781.014599,
+    "fsync": 65702.929707,
+    "download": 921.5839055412267,
+    "cache_save": 4.526508092880249,
+    "cache_restore": 5.2783403396606445,
+    "docker_cold": 9.575745213000001,
+    "docker_cached": 6.083650091,
+    "redis_build": 22.55065485199998,
+    "redis_cost": 0.0061333333333333335
    },
    "ranges": {
     "queue": [
-     5.692,
-     6.165
+     5.235,
+     16.156
     ],
-    "apt_install": [
-     3.245447155999999,
-     3.3312029649999992
-    ],
+    "apt_install": null,
     "cpu_single": [
-     6763.03,
-     6845.7
+     6856.63,
+     6966.3
     ],
     "cpu_multi": [
-     25103.7,
-     26187.83
+     26787.65,
+     27227.03
     ],
     "memory": [
-     7790.34,
-     8891.41
+     18688.53,
+     21882.08
     ],
     "seq_read": [
-     4338.368738,
-     4550.796073
+     5178.851227,
+     5818.370047
     ],
     "seq_write": [
-     2187.742927,
-     2599.456322
+     1747.230564,
+     3662.641507
     ],
     "rand_read": [
-     596139.990667,
-     612753.616426
+     637369.642024,
+     699835.877608
     ],
     "rand_write": [
-     344400.973268,
-     429933.804413
+     512843.010466,
+     579446.503566
     ],
     "fsync": [
-     54471.652835,
-     58192.480752
+     63242.575742,
+     70594.540546
     ],
     "download": [
-     473.07670379859877,
-     611.3866269241153
+     734.9022558760805,
+     929.0369420409934
     ],
     "cache_save": [
-     4.234738349914551,
-     5.345550298690796
+     4.276746988296509,
+     4.660221099853516
     ],
     "cache_restore": [
-     3.0959718227386475,
-     5.237066268920898
+     5.2673351764678955,
+     8.049265384674072
     ],
-    "docker_cold": null,
-    "docker_cached": null,
+    "docker_cold": [
+     9.510994622,
+     10.47839418
+    ],
+    "docker_cached": [
+     6.078627011,
+     6.088673171
+    ],
     "redis_build": [
-     24.28321152699999,
-     25.176388453999976
+     22.284316819999958,
+     22.812515251000036
     ],
     "redis_cost": [
-     0.006666666666666667,
-     0.006933333333333334
+     0.0061333333333333335,
+     0.0061333333333333335
     ]
    },
    "sample_count": 3,
-   "measured_at": "2026-11-30T23:20:26.394430+00:00",
-   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
+   "measured_at": "2026-12-02T11:39:47.269322+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46873261125"
   },
   {
    "provider": "celesto",
@@ -4312,6 +4319,30 @@
    "run_id": "46535601969",
    "benchmark": "docker",
    "error": "the cached build didn't reuse the npm ci layer"
+  },
+  {
+   "label": "buildkite-linux-amd64-4x16",
+   "run_id": "46873261125",
+   "benchmark": "apt_install",
+   "error": "package install timed out after 300s"
+  },
+  {
+   "label": "buildkite-linux-amd64-4x16",
+   "run_id": "46873261125",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the npm ci layer"
+  },
+  {
+   "label": "buildkite-linux-amd64-4x16",
+   "run_id": "46873261125",
+   "benchmark": "apt_install",
+   "error": "package install timed out after 300s"
+  },
+  {
+   "label": "buildkite-linux-amd64-4x16",
+   "run_id": "46873261125",
+   "benchmark": "apt_install",
+   "error": "package install timed out after 300s"
   },
   {
    "label": "warp-macos-26-arm64-6x",
