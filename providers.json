@@ -293,11 +293,11 @@
       "name": "Heaven",
       "label": "heaven-4vcpu-ubuntu-2404",
       "arch": "x64",
-      "price_per_minute": 0.00137,
+      "price_per_minute": 0.001333,
       "billing": {"increment_seconds": 60},
-      "pricing_caveat": "Capacity is a block you hold, not a charge per job: a 4 vCPU, 16 GiB block is $40 a month with unlimited minutes, or $0.0822 an hour (this rate) with a one-hour minimum. A block runs one 4 vCPU job at a time.",
-      "enabled": true,
-      "notes": "heaven.dev. Ubuntu 24.04, 4 vCPU, 16 GiB, a fresh VM per job, started ahead of the job in the account's own capacity.",
+      "pricing_caveat": "Capacity is a block you hold, not a charge per job: a 4 vCPU, 16 GiB block is $40 a month with unlimited minutes, or $0.08 an hour (this rate) with a one-hour minimum. A block runs one 4 vCPU job at a time.",
+      "enabled": false,
+      "notes": "heaven.dev. Ubuntu 24.04, 4 vCPU, 16 GiB, a fresh VM per job, started ahead of the job in the account's own capacity. Parked until the Heaven Runners app is installed on lockyer-labs.",
       "pricing_source": "https://heaven.dev/pricing"
     },
     {
