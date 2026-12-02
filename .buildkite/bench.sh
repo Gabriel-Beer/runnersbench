@@ -8,7 +8,9 @@ trap 'rm -rf -- "$RUNNER_TEMP"' EXIT
 cache_dir=.bench-work/cache-bench
 
 # Match the Actions benchmark: time a fresh save, remove the source, then time restore.
-if python3 bench/cache.py generate "$cache_dir" &&
+if [[ -n "${BENCH_ONLY:-}" && ",$BENCH_ONLY," != *,cache,* ]]; then
+  echo "Skipping the cache benchmark: not in BENCH_ONLY"
+elif python3 bench/cache.py generate "$cache_dir" &&
    buildkite-agent cache save --name benchmark --cache-fail-on-error &&
    python3 bench/cache.py saved "$cache_dir" &&
    buildkite-agent cache restore --name benchmark --cache-fail-on-error; then

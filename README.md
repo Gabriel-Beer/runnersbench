@@ -87,8 +87,13 @@ Run **Benchmark** from the Actions tab with `providers` (e.g. `depot,luxor`),
 `platforms` (e.g. `x64,arm64`),
 `repetitions` (default 3) and `force` (re-run runners that have results).
 
+- **Re-run some benchmarks everywhere** with `benchmarks` (e.g. `download` or
+  `disk,fsync`). Each runner that has results at the current version runs only
+  those, and [`scripts/partial.py`](scripts/partial.py) replaces them in its
+  stored samples, keeping the other benchmarks and queue times.
 - **Bump [`bench/VERSION`](bench/VERSION)** when a change makes new numbers
-  incomparable with stored ones; the next run re-benchmarks everything.
+  incomparable with stored ones; the next run re-benchmarks everything. When
+  only one benchmark changed, re-running it with `benchmarks` is enough.
 - **Prices and names** are read from `providers.json` at publish time, so
   fixing one needs no re-run.
 

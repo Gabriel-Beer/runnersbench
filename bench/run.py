@@ -47,6 +47,10 @@ BREW_PACKAGES = ["sysbench", "fio"]
 # The slowest successful install takes about 80 s; a stalled mirror can hang apt for over 20 minutes.
 PACKAGE_INSTALL_TIMEOUT = 300
 MACOS = sys.platform == "darwin"
+# Set by the workflow's benchmarks input to re-run some benchmarks; scripts/partial.py merges them into stored results.
+ONLY = sorted(filter(None, os.environ.get("BENCH_ONLY", "").split(",")))
+# The tools from the package install are only needed by these.
+NEEDS_PACKAGES = {"apt_install", "cpu_single", "cpu_multi", "memory", "disk", "fsync", "compile_redis"}
 CPU_FLAGS = ["avx2", "avx512f", "sha_ni", "aes", "vaes", "asimd", "sve", "sve2", "sha2"]
 # Buildkite hosted agents run jobs as root without sudo installed.
 SUDO = [] if os.geteuid() == 0 else ["sudo"]
@@ -421,6 +425,10 @@ def bench_compile_redis(workdir):
             "cpu_accounting": accounting}
 
 
+def wanted(*keys):
+    return not ONLY or any(k in ONLY for k in keys)
+
+
 def run(name, fn, *args):
     print(f"::group::{name}", flush=True)
     start = time.monotonic()
@@ -447,32 +455,38 @@ def main():
 
     system = run("system info", system_info, args.workdir)
     cpus = cpu_count()
-    # Stored as apt_install so older Linux results stay comparable.
-    benchmarks = {"apt_install": run("package install", bench_package_install)}
+    benchmarks = {}
+    if wanted(*NEEDS_PACKAGES):
+        # Stored as apt_install so older Linux results stay comparable.
+        benchmarks["apt_install"] = run("package install", bench_package_install)
     if MACOS:
         # Homebrew's sysbench reports ~1,000x Linux's events/s on Apple Silicon, so its prime search isn't doing the work.
         skipped = {"skipped": "sysbench's CPU test doesn't do real work on macOS"}
         benchmarks["cpu_single"], benchmarks["cpu_multi"] = skipped, dict(skipped)
-    else:
+    elif wanted("cpu_single", "cpu_multi"):
         run("sysbench cpu warm-up", bench_sysbench_cpu, cpus, WARMUP)
         benchmarks["cpu_single"] = run("sysbench cpu (1 thread)", bench_sysbench_cpu, 1)
         counters = cpu_counters()
         benchmarks["cpu_multi"] = run(f"sysbench cpu ({cpus} threads)", bench_sysbench_cpu, cpus)
         benchmarks["cpu_multi"]["cpu_accounting"] = cpu_accounting(counters, cpu_counters())
-    benchmarks["memory"] = run(f"sysbench memory ({cpus} threads)", bench_sysbench_memory, cpus)
-    benchmarks["disk"] = run("fio", bench_fio, args.workdir)
+    if wanted("memory"):
+        benchmarks["memory"] = run(f"sysbench memory ({cpus} threads)", bench_sysbench_memory, cpus)
+    if wanted("disk"):
+        benchmarks["disk"] = run("fio", bench_fio, args.workdir)
     if MACOS:
         # A plain fsync on macOS doesn't reach the disk (that needs F_FULLFSYNC), so it isn't comparable.
         benchmarks["fsync"] = {"skipped": "fsync doesn't flush to disk on macOS"}
-    else:
+    elif wanted("fsync"):
         benchmarks["fsync"] = run("fio fsync", bench_fsync, args.workdir)
-    benchmarks["download"] = run("download from GitHub", bench_download)
-    benchmarks["compile_redis"] = run("compile redis", bench_compile_redis, args.workdir)
+    if wanted("download"):
+        benchmarks["download"] = run("download from GitHub", bench_download)
+    if wanted("compile_redis"):
+        benchmarks["compile_redis"] = run("compile redis", bench_compile_redis, args.workdir)
     github_actions = os.environ.get("GITHUB_ACTIONS") == "true"
     cache = args.cache_result
     if cache is None and github_actions:
         cache = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "cache.json")
-    if cache is not None:
+    if cache is not None and wanted("cache"):
         benchmarks["cache"] = json.load(open(cache)) if os.path.exists(cache) else {"error": "cache steps didn't finish"}
     if github_actions:
         if MACOS:
@@ -493,6 +507,7 @@ def main():
         "finished_at": datetime.now(timezone.utc).isoformat(),
         "system": system,
         "benchmarks": benchmarks,
+        "only": ONLY or None,
         "cpu_accounting": cpu_accounting(run_counters, cpu_counters()),
     }
     os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)

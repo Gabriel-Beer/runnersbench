@@ -12,7 +12,7 @@ steps:
   # Like the Actions docker-cold and docker-cached jobs: the cached build runs on a fresh agent.
   - key: docker-cold
     label: ":docker: Docker build, no cache"
-    if: build.env("RUNNER_SPEC") != null
+    if: build.env("RUNNER_SPEC") != null && build.env("BENCH_DOCKER") != "0"
     command: .buildkite/docker.sh cold
     agents:
       queue: "${BENCH_QUEUE}"
@@ -20,7 +20,7 @@ steps:
     timeout_in_minutes: 20
   - key: docker-cached
     label: ":docker: Docker build, cached"
-    if: build.env("RUNNER_SPEC") != null
+    if: build.env("RUNNER_SPEC") != null && build.env("BENCH_DOCKER") != "0"
     depends_on: docker-cold
     allow_dependency_failure: true
     command: .buildkite/docker.sh cached

@@ -76,11 +76,14 @@ def main():
     bk = spec["buildkite"]
     pipeline = f"organizations/{bk['organization']}/pipelines/{bk['pipeline']}"
     env = {k: os.environ[k] for k in ("GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA")}
+    only = [k for k in os.environ.get("BENCH_ONLY", "").split(",") if k]
+    docker_wanted = not only or "docker" in only
     build = api(f"{pipeline}/builds", {
         "commit": os.environ["GITHUB_SHA"],
         "branch": os.environ["GITHUB_REF_NAME"],
         "message": f"Benchmark {spec['label']} ({spec['rep']}) for GitHub run {env['GITHUB_RUN_ID']}",
-        "env": {**env, "RUNNER_SPEC": json.dumps(spec), "BENCH_QUEUE": bk["queue"]},
+        "env": {**env, "RUNNER_SPEC": json.dumps(spec), "BENCH_QUEUE": bk["queue"], "BENCH_ONLY": ",".join(only),
+                "BENCH_DOCKER": "1" if docker_wanted else "0"},
     })
     print(f"::notice title=Buildkite build::{build['web_url']}", flush=True)
 
@@ -103,9 +106,10 @@ def main():
     result = artifact(pipeline, build, job, "result.json")
     if not result:
         sys.exit(f"No result.json artifact on {job['web_url']}")
-    cached = next((j for j in build["jobs"] if j.get("step_key") == "docker-cached"), None)
-    docker = cached and cached.get("state") == "passed" and artifact(pipeline, build, cached, "docker.json")
-    result.setdefault("benchmarks", {})["docker"] = docker or {"error": "docker jobs didn't finish"}
+    if docker_wanted:
+        cached = next((j for j in build["jobs"] if j.get("step_key") == "docker-cached"), None)
+        docker = cached and cached.get("state") == "passed" and artifact(pipeline, build, cached, "docker.json")
+        result.setdefault("benchmarks", {})["docker"] = docker or {"error": "docker jobs didn't finish"}
     result["timing"] = {
         "queue_seconds": seconds_between(job.get("runnable_at"), job.get("started_at")),
         "job_seconds": seconds_between(job.get("started_at"), job.get("finished_at")),
