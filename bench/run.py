@@ -59,7 +59,9 @@ class CommandError(Exception):
 
 def sh(cmd, cwd=None, timeout=None):
     try:
-        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, shell=isinstance(cmd, str), timeout=timeout)
+        # Never pass a terminal as stdin: apt-get under timeout stops (SIGTTOU) when it restores the terminal settings.
+        proc = subprocess.run(cmd, cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                              shell=isinstance(cmd, str), timeout=timeout)
     except subprocess.TimeoutExpired:
         raise CommandError(f"{cmd!r} timed out after {timeout:.0f}s")
     if proc.returncode != 0:
