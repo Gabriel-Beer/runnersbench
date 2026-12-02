@@ -915,6 +915,8 @@ function enableSectionNav() {
 async function main() {
   const data = await (await fetch("data.json", { cache: "no-cache" })).json();
   color = (provider) => data.colors[provider];
+  const version = Math.max(...data.benchmark_versions);
+  Object.assign(document.getElementById("version"), { textContent: `v${version}`, title: `Benchmark version ${version}` });
   const resetHighlights = enableHighlighting(document.getElementById("benchmarks"));
   const applySort = enableSorting(document.getElementById("benchmarks"));
   enableHeatMap(document.getElementById("benchmarks"));
