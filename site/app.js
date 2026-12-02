@@ -194,6 +194,12 @@ function heatHue(ratio) {
   return Math.round(10 + t * 120);
 }
 
+// Against GitHub: amber at the same, green at 4× better or more, red at 4× worse or more.
+function vsHue(ratio) {
+  const t = Math.min(Math.max(0.5 + Math.log2(ratio) / 4, 0), 1);
+  return Math.round(10 + t * 120);
+}
+
 function renderTables(data) {
   const { runners, metrics } = data;
   const bests = Object.fromEntries(metrics.map((m) => [m.key, best(runners, m)]));
@@ -238,6 +244,7 @@ function renderTables(data) {
           if (value !== null) cell.append(caveat(r, m) ?? "");
           cell.title = rangeText(r, m);
           if (vsBase !== null) cell.title += ` · ${comparison(vsBase, m, "GitHub")}`;
+          if (vsBase !== null && eligible(r, m)) cell.style.setProperty("--vsheat", vsHue(vsBase));
           const ratio = eligible(r, m) ? ratioToBest(value, bests[m.key], m) : null;
           if (ratio !== null) {
             cell.style.setProperty("--heat", heatHue(ratio));
@@ -869,10 +876,13 @@ function enableVsGithub(node) {
   const toggle = document.getElementById("vs-toggle");
   const control = document.getElementById("vs-control");
   const legend = document.getElementById("vs-legend");
+  const [heatBest, , heatWorst] = document.getElementById("heat-legend").children;
   const apply = () => {
     const on = toggle.checked && !control.hidden;
     node.classList.toggle("vs", on);
     legend.hidden = !on;
+    heatBest.textContent = on ? "4× better than GitHub" : "best";
+    heatWorst.textContent = on ? "4× worse" : "¼ or worse";
   };
   toggle.checked = localStorage.getItem("vs") === "1";
   toggle.addEventListener("change", () => {
