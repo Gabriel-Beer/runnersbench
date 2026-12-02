@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-02T17:06:49.018573+00:00",
- "sample_count": 111,
+ "generated_at": "2026-12-02T22:01:04.734468+00:00",
+ "sample_count": 114,
  "benchmark_versions": [
   6
  ],
@@ -16,6 +16,10 @@
   {
    "run_id": "46925197138",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46925197138"
+  },
+  {
+   "run_id": "46979727699",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46979727699"
   }
  ],
  "metrics": [
@@ -2962,6 +2966,121 @@
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
   },
   {
+   "provider": "heaven",
+   "provider_name": "Heaven",
+   "label": "heaven-4vcpu-ubuntu-2404",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.001333,
+   "billing": "per minute, rounded up",
+   "pricing_caveat": "Capacity is a block you hold, not a charge per job: a 4 vCPU, 16 GiB block is $40 a month with unlimited minutes, or $0.08 an hour (this rate) with a one-hour minimum. A block runs one 4 vCPU job at a time.",
+   "cpu_models": [
+    "AMD EPYC-Genoa-v2 Processor"
+   ],
+   "vcpus": 4,
+   "memory_gib": 15.8,
+   "disk_gb": 59,
+   "virtualization": "kvm",
+   "location": "Montr\u00e9al, CA",
+   "coordinates": [
+    45.5088,
+    -73.5878
+   ],
+   "network": "AS32613 Leaseweb Canada Inc.",
+   "medians": {
+    "queue": 2.0,
+    "apt_install": 7.51096008799999,
+    "cpu_single": 4627.91,
+    "cpu_multi": 17589.14,
+    "memory": 63253.84,
+    "seq_read": 1231.009924,
+    "seq_write": 86.394621,
+    "rand_read": 46774.89668,
+    "rand_write": 29696.820212,
+    "fsync": 1360.663934,
+    "download": 517.877417156918,
+    "cache_save": 12.885802984237671,
+    "cache_restore": 14.075176477432251,
+    "docker_cold": 30.50153164400001,
+    "docker_cached": 26.131640851,
+    "redis_build": 34.186771986,
+    "redis_cost": 0.001333
+   },
+   "ranges": {
+    "queue": [
+     2.0,
+     2.0
+    ],
+    "apt_install": [
+     7.392831897999997,
+     9.566942000999973
+    ],
+    "cpu_single": [
+     4616.76,
+     4703.9
+    ],
+    "cpu_multi": [
+     17571.26,
+     17775.92
+    ],
+    "memory": [
+     62114.12,
+     64205.02
+    ],
+    "seq_read": [
+     287.879996,
+     1742.784434
+    ],
+    "seq_write": [
+     72.885264,
+     1140.242705
+    ],
+    "rand_read": [
+     34213.304893,
+     64317.378841
+    ],
+    "rand_write": [
+     26927.804813,
+     30049.460072
+    ],
+    "fsync": [
+     1127.787221,
+     1421.357864
+    ],
+    "download": [
+     446.78923745292775,
+     545.9897374010925
+    ],
+    "cache_save": [
+     10.073590278625488,
+     13.046262741088867
+    ],
+    "cache_restore": [
+     12.798909425735474,
+     15.643325805664062
+    ],
+    "docker_cold": [
+     28.443334204999985,
+     32.44053322000002
+    ],
+    "docker_cached": [
+     25.555436482000005,
+     28.120932627000002
+    ],
+    "redis_build": [
+     33.723855254,
+     34.71246483800002
+    ],
+    "redis_cost": [
+     0.001333,
+     0.001333
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-12-02T21:57:21.961847+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46979727699"
+  },
+  {
    "provider": "homemade",
    "provider_name": "Homemade",
    "label": "homemade-small",
@@ -4232,6 +4351,7 @@
   "flamewill": "#97bbf5",
   "github": "#9c6b4e",
   "groundbox": "#9498a0",
+  "heaven": "#f08c00",
   "homemade": "#a9c934",
   "instabox": "#2e9fd8",
   "luxor": "#2f4b7c",
