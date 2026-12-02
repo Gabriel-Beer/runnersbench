@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-02T22:01:04.734468+00:00",
- "sample_count": 114,
+ "generated_at": "2026-12-02T22:19:22.788111+00:00",
+ "sample_count": 117,
  "benchmark_versions": [
   6
  ],
@@ -20,6 +20,10 @@
   {
    "run_id": "46979727699",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46979727699"
+  },
+  {
+   "run_id": "46982636392",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46982636392"
   }
  ],
  "metrics": [
@@ -3311,6 +3315,121 @@
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
   },
   {
+   "provider": "latchkey",
+   "provider_name": "Latchkey",
+   "label": "latchkey-medium",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.005,
+   "billing": "per minute, rounded up",
+   "pricing_caveat": "Needs a plan: Developer is $5 a month with 2,000 free small-equivalent minutes (1,000 on this size), and extra seats are $5 a month each.",
+   "cpu_models": [
+    "AMD EPYC 7R13 Processor"
+   ],
+   "vcpus": 4,
+   "memory_gib": 15.2,
+   "disk_gb": 103,
+   "virtualization": "amazon",
+   "location": "Ashburn, US",
+   "coordinates": [
+    39.0437,
+    -77.4875
+   ],
+   "network": "AS14618 Amazon.com, Inc.",
+   "medians": {
+    "queue": 43.0,
+    "apt_install": 33.520683575999996,
+    "cpu_single": 4075.47,
+    "cpu_multi": 9108.55,
+    "memory": 21501.95,
+    "seq_read": 131.262688,
+    "seq_write": 131.097997,
+    "rand_read": 2997.468523,
+    "rand_write": 2997.734994,
+    "fsync": 340.665933,
+    "download": 527.4838408068288,
+    "cache_save": 4.821698188781738,
+    "cache_restore": 6.2941343784332275,
+    "docker_cold": 24.26067839400001,
+    "docker_cached": 13.442794770999996,
+    "redis_build": 76.372556713,
+    "redis_cost": 0.01
+   },
+   "ranges": {
+    "queue": [
+     40.0,
+     49.0
+    ],
+    "apt_install": [
+     31.428873213999992,
+     34.711255660999996
+    ],
+    "cpu_single": [
+     4073.55,
+     4076.3
+    ],
+    "cpu_multi": [
+     9096.0,
+     9111.33
+    ],
+    "memory": [
+     21459.32,
+     21660.32
+    ],
+    "seq_read": [
+     24.534331,
+     131.332029
+    ],
+    "seq_write": [
+     131.08933,
+     131.106684
+    ],
+    "rand_read": [
+     2996.069549,
+     3195.123576
+    ],
+    "rand_write": [
+     2997.668377,
+     2997.734994
+    ],
+    "fsync": [
+     337.79866,
+     343.396981
+    ],
+    "download": [
+     479.9781699784578,
+     529.2264088220256
+    ],
+    "cache_save": [
+     4.623676776885986,
+     5.187232971191406
+    ],
+    "cache_restore": [
+     6.215129852294922,
+     6.808533430099487
+    ],
+    "docker_cold": [
+     23.220920076,
+     27.752532962000004
+    ],
+    "docker_cached": [
+     13.106454797000005,
+     13.701642362000001
+    ],
+    "redis_build": [
+     75.91991726399999,
+     80.395874526
+    ],
+    "redis_cost": [
+     0.01,
+     0.01
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-12-02T22:14:31.982255+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46982636392"
+  },
+  {
    "provider": "luxor",
    "provider_name": "Luxor",
    "label": "luxor-ubuntu-medium-4c-8g",
@@ -4354,6 +4473,7 @@
   "heaven": "#f08c00",
   "homemade": "#a9c934",
   "instabox": "#2e9fd8",
+  "latchkey": "#cc33aa",
   "luxor": "#2f4b7c",
   "monkci": "#5f3dc4",
   "namespace": "#d6336c",
