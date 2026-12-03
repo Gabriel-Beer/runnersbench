@@ -41,11 +41,12 @@ FSYNC_SECONDS = 10
 # sysbench writes the same buffer repeatedly, so each thread's buffer must be larger than the CPU caches.
 MEMORY_BUFFER = "256M"
 REDIS_URL = f"https://github.com/redis/redis/archive/refs/tags/{REDIS_VERSION}.tar.gz"
-# PostHog's lint at a fixed commit, with the ruff and oxlint versions its lockfiles pin there.
+# PostHog's lint and type check at a fixed commit, with the tool versions its lockfiles pin there.
 POSTHOG_COMMIT = "d6c597dcce1ddda132844d43f99c90a604fef6df"
 POSTHOG_URL = f"https://codeload.github.com/PostHog/posthog/tar.gz/{POSTHOG_COMMIT}"
 RUFF_VERSION = "0.15.22"
 OXLINT_VERSION = "1.78.0"
+TY_VERSION = "0.0.82"
 APT_PACKAGES = ["sysbench", "fio", "build-essential"]
 # macOS runners already have the Xcode command line tools, so only the benchmarks come from Homebrew.
 BREW_PACKAGES = ["sysbench", "fio"]
@@ -434,26 +435,33 @@ def wanted(*keys):
     return not ONLY or any(k in ONLY for k in keys)
 
 
-def bench_posthog_lint(workdir):
-    target = {("Linux", "x86_64"): "x86_64-unknown-linux-gnu", ("Linux", "aarch64"): "aarch64-unknown-linux-gnu",
-              ("Darwin", "arm64"): "aarch64-apple-darwin", ("Darwin", "x86_64"): "x86_64-apple-darwin"}[(platform.system(), platform.machine())]
-    root = os.path.join(workdir, "posthog-lint")
-    src, tools = os.path.join(root, "src"), os.path.join(root, "bin")
+def rust_target():
+    return {("Linux", "x86_64"): "x86_64-unknown-linux-gnu", ("Linux", "aarch64"): "aarch64-unknown-linux-gnu",
+            ("Darwin", "arm64"): "aarch64-apple-darwin", ("Darwin", "x86_64"): "x86_64-apple-darwin"}[(platform.system(), platform.machine())]
+
+
+def posthog_checkout(root, tools):
+    """Extracts PostHog's source into root/src and each (url, strip) tool tarball into root/bin."""
     shutil.rmtree(root, ignore_errors=True)
-    os.makedirs(src)
-    os.makedirs(tools)
+    os.makedirs(os.path.join(root, "src"))
+    os.makedirs(os.path.join(root, "bin"))
+    tarball = os.path.join(root, "download.tar.gz")
+    for url, dest, strip in [(POSTHOG_URL, "src", 1), *((url, "bin", strip) for url, strip in tools)]:
+        curl(url, tarball)
+        sh(["tar", "xzf", tarball, "-C", os.path.join(root, dest), f"--strip-components={strip}"])
+    os.remove(tarball)
+    return os.path.join(root, "src"), os.path.join(root, "bin")
+
+
+def bench_posthog_lint(workdir):
+    target = rust_target()
+    root = os.path.join(workdir, "posthog-lint")
     try:
         start = time.monotonic()
-        tarball = os.path.join(root, "posthog.tar.gz")
-        curl(POSTHOG_URL, tarball)
-        sh(["tar", "xzf", tarball, "-C", src, "--strip-components=1"])
-        os.remove(tarball)
-        for url, strip in [
+        src, tools = posthog_checkout(root, [
             (f"https://github.com/astral-sh/ruff/releases/download/{RUFF_VERSION}/ruff-{target}.tar.gz", 1),
             (f"https://github.com/oxc-project/oxc/releases/download/apps_v{OXLINT_VERSION}/oxlint-{target}.tar.gz", 0),
-        ]:
-            curl(url, os.path.join(root, "tool.tar.gz"))
-            sh(["tar", "xzf", os.path.join(root, "tool.tar.gz"), "-C", tools, f"--strip-components={strip}"])
+        ])
         ruff, oxlint = os.path.join(tools, "ruff"), os.path.join(tools, f"oxlint-{target}")
         setup = time.monotonic() - start
         # The commands from PostHog's CI. ruff's cache would skip work on a second run, so it's off.
@@ -471,6 +479,33 @@ def bench_posthog_lint(workdir):
         shutil.rmtree(root, ignore_errors=True)
     return {"seconds": sum(timings.values()), **timings, "setup_seconds": setup, "commit": POSTHOG_COMMIT,
             "ruff": RUFF_VERSION, "oxlint": OXLINT_VERSION}
+
+
+def bench_posthog_typecheck(workdir):
+    root = os.path.join(workdir, "posthog-typecheck")
+    try:
+        start = time.monotonic()
+        src, tools = posthog_checkout(root, [
+            (f"https://github.com/astral-sh/ty/releases/download/{TY_VERSION}/ty-{rust_target()}.tar.gz", 1),
+        ])
+        # PostHog's CI checks against its installed dependencies, which need minutes and system libraries to
+        # install. An empty environment leaves third-party imports unresolved instead, and stops ty picking up
+        # whatever the runner's own Python has installed.
+        env = os.path.join(root, "env")
+        os.makedirs(os.path.join(env, "lib", "python3.14", "site-packages"))
+        with open(os.path.join(env, "pyvenv.cfg"), "w") as f:
+            f.write("home = /usr/bin\nversion = 3.14.0\n")
+        setup = time.monotonic() - start
+        # Without dependencies ty reports errors CI doesn't, so they don't fail the benchmark.
+        start = time.monotonic()
+        out = sh([os.path.join(tools, "ty"), "check", "--no-progress", "--output-format", "concise", "--exit-zero",
+                  "--python", env, "--python-platform", "linux", "."], cwd=src)
+        seconds = time.monotonic() - start
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    found = re.search(r"Found (\d+) diagnostics?", out)
+    return {"seconds": seconds, "diagnostics": int(found.group(1)) if found else 0, "setup_seconds": setup,
+            "commit": POSTHOG_COMMIT, "ty": TY_VERSION}
 
 
 def run(name, fn, *args):
@@ -528,6 +563,11 @@ def main():
         benchmarks["compile_redis"] = run("compile redis", bench_compile_redis, args.workdir)
     if wanted("posthog_lint"):
         benchmarks["posthog_lint"] = run("lint PostHog", bench_posthog_lint, args.workdir)
+    if MACOS:
+        # ty needs about 7 GB, as much memory as GitHub's standard Mac has, so it measures swapping there.
+        benchmarks["posthog_typecheck"] = {"skipped": "ty needs more memory than the smallest Macs have"}
+    elif wanted("posthog_typecheck"):
+        benchmarks["posthog_typecheck"] = run("type check PostHog", bench_posthog_typecheck, args.workdir)
     github_actions = os.environ.get("GITHUB_ACTIONS") == "true"
     cache = args.cache_result
     if cache is None and github_actions:
