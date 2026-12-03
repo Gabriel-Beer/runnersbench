@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T14:06:08.631004+00:00",
+ "generated_at": "2026-12-03T19:04:39.184172+00:00",
  "sample_count": 117,
  "benchmark_versions": [
   6
@@ -18,12 +18,12 @@
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46925197138"
   },
   {
-   "run_id": "46979727699",
-   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46979727699"
-  },
-  {
    "run_id": "47010474250",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47010474250"
+  },
+  {
+   "run_id": "47180187133",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47180187133"
   }
  ],
  "metrics": [
@@ -2983,7 +2983,7 @@
    ],
    "vcpus": 4,
    "memory_gib": 15.8,
-   "disk_gb": 59,
+   "disk_gb": 8,
    "virtualization": "kvm",
    "location": "Montr\u00e9al, CA",
    "coordinates": [
@@ -2993,21 +2993,21 @@
    "network": "AS32613 Leaseweb Canada Inc.",
    "medians": {
     "queue": 2.0,
-    "apt_install": 7.51096008799999,
-    "cpu_single": 4627.91,
-    "cpu_multi": 17589.14,
-    "memory": 63253.84,
-    "seq_read": 1231.009924,
-    "seq_write": 86.394621,
-    "rand_read": 46774.89668,
-    "rand_write": 29696.820212,
-    "fsync": 1360.663934,
-    "download": 517.877417156918,
-    "cache_save": 12.885802984237671,
-    "cache_restore": 14.075176477432251,
-    "docker_cold": 30.50153164400001,
-    "docker_cached": 26.131640851,
-    "redis_build": 34.186771986,
+    "apt_install": 5.930159343999549,
+    "cpu_single": 4707.39,
+    "cpu_multi": 18067.35,
+    "memory": 90147.43,
+    "seq_read": 20165.498411,
+    "seq_write": 18811.457634,
+    "rand_read": 322338.177455,
+    "rand_write": 301794.747017,
+    "fsync": 486531.846815,
+    "download": 553.7270341446792,
+    "cache_save": 5.235981702804565,
+    "cache_restore": 10.131186962127686,
+    "docker_cold": 23.069010109000374,
+    "docker_cached": 10.405274615000003,
+    "redis_build": 34.06421449099798,
     "redis_cost": 0.001333
    },
    "ranges": {
@@ -3016,64 +3016,64 @@
      2.0
     ],
     "apt_install": [
-     7.392831897999997,
-     9.566942000999973
+     5.065714108000975,
+     6.3149658649999765
     ],
     "cpu_single": [
-     4616.76,
-     4703.9
+     4649.23,
+     4709.78
     ],
     "cpu_multi": [
-     17571.26,
-     17775.92
+     18044.05,
+     18248.85
     ],
     "memory": [
-     62114.12,
-     64205.02
+     79191.48,
+     96216.39
     ],
     "seq_read": [
-     287.879996,
-     1742.784434
+     18961.394006,
+     20203.17473
     ],
     "seq_write": [
-     72.885264,
-     1140.242705
+     14589.403172,
+     20652.424643
     ],
     "rand_read": [
-     34213.304893,
-     64317.378841
+     317636.424238,
+     329087.527498
     ],
     "rand_write": [
-     26927.804813,
-     30049.460072
+     299618.025465,
+     307206.319579
     ],
     "fsync": [
-     1127.787221,
-     1421.357864
+     473061.893811,
+     493540.345965
     ],
     "download": [
-     446.78923745292775,
-     545.9897374010925
+     530.3083630762321,
+     743.7864614527047
     ],
     "cache_save": [
-     10.073590278625488,
-     13.046262741088867
+     5.166694164276123,
+     5.553377151489258
     ],
     "cache_restore": [
-     12.798909425735474,
-     15.643325805664062
+     6.9668097496032715,
+     10.875067949295044
     ],
     "docker_cold": [
-     28.443334204999985,
-     32.44053322000002
+     22.105726404999587,
+     24.164060127000994
     ],
     "docker_cached": [
-     25.555436482000005,
-     28.120932627000002
+     10.109892572000007,
+     11.405300876000005
     ],
     "redis_build": [
-     33.723855254,
-     34.71246483800002
+     33.846994862997235,
+     35.02768380500129
     ],
     "redis_cost": [
      0.001333,
@@ -3081,8 +3081,8 @@
     ]
    },
    "sample_count": 3,
-   "measured_at": "2026-12-02T21:57:21.961847+00:00",
-   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46979727699"
+   "measured_at": "2026-12-03T19:01:22.009128+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47180187133"
   },
   {
    "provider": "homemade",
