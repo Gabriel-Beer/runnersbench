@@ -278,6 +278,17 @@
         "cold_seconds": 46.829728464000254,
         "cache": "gha",
         "error": "the cached build didn't reuse the npm ci layer"
+      },
+      "posthog_lint": {
+        "seconds": 6.29306145999999,
+        "ruff_check_seconds": 2.296043765999997,
+        "ruff_format_seconds": 2.074539143999999,
+        "oxlint_seconds": 1.922478549999994,
+        "setup_seconds": 35.53705778,
+        "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
+        "ruff": "0.15.22",
+        "oxlint": "1.78.0",
+        "wall_seconds": 42.75649181199998
       }
     },
     "cpu_accounting": {
@@ -303,6 +314,18 @@
           "sha": "b002ac7c22230a322d6a4afda23337d922114fcf"
         },
         "started_at": "2026-12-02T17:01:01.648552+00:00"
+      },
+      {
+        "benchmarks": [
+          "posthog_lint"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47229757895",
+          "run_attempt": "1",
+          "sha": "fd6281fb3b97c3c56962168fd904d40729226dc6"
+        },
+        "started_at": "2026-12-03T23:42:52.056888+00:00"
       }
     ]
   },
@@ -585,6 +608,17 @@
         "cold_seconds": 41.917891924,
         "cache": "gha",
         "error": "the cached build didn't reuse the npm ci layer"
+      },
+      "posthog_lint": {
+        "seconds": 6.349197215999993,
+        "ruff_check_seconds": 2.2523027059999094,
+        "ruff_format_seconds": 2.0897985600000766,
+        "oxlint_seconds": 2.007095950000007,
+        "setup_seconds": 35.187616564999985,
+        "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
+        "ruff": "0.15.22",
+        "oxlint": "1.78.0",
+        "wall_seconds": 42.48943756199992
       }
     },
     "cpu_accounting": {
@@ -610,6 +644,18 @@
           "sha": "b002ac7c22230a322d6a4afda23337d922114fcf"
         },
         "started_at": "2026-12-02T17:01:02.070498+00:00"
+      },
+      {
+        "benchmarks": [
+          "posthog_lint"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47229757895",
+          "run_attempt": "1",
+          "sha": "fd6281fb3b97c3c56962168fd904d40729226dc6"
+        },
+        "started_at": "2026-12-03T23:42:52.392762+00:00"
       }
     ]
   },
@@ -892,6 +938,17 @@
         "cold_seconds": 45.81738520600004,
         "cache": "gha",
         "error": "the cached build didn't reuse the npm ci layer"
+      },
+      "posthog_lint": {
+        "seconds": 5.601208405999984,
+        "ruff_check_seconds": 2.075310166999998,
+        "ruff_format_seconds": 1.8021030019999955,
+        "oxlint_seconds": 1.7237952369999903,
+        "setup_seconds": 37.99095053299999,
+        "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
+        "ruff": "0.15.22",
+        "oxlint": "1.78.0",
+        "wall_seconds": 44.44170226200001
       }
     },
     "cpu_accounting": {
@@ -917,6 +974,18 @@
           "sha": "b002ac7c22230a322d6a4afda23337d922114fcf"
         },
         "started_at": "2026-12-02T17:01:01.545989+00:00"
+      },
+      {
+        "benchmarks": [
+          "posthog_lint"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47229757895",
+          "run_attempt": "1",
+          "sha": "fd6281fb3b97c3c56962168fd904d40729226dc6"
+        },
+        "started_at": "2026-12-03T23:42:49.600236+00:00"
       }
     ]
   }

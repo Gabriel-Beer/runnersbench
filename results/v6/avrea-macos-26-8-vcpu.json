@@ -177,6 +177,17 @@
       },
       "docker": {
         "skipped": "no Docker on macOS runners"
+      },
+      "posthog_lint": {
+        "seconds": 2.7055095830000013,
+        "ruff_check_seconds": 0.9357593750000035,
+        "ruff_format_seconds": 0.8262438749999959,
+        "oxlint_seconds": 0.943506333000002,
+        "setup_seconds": 13.304678584000001,
+        "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
+        "ruff": "0.15.22",
+        "oxlint": "1.78.0",
+        "wall_seconds": 18.044840207999997
       }
     },
     "cpu_accounting": {
@@ -198,6 +209,18 @@
           "sha": "b002ac7c22230a322d6a4afda23337d922114fcf"
         },
         "started_at": "2026-12-02T17:02:01.144144+00:00"
+      },
+      {
+        "benchmarks": [
+          "posthog_lint"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47229757895",
+          "run_attempt": "1",
+          "sha": "fd6281fb3b97c3c56962168fd904d40729226dc6"
+        },
+        "started_at": "2026-12-03T23:43:18.490615+00:00"
       }
     ]
   },
@@ -379,6 +402,17 @@
       },
       "docker": {
         "skipped": "no Docker on macOS runners"
+      },
+      "posthog_lint": {
+        "seconds": 2.6929437079999943,
+        "ruff_check_seconds": 0.9410372499999937,
+        "ruff_format_seconds": 0.8091183330000007,
+        "oxlint_seconds": 0.9427881249999999,
+        "setup_seconds": 14.188605833000004,
+        "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
+        "ruff": "0.15.22",
+        "oxlint": "1.78.0",
+        "wall_seconds": 18.849417125000002
       }
     },
     "cpu_accounting": {
@@ -400,6 +434,18 @@
           "sha": "b002ac7c22230a322d6a4afda23337d922114fcf"
         },
         "started_at": "2026-12-02T17:02:10.641529+00:00"
+      },
+      {
+        "benchmarks": [
+          "posthog_lint"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47229757895",
+          "run_attempt": "1",
+          "sha": "fd6281fb3b97c3c56962168fd904d40729226dc6"
+        },
+        "started_at": "2026-12-03T23:43:18.542618+00:00"
       }
     ]
   },
@@ -581,6 +627,17 @@
       },
       "docker": {
         "skipped": "no Docker on macOS runners"
+      },
+      "posthog_lint": {
+        "seconds": 2.651388584000003,
+        "ruff_check_seconds": 0.9312327499999995,
+        "ruff_format_seconds": 0.803529417,
+        "oxlint_seconds": 0.9166264170000034,
+        "setup_seconds": 15.509623000000005,
+        "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
+        "ruff": "0.15.22",
+        "oxlint": "1.78.0",
+        "wall_seconds": 20.202513333
       }
     },
     "cpu_accounting": {
@@ -602,6 +659,18 @@
           "sha": "b002ac7c22230a322d6a4afda23337d922114fcf"
         },
         "started_at": "2026-12-02T17:02:10.054722+00:00"
+      },
+      {
+        "benchmarks": [
+          "posthog_lint"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47229757895",
+          "run_attempt": "1",
+          "sha": "fd6281fb3b97c3c56962168fd904d40729226dc6"
+        },
+        "started_at": "2026-12-03T23:43:14.349504+00:00"
       }
     ]
   }
