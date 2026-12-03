@@ -41,6 +41,11 @@ FSYNC_SECONDS = 10
 # sysbench writes the same buffer repeatedly, so each thread's buffer must be larger than the CPU caches.
 MEMORY_BUFFER = "256M"
 REDIS_URL = f"https://github.com/redis/redis/archive/refs/tags/{REDIS_VERSION}.tar.gz"
+# PostHog's lint at a fixed commit, with the ruff and oxlint versions its lockfiles pin there.
+POSTHOG_COMMIT = "d6c597dcce1ddda132844d43f99c90a604fef6df"
+POSTHOG_URL = f"https://codeload.github.com/PostHog/posthog/tar.gz/{POSTHOG_COMMIT}"
+RUFF_VERSION = "0.15.22"
+OXLINT_VERSION = "1.78.0"
 APT_PACKAGES = ["sysbench", "fio", "build-essential"]
 # macOS runners already have the Xcode command line tools, so only the benchmarks come from Homebrew.
 BREW_PACKAGES = ["sysbench", "fio"]
@@ -429,6 +434,45 @@ def wanted(*keys):
     return not ONLY or any(k in ONLY for k in keys)
 
 
+def bench_posthog_lint(workdir):
+    target = {("Linux", "x86_64"): "x86_64-unknown-linux-gnu", ("Linux", "aarch64"): "aarch64-unknown-linux-gnu",
+              ("Darwin", "arm64"): "aarch64-apple-darwin", ("Darwin", "x86_64"): "x86_64-apple-darwin"}[(platform.system(), platform.machine())]
+    root = os.path.join(workdir, "posthog-lint")
+    src, tools = os.path.join(root, "src"), os.path.join(root, "bin")
+    shutil.rmtree(root, ignore_errors=True)
+    os.makedirs(src)
+    os.makedirs(tools)
+    try:
+        start = time.monotonic()
+        tarball = os.path.join(root, "posthog.tar.gz")
+        curl(POSTHOG_URL, tarball)
+        sh(["tar", "xzf", tarball, "-C", src, "--strip-components=1"])
+        os.remove(tarball)
+        for url, strip in [
+            (f"https://github.com/astral-sh/ruff/releases/download/{RUFF_VERSION}/ruff-{target}.tar.gz", 1),
+            (f"https://github.com/oxc-project/oxc/releases/download/apps_v{OXLINT_VERSION}/oxlint-{target}.tar.gz", 0),
+        ]:
+            curl(url, os.path.join(root, "tool.tar.gz"))
+            sh(["tar", "xzf", os.path.join(root, "tool.tar.gz"), "-C", tools, f"--strip-components={strip}"])
+        ruff, oxlint = os.path.join(tools, "ruff"), os.path.join(tools, f"oxlint-{target}")
+        setup = time.monotonic() - start
+        # The commands from PostHog's CI. ruff's cache would skip work on a second run, so it's off.
+        steps = {
+            "ruff_check": [ruff, "check", "--no-cache", "."],
+            "ruff_format": [ruff, "format", "--check", "--no-cache", "."],
+            "oxlint": [oxlint, "--quiet"],
+        }
+        timings = {}
+        for name, cmd in steps.items():
+            start = time.monotonic()
+            sh(cmd, cwd=src)
+            timings[f"{name}_seconds"] = time.monotonic() - start
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    return {"seconds": sum(timings.values()), **timings, "setup_seconds": setup, "commit": POSTHOG_COMMIT,
+            "ruff": RUFF_VERSION, "oxlint": OXLINT_VERSION}
+
+
 def run(name, fn, *args):
     print(f"::group::{name}", flush=True)
     start = time.monotonic()
@@ -482,6 +526,8 @@ def main():
         benchmarks["download"] = run("download from GitHub", bench_download)
     if wanted("compile_redis"):
         benchmarks["compile_redis"] = run("compile redis", bench_compile_redis, args.workdir)
+    if wanted("posthog_lint"):
+        benchmarks["posthog_lint"] = run("lint PostHog", bench_posthog_lint, args.workdir)
     github_actions = os.environ.get("GITHUB_ACTIONS") == "true"
     cache = args.cache_result
     if cache is None and github_actions:

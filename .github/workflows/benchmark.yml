@@ -23,7 +23,7 @@ on:
         description: >-
           Comma-separated benchmarks to re-run on runners that have results, keeping the rest of their results,
           e.g. "download" or "disk,fsync". One of apt_install, cpu_single, cpu_multi, memory, disk, fsync,
-          download, compile_redis, cache, docker. Leave blank to run everything.
+          download, compile_redis, posthog_lint, cache, docker. Leave blank to run everything.
         required: false
         default: ""
   schedule:
@@ -60,7 +60,7 @@ jobs:
           version=$(cat bench/VERSION)
           only=$(jq -rn --arg s "$BENCHMARKS" '$s | split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(. != "")) | unique | join(",")')
           for key in ${only//,/ }; do
-            case " apt_install cpu_single cpu_multi memory disk fsync download compile_redis cache docker " in
+            case " apt_install cpu_single cpu_multi memory disk fsync download compile_redis posthog_lint cache docker " in
               *" $key "*) ;;
               *) echo "::error::Unknown benchmark: $key"; exit 1 ;;
             esac
