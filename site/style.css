@@ -159,7 +159,10 @@ td.caveated, .row.caveated .val { color: var(--muted); }
 .bleed { margin-inline: calc(-1 * clamp(24px, (100vw - 1192px) / 2, 228px)); }
 .bleed table { margin-inline: auto; }
 .bleed { padding-block: 40px 48px; }
-@media (min-width: 1100px) { .bleed { padding-inline: 32px; } }
+@media (min-width: 1100px) { .bleed { --bleed-pad: 32px; padding-inline: var(--bleed-pad); } }
+/* Sticky cells stop at the padding edge, so cells scrolled past would show in the padding; pin them to the outer edge instead. */
+.bleed :is(th, td):first-child { left: calc(-1 * var(--bleed-pad, 0px)); }
+.bleed tr.group th span { left: calc(7px - var(--bleed-pad, 0px)); }
 #benchmarks th, #benchmarks td { padding: 6px 7px; }
 /* Slanted names keep each column as narrow as its numbers. */
 #benchmarks { border-top: 0; }
