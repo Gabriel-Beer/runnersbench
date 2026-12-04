@@ -66,7 +66,7 @@ def questions(data):
 
     qa = [
         ("Which GitHub Actions runner is the fastest?",
-         " ".join(fastest) + " The CI job is a Redis build with make -j, PostHog's lint and Zod's test suite run back to back; times are the median of three runs."),
+         " ".join(fastest) + " The CI job is a Redis build with make -j, PostHog's lint and ty type check, and Zod's test suite run back to back; Macs skip the type check, which needs more memory than the smallest Macs have. Times are the median of three runs."),
         ("Which GitHub Actions runner is the cheapest?",
          " ".join(cheapest) + " Costs use each provider's list price and how it rounds a job's duration; providers that need a plan or charge other fees are listed but not ranked cheapest."),
         ("Which runner providers are compared?", " ".join(covered)
@@ -206,8 +206,8 @@ def llms_txt(data, names, qa):
            f"> Independent, open-source benchmarks of {len(names)} GitHub Actions runner providers ({join(names)}), "
            "run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. "
            f"Results are refreshed weekly; these were updated on {updated}.", "",
-           "The headline workload is a CI job: a Redis build with make -j, PostHog's lint (ruff and oxlint) and Zod's "
-           "Vitest suite, run back to back. Its cost uses each provider's list price and billing rounding. Synthetic "
+           "The headline workload is a CI job: a Redis build with make -j, PostHog's lint (ruff and oxlint) and type check (ty), "
+           "and Zod's Vitest suite, run back to back. Macs skip the type check, which needs more memory than the smallest Macs have. Its cost uses each provider's list price and billing rounding. Synthetic "
            "sysbench and fio hardware tests are in the data but not used for rankings, because a machine can be tuned for them.", ""]
     for label, runners in by_platform(data):
         header, rows = result_rows(data, runners)

@@ -128,13 +128,16 @@ def virtualization(system):
     return vm or raw
 
 
-# A Redis build, PostHog's lint and Zod's tests back to back, priced as one job so per-minute rounding weighs
-# about as much as it does on a real CI run.
-CI_JOB = ["compile_redis", "posthog_lint", "zod_test"]
+# A Redis build, PostHog's lint and type check, and Zod's tests back to back, priced as one job so per-minute
+# rounding weighs about as much as it does on a real CI run. Macs skip the type check: it needs more memory than
+# the smallest ones have.
+CI_JOB = ["compile_redis", "posthog_lint", "posthog_typecheck", "zod_test"]
+CI_JOB_MACOS = [key for key in CI_JOB if key != "posthog_typecheck"]
 
 
 def ci_job_seconds(r):
-    parts = [get(r, "benchmarks", key, "seconds") for key in CI_JOB]
+    keys = CI_JOB_MACOS if get(r, "spec", "os") == "macos" else CI_JOB
+    parts = [get(r, "benchmarks", key, "seconds") for key in keys]
     return None if None in parts else sum(parts)
 
 
