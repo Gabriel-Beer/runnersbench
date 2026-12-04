@@ -392,7 +392,7 @@ function enableSorting(node) {
     }
     for (const tr of node.querySelectorAll("tr")) {
       const cells = new Map([...tr.querySelectorAll("[data-col]")].map((c) => [c.dataset.col, c]));
-      tr.append(...order.map((col) => cells.get(col)));
+      if (cells.size) tr.append(...order.map((col) => cells.get(col)));
     }
     for (const td of node.querySelectorAll("tbody td[data-row]:not([data-col])")) {
       td.classList.toggle("sorted", td === label);
