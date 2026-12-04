@@ -931,6 +931,7 @@ function enableSectionNav() {
 }
 
 async function main() {
+  document.getElementById("static-results")?.remove();
   const data = await (await fetch("data.json", { cache: "no-cache" })).json();
   color = (provider) => data.colors[provider];
   const version = Math.max(...data.benchmark_versions);

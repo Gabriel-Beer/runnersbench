@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Write crawlable text into the built site from its data.json.
 
-The page renders its tables with JavaScript, so this fills index.html with an
-intro naming the providers, answers to common questions from the latest
-results, and matching JSON-LD, and writes robots.txt and sitemap.xml.
+The page renders its tables with JavaScript, which most AI crawlers don't run, so this fills index.html with an
+intro naming the providers, a static results table, answers to common questions from the latest results, and
+matching JSON-LD, and writes llms.txt, robots.txt and sitemap.xml.
 
 Usage: scripts/seo.py <site directory containing data.json and index.html>
 """
@@ -27,6 +27,10 @@ def join(items):
 
 def ranked(runners, key):
     return sorted((r for r in runners if r["medians"].get(key) is not None), key=lambda r: r["medians"][key])
+
+
+def ratio(x):
+    return f"{x:.1f}×" if x < 10 else f"{x:.0f}×"
 
 
 def by_platform(data):
@@ -57,6 +61,7 @@ def questions(data):
                 cheapest.append(f"{order[0]['provider_name']}'s compute cost was lower, at "
                                 f"${order[0]['medians']['ci_cost']:.4f}, but extra costs apply: {order[0]['pricing_caveat']}")
         covered.append(f"{label}: {join(sorted({r['provider_name'] for r in runners}))}.")
+    platforms = dict(by_platform(data))
     per_minute = sorted({r["provider_name"] for r in data["runners"] if (r.get("billing") or "").startswith("per minute")})
 
     qa = [
@@ -75,10 +80,151 @@ def questions(data):
         qa.append(("Why do some runners cost more for short jobs?",
                    f"{join(per_minute)} bill by the minute, rounding every job up, so a 25-second job is charged as a full minute. "
                    "Per-second providers charge only for the time used, which makes a large difference for short jobs."))
+
+    against = []
+    for label, runners in platforms.items():
+        github = next((r for r in runners if r["provider"] == "github" and r["medians"]["ci_job"]), None)
+        if not github:
+            continue
+        # Within 5% counts as the same, as on the site's Compare section.
+        speedup = {r["label"]: github["medians"]["ci_job"] / r["medians"]["ci_job"] for r in ranked(runners, "ci_job") if r is not github}
+        others = [r for r in ranked(runners, "ci_job") if r is not github]
+        faster = [r for r in others if speedup[r["label"]] >= 1.05]
+        same = [r for r in others if 1 / 1.05 < speedup[r["label"]] < 1.05]
+        slower = [r for r in others if speedup[r["label"]] <= 1 / 1.05]
+        text = f"On {label}, GitHub's {github['label']} took {github['medians']['ci_job']:.0f} s. "
+        if faster:
+            text += "Faster: " + join(f"{r['provider_name']} {ratio(github['medians']['ci_job'] / r['medians']['ci_job'])}" for r in faster) + "."
+        if same:
+            text += " About the same: " + join(r["provider_name"] for r in same) + "."
+        if slower:
+            text += " Slower: " + join(r["provider_name"] for r in slower) + "."
+        against.append(text)
+    if against:
+        qa.append(("Which runners are faster than GitHub's own runners?",
+                   " ".join(against) + " Each figure is how many times faster the runner ran the CI job than GitHub's runner on the same platform."))
+
+    x64 = next((r for r in platforms.get("Linux x64", []) if r["provider"] == "github"), None)
+    arm = next((r for r in platforms.get("Linux arm64", []) if r["provider"] == "github"), None)
+    if x64 and arm and x64["medians"]["ci_job"] and arm["medians"]["ci_job"]:
+        t_x, t_a = x64["medians"]["ci_job"], arm["medians"]["ci_job"]
+        verdict = (f"Yes: ubuntu-24.04-arm ran the CI job in {t_a:.0f} s against {t_x:.0f} s on ubuntu-24.04, {ratio(t_x / t_a)} as fast." if t_a < t_x
+                   else f"No: ubuntu-24.04-arm ran the CI job in {t_a:.0f} s against {t_x:.0f} s on ubuntu-24.04.")
+        detail = " ".join(f"{m}: {arm['medians'][k]:.1f} s on arm64, {x64['medians'][k]:.1f} s on x64."
+                          for k, m in [("zod_test", "Zod's tests"), ("posthog_lint", "PostHog's lint"), ("redis_build", "The Redis build")]
+                          if arm["medians"].get(k) and x64["medians"].get(k))
+        qa.append(("Is GitHub's arm64 runner faster than its x64 runner?",
+                   f"{verdict} {detail} Both are GitHub's standard 4 vCPU Linux runners on Ubuntu 24.04."))
+
+    macs = platforms.get("macOS", [])
+    fast, cheap = ranked(macs, "ci_job"), [r for r in ranked(macs, "ci_cost") if not r.get("pricing_caveat")]
+    if fast and cheap:
+        github = next((r for r in macs if r["provider"] == "github"), None)
+        speed = f"in {fast[0]['medians']['ci_job']:.0f} s"
+        price = f"${cheap[0]['medians']['ci_cost']:.4f} per CI job"
+        text = (f"{fast[0]['provider_name']} was both the fastest Mac, running the CI job {speed}, and the cheapest pay-as-you-go one, at {price}."
+                if fast[0] is cheap[0] else
+                f"{fast[0]['provider_name']} ran the CI job fastest on macOS, {speed}, and {cheap[0]['provider_name']} was the cheapest pay-as-you-go Mac at {price}.")
+        if github and github["medians"]["ci_job"]:
+            text += (f" GitHub's macos-26 took {github['medians']['ci_job']:.0f} s and ${github['medians']['ci_cost']:.4f}.")
+        qa.append(("What is the fastest and cheapest macOS runner for GitHub Actions?",
+                   text + " Each Mac is the provider's smallest Apple Silicon size on macOS 26."))
+
+    docker = []
+    for label, runners in platforms.items():
+        cold, cached = ranked(runners, "docker_cold"), ranked(runners, "docker_cached")
+        if cold:
+            docker.append(f"On {label}, {cold[0]['provider_name']} built the image fastest with no cache, in {cold[0]['medians']['docker_cold']:.1f} s"
+                          + (f", and {cached[0]['provider_name']} rebuilt it fastest from cache, in {cached[0]['medians']['docker_cached']:.1f} s." if cached else "."))
+    if docker:
+        qa.append(("Which GitHub Actions runner builds Docker images fastest?",
+                   " ".join(docker) + " The image is a small React app; the cached build is a rebuild after a source change on a fresh runner, "
+                   "using each provider's own Docker layer cache where it has one."))
+
+    queue = []
+    for label, runners in platforms.items():
+        order = ranked(runners, "queue")
+        if order:
+            queue.append(f"On {label}, " + join(f"{r['provider_name']} ({r['medians']['queue']:.0f} s)" for r in order[:3]) + " started jobs soonest.")
+    if queue:
+        qa.append(("Which GitHub Actions runner starts jobs fastest?",
+                   " ".join(queue) + " Queue time is from the job being created to a runner picking it up, from the GitHub API."))
+
     qa.append(("How often are the results updated?",
                f"The benchmark runs weekly on GitHub Actions and the code is open source. These results were updated on {updated}, "
                f"covering {len(names)} providers."))
     return names, qa
+
+
+# The hardware tests are left out, as on the site's headlines: they're synthetic, and the workloads are what matter.
+SKIP_GROUPS = {"Hardware tests"}
+
+
+def value(r, metric):
+    v = r["medians"].get(metric["key"])
+    if v is None:
+        return "–"
+    if metric["label"].startswith("$"):
+        return f"${v:.4f}" + ("*" if r.get("pricing_caveat") else "")
+    return f"{v:,.0f}" if abs(v) >= 100 else f"{v:.1f}"
+
+
+def result_rows(data, runners):
+    """Header and one row per runner, fastest CI job first."""
+    metrics = [m for m in data["metrics"] if m["group"] not in SKIP_GROUPS]
+    order = sorted(runners, key=lambda r: (r["medians"].get("ci_job") is None, r["medians"].get("ci_job") or 0))
+    header = ["Provider", "Runner label", "$ per minute", "Billing"] + [m["label"] for m in metrics]
+    rows = [[r["provider_name"], r["label"], f"${r['price_per_minute']}" if r.get("price_per_minute") is not None else "–",
+             r.get("billing") or "–"] + [value(r, m) for m in metrics] for r in order]
+    return header, rows
+
+
+def caveats(runners):
+    return [f"{r['provider_name']}: {r['pricing_caveat']}" for r in runners if r.get("pricing_caveat")]
+
+
+def results_html(data):
+    parts = ['<div id="static-results" class="static-results">',
+             "        <p>Median of three runs per runner, fastest CI job first. Times are in seconds; lower is better except download speed.</p>"]
+    for label, runners in by_platform(data):
+        header, rows = result_rows(data, runners)
+        parts.append(f"        <h3>{escape(label)}</h3>")
+        parts.append('        <div class="scroll"><table>')
+        parts.append("          <thead><tr>" + "".join(f"<th>{escape(h)}</th>" for h in header) + "</tr></thead>")
+        parts.append("          <tbody>" + "".join("<tr>" + "".join(f"<td>{escape(c)}</td>" for c in row) + "</tr>" for row in rows) + "</tbody>")
+        parts.append("        </table></div>")
+        notes = caveats(runners)
+        if notes:
+            parts.append(f'        <p class="caption">* Compute cost only. {escape(" ".join(notes))}</p>')
+    parts.append("      </div>")
+    return "\n".join(parts)
+
+
+def llms_txt(data, names, qa):
+    updated = datetime.fromisoformat(data["generated_at"]).strftime("%-d %B %Y")
+    out = ["# runnersbench", "",
+           f"> Independent, open-source benchmarks of {len(names)} GitHub Actions runner providers ({join(names)}), "
+           "run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. "
+           f"Results are refreshed weekly; these were updated on {updated}.", "",
+           "The headline workload is a CI job: a Redis build with make -j, PostHog's lint (ruff and oxlint) and Zod's "
+           "Vitest suite, run back to back. Its cost uses each provider's list price and billing rounding. Synthetic "
+           "sysbench and fio hardware tests are in the data but not used for rankings, because a machine can be tuned for them.", ""]
+    for label, runners in by_platform(data):
+        header, rows = result_rows(data, runners)
+        out += [f"## {label}", "", "| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
+        out += ["| " + " | ".join(c.replace("|", "/") for c in row) + " |" for row in rows]
+        notes = caveats(runners)
+        out += [""] + ([r"\* Compute cost only. " + " ".join(notes), ""] if notes else [])
+    out += ["## Questions", ""]
+    for q, a in qa:
+        out += [f"### {q}", "", a, ""]
+    out += ["## Links", "",
+            f"- [Interactive results]({URL}): tables, price and speed chart, leaderboards and comparisons",
+            f"- [Markdown report]({URL}report.md): every metric, including the hardware tests, with ranges",
+            f"- [data.json]({URL}data.json): per-runner medians, ranges, specs and prices",
+            f"- [results.json]({URL}results.json): every raw sample",
+            f"- [Source and methodology]({REPO}): the benchmark script, workflow and provider list", ""]
+    return "\n".join(out)
 
 
 def jsonld(data, names, qa):
@@ -117,8 +263,11 @@ def main():
     html = re.sub(r'(<p class="lede" id="lede">).*?(</p>)', lambda m: m.group(1) + lede + m.group(2), html, flags=re.S)
     faq = "\n".join(f"        <div><h3>{escape(q)}</h3><p>{escape(a)}</p></div>" for q, a in qa)
     html = html.replace("        <!-- seo:faq -->", faq).replace("  <!-- seo:jsonld -->", "  " + jsonld(data, names, qa))
+    html = html.replace("      <!-- seo:results -->", "      " + results_html(data))
     with open(path, "w") as f:
         f.write(html)
+    with open(os.path.join(site, "llms.txt"), "w") as f:
+        f.write(llms_txt(data, names, qa))
 
     with open(os.path.join(site, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n")
