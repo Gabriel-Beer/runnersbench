@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GitHub Actions runner benchmarks: speed and cost compared · runners/bench</title>
-  <meta name="description" content="Independent benchmarks of GitHub Actions runner providers on 4 vCPU Linux x64 and arm64 runners and Apple Silicon Macs: CPU, memory, disk, network, queue time, a Redis build and what it costs.">
+  <meta name="description" content="Independent benchmarks of GitHub Actions runner providers on 4 vCPU Linux x64 and arm64 runners and Apple Silicon Macs: CPU, memory, disk, network, queue time, real CI workloads and what they cost.">
   <link rel="canonical" href="https://runnersbench.com/">
   <meta name="author" content="Daniel Lockyer">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://runnersbench.com/">
   <meta property="og:title" content="GitHub Actions runner benchmarks: speed and cost compared">
-  <meta property="og:description" content="GitHub Actions runner providers benchmarked side by side on Linux x64, arm64 and macOS: CPU, disk, network, a Redis build and its cost.">
+  <meta property="og:description" content="GitHub Actions runner providers benchmarked side by side on Linux x64, arm64 and macOS: CPU, disk, network, real CI workloads and their cost.">
   <meta property="og:image" content="https://runnersbench.com/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
   <meta name="twitter:site" content="@daniellockyer">
   <meta name="twitter:creator" content="@daniellockyer">
   <meta name="twitter:title" content="GitHub Actions runner benchmarks: speed and cost compared">
-  <meta name="twitter:description" content="GitHub Actions runner providers benchmarked side by side on Linux x64, arm64 and macOS: CPU, disk, network, a Redis build and its cost.">
+  <meta name="twitter:description" content="GitHub Actions runner providers benchmarked side by side on Linux x64, arm64 and macOS: CPU, disk, network, real CI workloads and their cost.">
   <meta name="twitter:image" content="https://runnersbench.com/og.png">
   <meta name="twitter:image:alt" content="runners/bench: CI runner benchmarks, GitHub Actions runner providers side by side">
   <script type="application/ld+json">
@@ -46,13 +46,13 @@
    "@id": "https://runnersbench.com/#dataset",
    "url": "https://runnersbench.com/",
    "name": "GitHub Actions runner benchmarks",
-   "description": "CPU, memory, disk, network, queue time, Redis build time and cost for GitHub Actions runners from Archil, Avrea, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, Depot, FlameWill, GitHub, Groundbox, Heaven, Homemade, Instabox, Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, StarSling, Ubicloud, WarpBuild and boat, on 4 vCPU Linux x64 and arm64 runners and Apple Silicon Macs.",
+   "description": "CPU, memory, disk, network, queue time, CI job time and cost for GitHub Actions runners from Archil, Avrea, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, Depot, FlameWill, GitHub, Groundbox, Heaven, Homemade, Instabox, Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, StarSling, Ubicloud, WarpBuild and boat, on 4 vCPU Linux x64 and arm64 runners and Apple Silicon Macs.",
    "creator": {
     "@type": "Person",
     "name": "Daniel Lockyer",
     "url": "https://x.com/daniellockyer"
    },
-   "dateModified": "2026-12-04T00:50:05.753637+00:00",
+   "dateModified": "2026-12-04T02:28:27.547069+00:00",
    "isAccessibleForFree": true,
    "sameAs": "https://github.com/lockyer-labs/runnersbench",
    "keywords": [
@@ -105,7 +105,8 @@
     "PostHog lint (s)",
     "PostHog type check (s)",
     "Zod tests (s)",
-    "$ per Redis build"
+    "CI job (s)",
+    "$ per CI job"
    ],
    "distribution": [
     {
@@ -134,7 +135,7 @@
      "name": "Which GitHub Actions runner is the fastest?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "On Linux x64, Avrea built Redis fastest, in 22.6 s, ahead of Checklane (23.2 s) and Luxor (23.2 s). On Linux arm64, Avrea built Redis fastest, in 19.3 s, ahead of Depot (38.5 s) and FlameWill (40.3 s). On macOS, Groundbox built Redis fastest, in 12.3 s, ahead of Avrea (13.3 s) and WarpBuild (14.8 s). Build time is the median of three runs of make -j on the Redis source."
+      "text": "On Linux x64, Avrea ran the CI job fastest, in 59 s, ahead of Checklane (60 s) and Luxor (61 s). On Linux arm64, Avrea ran the CI job fastest, in 46 s, ahead of Depot (97 s) and WarpBuild (101 s). On macOS, Groundbox ran the CI job fastest, in 29 s, ahead of Avrea (32 s) and Bitrise (37 s). The CI job is a Redis build with make -j, PostHog's lint and Zod's test suite run back to back; times are the median of three runs."
      }
     },
     {
@@ -142,7 +143,7 @@
      "name": "Which GitHub Actions runner is the cheapest?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "On Linux x64, Celesto was the cheapest pay-as-you-go runner at $0.0011 per Redis build, against $0.0240 for GitHub. Homemade's compute cost was lower, at $0.0003, but extra costs apply: Pro is $20 a month and includes $20 of running time. Hobby is free with lower limits. On Linux arm64, FlameWill was the cheapest pay-as-you-go runner at $0.0022 per Redis build, against $0.0080 for GitHub. On macOS, Groundbox was the cheapest pay-as-you-go runner at $0.0108 per Redis build, against $0.0800 for WarpBuild. Costs use each provider's list price and how it rounds a job's duration; providers that need a plan or charge other fees are listed but not ranked cheapest."
+      "text": "On Linux x64, Run Cloud was the cheapest pay-as-you-go runner at $0.0027 per CI job, against $0.0360 for GitHub. Homemade's compute cost was lower, at $0.0009, but extra costs apply: Pro is $20 a month and includes $20 of running time. Hobby is free with lower limits. On Linux arm64, FlameWill was the cheapest pay-as-you-go runner at $0.0044 per CI job, against $0.0196 for Depot. On macOS, Groundbox was the cheapest pay-as-you-go runner at $0.0242 per CI job, against $0.2480 for GitHub. Costs use each provider's list price and how it rounds a job's duration; providers that need a plan or charge other fees are listed but not ranked cheapest."
      }
     },
     {
@@ -185,8 +186,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=47237997749">
-  <script src="app.js?v=47237997749" defer></script>
+  <link rel="stylesheet" href="style.css?v=1796351307">
+  <script src="app.js?v=1796351307" defer></script>
 </head>
 <body>
   <header class="hero">
@@ -237,7 +238,7 @@
     </section>
     <section id="s-value">
       <h2>Price and speed</h2>
-      <p class="note">How long each runner takes to build Redis, against what that build costs.</p>
+      <p class="note">How long each runner takes to run a CI job (a Redis build, PostHog's lint and Zod's tests, back to back), against what that job costs.</p>
       <div id="scatter" class="scatter"></div>
     </section>
     <section id="s-leaderboards">
@@ -266,8 +267,8 @@
     <section id="questions">
       <h2>Questions</h2>
       <div class="faq">
-        <div><h3>Which GitHub Actions runner is the fastest?</h3><p>On Linux x64, Avrea built Redis fastest, in 22.6 s, ahead of Checklane (23.2 s) and Luxor (23.2 s). On Linux arm64, Avrea built Redis fastest, in 19.3 s, ahead of Depot (38.5 s) and FlameWill (40.3 s). On macOS, Groundbox built Redis fastest, in 12.3 s, ahead of Avrea (13.3 s) and WarpBuild (14.8 s). Build time is the median of three runs of make -j on the Redis source.</p></div>
-        <div><h3>Which GitHub Actions runner is the cheapest?</h3><p>On Linux x64, Celesto was the cheapest pay-as-you-go runner at $0.0011 per Redis build, against $0.0240 for GitHub. Homemade&#x27;s compute cost was lower, at $0.0003, but extra costs apply: Pro is $20 a month and includes $20 of running time. Hobby is free with lower limits. On Linux arm64, FlameWill was the cheapest pay-as-you-go runner at $0.0022 per Redis build, against $0.0080 for GitHub. On macOS, Groundbox was the cheapest pay-as-you-go runner at $0.0108 per Redis build, against $0.0800 for WarpBuild. Costs use each provider&#x27;s list price and how it rounds a job&#x27;s duration; providers that need a plan or charge other fees are listed but not ranked cheapest.</p></div>
+        <div><h3>Which GitHub Actions runner is the fastest?</h3><p>On Linux x64, Avrea ran the CI job fastest, in 59 s, ahead of Checklane (60 s) and Luxor (61 s). On Linux arm64, Avrea ran the CI job fastest, in 46 s, ahead of Depot (97 s) and WarpBuild (101 s). On macOS, Groundbox ran the CI job fastest, in 29 s, ahead of Avrea (32 s) and Bitrise (37 s). The CI job is a Redis build with make -j, PostHog&#x27;s lint and Zod&#x27;s test suite run back to back; times are the median of three runs.</p></div>
+        <div><h3>Which GitHub Actions runner is the cheapest?</h3><p>On Linux x64, Run Cloud was the cheapest pay-as-you-go runner at $0.0027 per CI job, against $0.0360 for GitHub. Homemade&#x27;s compute cost was lower, at $0.0009, but extra costs apply: Pro is $20 a month and includes $20 of running time. Hobby is free with lower limits. On Linux arm64, FlameWill was the cheapest pay-as-you-go runner at $0.0044 per CI job, against $0.0196 for Depot. On macOS, Groundbox was the cheapest pay-as-you-go runner at $0.0242 per CI job, against $0.2480 for GitHub. Costs use each provider&#x27;s list price and how it rounds a job&#x27;s duration; providers that need a plan or charge other fees are listed but not ranked cheapest.</p></div>
         <div><h3>Which runner providers are compared?</h3><p>Linux x64: Archil, Avrea, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, Depot, GitHub, Groundbox, Heaven, Homemade, Instabox, Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, StarSling, Ubicloud, WarpBuild and boat. Linux arm64: Avrea, Blacksmith, Depot, FlameWill, GitHub, Ubicloud and WarpBuild. macOS: Avrea, Bitrise, Blacksmith, Depot, GitHub, Groundbox, Luxor and WarpBuild. Linux runners are each provider&#x27;s 4 vCPU size on Ubuntu 24.04; Macs are each provider&#x27;s smallest Apple Silicon size on macOS 26.</p></div>
         <div><h3>How are the runners benchmarked?</h3><p>Every runner runs the same script at the same moment, three times: sysbench CPU and memory tests after a warm-up, fio sequential, 4k random and fsync disk tests, a 10-second sustained download test, package installs, a 1 GB actions/cache save and restore, a cold and a cached Docker build, a Redis build, PostHog&#x27;s lint and type check, and Zod&#x27;s tests. Queue time comes from the GitHub API. The site shows each metric&#x27;s median and the spread across runs.</p></div>
         <div><h3>Why do some runners cost more for short jobs?</h3><p>Archil, Bitrise, Blacksmith, FlameWill, GitHub, Heaven, Latchkey, Monk CI, Namespace, Ubicloud and WarpBuild bill by the minute, rounding every job up, so a 25-second job is charged as a full minute. Per-second providers charge only for the time used, which makes a large difference for short jobs.</p></div>

@@ -7,8 +7,8 @@ const PLATFORMS = [
 ];
 
 const HEADLINES = [
-  ["redis_build", "Fastest Redis build"],
-  ["redis_cost", "Cheapest Redis build"],
+  ["ci_job", "Fastest CI job"],
+  ["ci_cost", "Cheapest CI job"],
   ["cpu_multi", "Most CPU throughput"],
   ["queue", "Shortest queue"],
 ];
@@ -89,7 +89,7 @@ function showOverflow(scroller) {
 }
 
 function caveat(runner, metric) {
-  if (!runner.pricing_caveat || (metric && metric.key !== "redis_cost")) return null;
+  if (!runner.pricing_caveat || (metric && metric.key !== "ci_cost")) return null;
   const mark = el("sup", { className: "caveat", textContent: "*", title: runner.pricing_caveat });
   mark.setAttribute("aria-label", runner.pricing_caveat);
   return mark;
@@ -123,7 +123,7 @@ function ranked(runners, metric) {
 
 // Costs that leave out a plan or other fees are shown, but can't be the cheapest.
 function eligible(runner, metric) {
-  return !(metric.key === "redis_cost" && runner.pricing_caveat);
+  return !(metric.key === "ci_cost" && runner.pricing_caveat);
 }
 
 // The lowest value overall when it belongs to a runner with extra costs, so it can be flagged rather than ranked.
@@ -183,7 +183,7 @@ function times(ratio) {
 // "2.1× faster than GitHub", in the metric's own terms. Within 5% counts as the same.
 function comparison(ratio, metric, other) {
   if (Math.abs(Math.log(ratio)) < Math.log(1.05)) return other ? `about the same as ${other}` : "about the same";
-  const [up, down] = metric.key === "redis_cost" ? ["cheaper", "more expensive"] : unit(metric) === " s" ? ["faster", "slower"] : ["better", "worse"];
+  const [up, down] = metric.key === "ci_cost" ? ["cheaper", "more expensive"] : unit(metric) === " s" ? ["faster", "slower"] : ["better", "worse"];
   const text = ratio > 1 ? `${times(ratio)} ${up}` : `${times(1 / ratio)} ${down}`;
   return other ? `${text} than ${other}` : text;
 }
@@ -399,7 +399,7 @@ function enableSorting(node) {
   return apply;
 }
 
-const DEFAULT_PICKS = ["redis_build", "redis_cost", "download"];
+const DEFAULT_PICKS = ["ci_job", "ci_cost", "download"];
 let picks = (new URLSearchParams(location.search).get("pick") ?? localStorage.getItem("picks") ?? DEFAULT_PICKS.join(","))
   .split(",")
   .filter(Boolean);
@@ -509,8 +509,8 @@ function renderBoards(data) {
 
 // Runners that no other runner beats on both build time and cost.
 function frontier(runners) {
-  const t = (r) => r.medians.redis_build;
-  const c = (r) => r.medians.redis_cost;
+  const t = (r) => r.medians.ci_job;
+  const c = (r) => r.medians.ci_cost;
   return runners.filter((r) => !runners.some((o) => o !== r && t(o) <= t(r) && c(o) <= c(r) && (t(o) < t(r) || c(o) < c(r))));
 }
 
@@ -538,12 +538,12 @@ function renderScatter(view) {
 function drawScatter() {
   const node = document.getElementById("scatter");
   const { runners, metrics } = scatterView;
-  const cost = metrics.find((m) => m.key === "redis_cost");
-  const points = runners.filter((r) => r.medians.redis_build && r.medians.redis_cost);
+  const cost = metrics.find((m) => m.key === "ci_cost");
+  const points = runners.filter((r) => r.medians.ci_job && r.medians.ci_cost);
   const unpriced = runners.filter((r) => !points.includes(r));
   node.replaceChildren();
   if (points.length < 2) return;
-  const front = frontier(points.filter((r) => eligible(r, cost))).sort((a, b) => a.medians.redis_build - b.medians.redis_build);
+  const front = frontier(points.filter((r) => eligible(r, cost))).sort((a, b) => a.medians.ci_job - b.medians.ci_job);
 
   const width = node.clientWidth;
   node.dataset.width = width;
@@ -551,18 +551,18 @@ function drawScatter() {
   const pad = { top: 36, right: 16, bottom: 52, left: 56 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
-  const secs = points.map((r) => r.medians.redis_build);
+  const secs = points.map((r) => r.medians.ci_job);
   const step = niceStep(Math.max(...secs) - Math.min(...secs), width < 600 ? 4 : 7);
   const x0 = Math.floor(Math.min(...secs) / step) * step;
   const x1 = Math.max(Math.ceil(Math.max(...secs) / step) * step, x0 + step);
-  const cents = points.map((r) => r.medians.redis_cost * 100);
+  const cents = points.map((r) => r.medians.ci_cost * 100);
   const yStep = niceStep(Math.max(...cents), 5);
   const yTicks = Array.from({ length: Math.ceil(Math.max(...cents) / yStep) + 1 }, (_, i) => Number((i * yStep).toPrecision(3)));
   const hi = yTicks.at(-1);
   const sx = (v) => pad.left + ((v - x0) / (x1 - x0)) * plotW;
   const sy = (c) => pad.top + ((hi - c) / hi) * plotH;
 
-  const chart = svg("svg", { width, height, viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": "Redis build time against cost per build for each runner" });
+  const chart = svg("svg", { width, height, viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": "CI job time against cost per job for each runner" });
   const grid = svg("g", { class: "axis" });
   for (let v = x0; v <= x1 + step / 1000; v += step) {
     grid.append(svg("line", { x1: sx(v), x2: sx(v), y1: pad.top, y2: pad.top + plotH }),
@@ -572,26 +572,26 @@ function drawScatter() {
     grid.append(svg("line", { x1: pad.left, x2: pad.left + plotW, y1: sy(c), y2: sy(c) }),
       svg("text", { x: pad.left - 8, y: sy(c) + 4, "text-anchor": "end" }, `${c}¢`));
   }
-  grid.append(svg("text", { class: "title", x: pad.left + plotW / 2, y: height - 10, "text-anchor": "middle" }, "Redis build (s) · further left is faster"),
-    svg("text", { class: "title", x: pad.left - 8, y: 16 }, "Cost per Redis build · lower is cheaper"));
+  grid.append(svg("text", { class: "title", x: pad.left + plotW / 2, y: height - 10, "text-anchor": "middle" }, "CI job (s) · further left is faster"),
+    svg("text", { class: "title", x: pad.left - 8, y: 16 }, "Cost per CI job · lower is cheaper"));
   chart.append(grid);
   if (front.length > 1) {
-    chart.append(svg("polyline", { class: "frontier", points: front.map((r) => `${sx(r.medians.redis_build)},${sy(r.medians.redis_cost * 100)}`).join(" ") }));
+    chart.append(svg("polyline", { class: "frontier", points: front.map((r) => `${sx(r.medians.ci_job)},${sy(r.medians.ci_cost * 100)}`).join(" ") }));
   }
 
   // Each label goes in the first spot around its dot that doesn't overlap a dot or another label.
   // The far spots get a leader line back to the dot.
   const family = getComputedStyle(node).fontFamily;
   const taken = points.map((r) => {
-    const [x, y] = [sx(r.medians.redis_build), sy(r.medians.redis_cost * 100)];
+    const [x, y] = [sx(r.medians.ci_job), sy(r.medians.ci_cost * 100)];
     return [x - 7, y - 7, x + 7, y + 7];
   });
   const clear = (box) => box[0] >= pad.left + 2 && box[2] <= width && box[1] >= pad.top - 6 && box[3] <= pad.top + plotH
     && !taken.some((t) => box[0] < t[2] + 2 && box[2] + 2 > t[0] && box[1] < t[3] + 1 && box[3] + 1 > t[1]);
-  const order = [...front, ...points.filter((r) => !front.includes(r)).sort((a, b) => a.medians.redis_build - b.medians.redis_build)];
+  const order = [...front, ...points.filter((r) => !front.includes(r)).sort((a, b) => a.medians.ci_job - b.medians.ci_job)];
   const groups = new Map();
   for (const r of order) {
-    const [x, y] = [sx(r.medians.redis_build), sy(r.medians.redis_cost * 100)];
+    const [x, y] = [sx(r.medians.ci_job), sy(r.medians.ci_cost * 100)];
     const onFront = front.includes(r);
     const w = textWidth(r.provider_name, `${onFront ? 600 : 400} 12px ${family}`);
     const near = [[10, 0], [-10 - w, 0], [-w / 2, -16], [-w / 2, 15], [8, -12], [8, 12], [-8 - w, -12], [-8 - w, 12]];
@@ -610,7 +610,7 @@ function drawScatter() {
         leader = svg("line", { class: "leader", x1: x + ((ax - x) / d) * 7, y1: y + ((ay - y) / d) * 7, x2: ax, y2: ay });
       }
     }
-    const tip = `${r.provider_name} · ${r.label}\n${fmt(r.medians.redis_build, { label: "" })} s · ${compact(r.medians.redis_cost, cost)} per build${eligible(r, cost) ? "" : " + fees"}`;
+    const tip = `${r.provider_name} · ${r.label}\n${fmt(r.medians.ci_job, { label: "" })} s · ${compact(r.medians.ci_cost, cost)} per job${eligible(r, cost) ? "" : " + fees"}`;
     groups.set(r, svg("g", { class: onFront ? "pt front" : "pt" },
       svg("title", {}, tip),
       leader,
@@ -643,15 +643,15 @@ function saveCompare() {
   history.replaceState(null, "", url);
 }
 
-// GitHub against the fastest Redis build, or the two fastest when there's no GitHub runner.
+// GitHub against the fastest CI job, or the two fastest when there's no GitHub runner.
 function defaultCompare(runners, metrics) {
-  const order = ranked(runners, metrics.find((m) => m.key === "redis_build"));
+  const order = ranked(runners, metrics.find((m) => m.key === "ci_job"));
   const first = runners.find((r) => r.provider === "github") ?? order[1];
   return [first, order.find((r) => r !== first)].filter(Boolean).map((r) => r.label);
 }
 
 function compareValue(value, metric) {
-  return metric.key === "redis_cost" ? compact(value, metric) : fmt(value, metric);
+  return metric.key === "ci_cost" ? compact(value, metric) : fmt(value, metric);
 }
 
 function renderCompare(data) {
