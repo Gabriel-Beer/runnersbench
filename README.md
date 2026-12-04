@@ -70,6 +70,7 @@ each provider runs its smallest Apple Silicon machine on macOS 26.
 | **Redis build** | `make -j$(nproc)`, and its cost at list price with each provider's billing rounding |
 | **PostHog lint** | [PostHog](https://github.com/PostHog/posthog)'s CI lint at a fixed commit: `ruff check`, `ruff format --check` and `oxlint`, at the versions its lockfiles pin, on about 78,000 files. Downloading the source and tools isn't timed |
 | **PostHog type check** | `ty check` on the same PostHog commit, at the version its lockfile pins (Linux only: it needs about 7 GB, which swaps on the smallest Macs). PostHog's dependencies aren't installed, so third-party imports stay unresolved; the errors that causes are counted but don't fail the run |
+| **Zod tests** | [Zod](https://github.com/colinhacks/zod)'s `test` script at v4.6.7: Vitest runs about 8,300 tests and type-checks them with `tsc`, on Node 24 through [nub](https://github.com/nubjs/nub), the package manager Zod uses. Installing and building Zod isn't timed. A failing test fails the run |
 
 Plus the system details each runner reports: CPU model, memory, disk,
 virtualization, kernel, location and network.

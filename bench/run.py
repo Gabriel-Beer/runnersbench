@@ -47,6 +47,11 @@ POSTHOG_URL = f"https://codeload.github.com/PostHog/posthog/tar.gz/{POSTHOG_COMM
 RUFF_VERSION = "0.15.22"
 OXLINT_VERSION = "1.78.0"
 TY_VERSION = "0.0.82"
+# Zod's test suite at its v4.6.7 release, with the nub and Node versions its CI would use there.
+ZOD_COMMIT = "b500a2ee95134f81d74da7911d7378dd2853d042"
+ZOD_URL = f"https://codeload.github.com/colinhacks/zod/tar.gz/{ZOD_COMMIT}"
+NUB_VERSION = "0.8.3"
+NODE_VERSION = "24.23.0"
 APT_PACKAGES = ["sysbench", "fio", "build-essential"]
 # macOS runners already have the Xcode command line tools, so only the benchmarks come from Homebrew.
 BREW_PACKAGES = ["sysbench", "fio"]
@@ -508,6 +513,53 @@ def bench_posthog_typecheck(workdir):
             "commit": POSTHOG_COMMIT, "ty": TY_VERSION}
 
 
+def bench_zod_test(workdir):
+    target = {("Linux", "x86_64"): "linux-x64", ("Linux", "aarch64"): "linux-arm64",
+              ("Darwin", "arm64"): "darwin-arm64", ("Darwin", "x86_64"): "darwin-x64"}[(platform.system(), platform.machine())]
+    root = os.path.join(workdir, "zod")
+    shutil.rmtree(root, ignore_errors=True)
+    src, nub_dir, node_dir = (os.path.join(root, d) for d in ("src", "nub", "node"))
+    for d in (src, nub_dir, node_dir):
+        os.makedirs(d)
+    # Zod's install scripts run node from PATH. nub keeps transpile caches under the cache directory, so a
+    # fresh one per run stops a reused machine starting warm.
+    path = os.pathsep.join([os.path.join(nub_dir, "bin"), os.path.join(node_dir, "bin"), os.environ["PATH"]])
+    env = {**os.environ, "PATH": path, "XDG_CACHE_HOME": os.path.join(root, "cache"), "CI": "true"}
+
+    # Unlike sh(), keeps stdout in the error: nub writes to stderr, and Vitest reports failing tests on stdout.
+    def nub(*args):
+        proc = subprocess.run(["nub", *args], cwd=src, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+        if proc.returncode != 0:
+            tail = "\n".join((proc.stdout + proc.stderr).strip().splitlines()[-20:])
+            raise CommandError(f"nub {' '.join(args)} exited {proc.returncode}: {tail}")
+        return re.sub(r"\x1b\[[0-9;]*m", "", proc.stdout + proc.stderr)
+
+    try:
+        start = time.monotonic()
+        tarball = os.path.join(root, "download.tar.gz")
+        for url, dest, strip in [
+            (ZOD_URL, src, 1),
+            (f"https://github.com/nubjs/nub/releases/download/v{NUB_VERSION}/nub-{target}.tar.gz", nub_dir, 0),
+            (f"https://nodejs.org/dist/v{NODE_VERSION}/node-v{NODE_VERSION}-{target}.tar.gz", node_dir, 1),
+        ]:
+            curl(url, tarball)
+            sh(["tar", "xzf", tarball, "-C", dest, f"--strip-components={strip}"])
+        os.remove(tarball)
+        with open(os.path.join(src, ".nvmrc"), "w") as f:
+            f.write(f"{NODE_VERSION}\n")
+        nub("install", "--frozen-lockfile")
+        nub("run", "build")
+        setup = time.monotonic() - start
+        start = time.monotonic()
+        out = nub("run", "test")
+        seconds = time.monotonic() - start
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    tests = re.search(r"Tests\s+(\d+) passed", out)
+    return {"seconds": seconds, "tests": int(tests.group(1)) if tests else None, "setup_seconds": setup,
+            "commit": ZOD_COMMIT, "nub": NUB_VERSION, "node": NODE_VERSION}
+
+
 def run(name, fn, *args):
     print(f"::group::{name}", flush=True)
     start = time.monotonic()
@@ -568,6 +620,8 @@ def main():
         benchmarks["posthog_typecheck"] = {"skipped": "ty needs more memory than the smallest Macs have"}
     elif wanted("posthog_typecheck"):
         benchmarks["posthog_typecheck"] = run("type check PostHog", bench_posthog_typecheck, args.workdir)
+    if wanted("zod_test"):
+        benchmarks["zod_test"] = run("Zod tests", bench_zod_test, args.workdir)
     github_actions = os.environ.get("GITHUB_ACTIONS") == "true"
     cache = args.cache_result
     if cache is None and github_actions:
