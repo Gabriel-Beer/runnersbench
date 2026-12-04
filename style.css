@@ -185,6 +185,9 @@ tbody tr:hover td:not(.best) { background: var(--tint); }
 #benchmarks .sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #benchmarks td.sorted .sort { font-weight: 600; }
 .sort-order { display: block; font-size: 11px; color: var(--muted); }
+tr.group th { position: static; background: var(--bg); padding: 18px 7px 6px; font: 500 14px var(--body); }
+tr.group th span { position: sticky; left: 7px; }
+tbody tr.group:first-child th { padding-top: 10px; }
 .sort-order:empty { display: none; }
 
 /* Leaderboards */
@@ -196,6 +199,8 @@ tbody tr:hover td:not(.best) { background: var(--tint); }
 }
 .board { display: grid; grid-template-columns: 110px 1fr auto; column-gap: 10px; align-content: start; background: var(--tint); padding: 20px 22px 16px; min-width: 0; }
 .board h3 { grid-column: 1 / -1; font: 500 17px var(--body); margin: 0 0 14px; }
+.grid > .group-title { grid-column: 1 / -1; font: 500 22px var(--display); margin: 16px 0 -8px; }
+.grid > .group-title:first-child { margin-top: 0; }
 .board.custom { --name-col: 110px; grid-template-columns: var(--name-col) minmax(80px, 1fr) auto repeat(var(--picked, 0), auto); margin-bottom: 24px; }
 .custom .row.head { align-items: end; padding-bottom: 6px; color: var(--muted); font: 12px var(--body); }
 .custom .head .raw { max-width: 11ch; white-space: normal; }

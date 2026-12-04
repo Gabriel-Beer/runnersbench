@@ -9,7 +9,7 @@ const PLATFORMS = [
 const HEADLINES = [
   ["ci_job", "Fastest CI job"],
   ["ci_cost", "Cheapest CI job"],
-  ["cpu_multi", "Most CPU throughput"],
+  ["docker_cold", "Fastest Docker build"],
   ["queue", "Shortest queue"],
 ];
 
@@ -61,7 +61,18 @@ function unit(metric) {
 
 function table(node, headers, rows) {
   node.append(el("thead", {}, el("tr", {}, ...headers.map((h) => (typeof h === "string" ? el("th", { textContent: h }) : h)))));
-  node.append(el("tbody", {}, ...rows.map((cells) => el("tr", {}, ...cells))));
+  node.append(el("tbody", {}, ...rows.map((cells) => (cells instanceof Element ? cells : el("tr", {}, ...cells)))));
+}
+
+// Synthetic, so they're shown last and left out of the headlines and the comparison summary.
+const HARDWARE = "Hardware tests";
+
+// Table rows for each metric, with a heading row wherever the metric group changes.
+function groupedRows(metrics, span, row) {
+  return metrics.flatMap((m, i) => [
+    ...(i && metrics[i - 1].group === m.group ? [] : [el("tr", { className: "group" }, el("th", { colSpan: span, scope: "colgroup" }, el("span", { textContent: m.group })))]),
+    row(m),
+  ]);
 }
 
 function textCell(text, className = "") {
@@ -221,7 +232,7 @@ function renderTables(data) {
         return th;
       }),
     ],
-    metrics.map((m) => {
+    groupedRows(metrics, runners.length + 1, (m) => {
       const label = el(
         "td",
         {},
@@ -474,9 +485,14 @@ function renderCustom(data) {
 
 function renderBoards(data) {
   const container = document.getElementById("boards");
+  let group = null;
   for (const metric of data.metrics) {
     const order = ranked(data.runners, metric);
     if (!order.length) continue;
+    if (metric.group !== group) {
+      group = metric.group;
+      container.append(el("h3", { className: "group-title", textContent: group }));
+    }
     const max = Math.max(...order.map((r) => r.ranges?.[metric.key]?.[1] ?? r.medians[metric.key]));
     const top = best(data.runners, metric);
     container.append(el("div", { className: "board" },
@@ -684,7 +700,7 @@ function renderCompare(data) {
     let better = 0;
     let worse = 0;
     let counted = 0;
-    for (const m of metrics) {
+    for (const m of metrics.filter((m) => m.group !== HARDWARE)) {
       const ratio = relative(r.medians[m.key], base.medians[m.key], m);
       if (ratio === null) continue;
       counted++;
@@ -693,7 +709,7 @@ function renderCompare(data) {
     }
     const same = counted - better - worse;
     return el("li", {}, swatch(r), el("strong", { textContent: r.provider_name }),
-      ` is better than ${base.provider_name} on ${better} of ${counted} metrics, worse on ${worse}${same ? ` and about the same on ${same}` : ""}.`);
+      ` is better than ${base.provider_name} on ${better} of ${counted} workload and platform metrics, worse on ${worse}${same ? ` and about the same on ${same}` : ""}.`);
   });
 
   const tableNode = el("table", { id: "compare-table" });
@@ -701,7 +717,7 @@ function renderCompare(data) {
     tableNode,
     ["Metric", ...picked.map((r) => el("th", { className: "provider", style: `--provider:${color(r.provider)}` },
       r.provider_name, el("span", { className: "sub", textContent: r.label })))],
-    metrics.filter((m) => picked.some((r) => r.medians[m.key] !== null)).map((m) => {
+    groupedRows(metrics.filter((m) => picked.some((r) => r.medians[m.key] !== null)), picked.length + 1, (m) => {
       const values = picked.map((r) => (eligible(r, m) ? r.medians[m.key] : null)).filter((v) => v !== null);
       const top = values.length > 1 ? (m.higher_is_better ? Math.max(...values) : Math.min(...values)) : null;
       return [

@@ -52,7 +52,7 @@
     "name": "Daniel Lockyer",
     "url": "https://x.com/daniellockyer"
    },
-   "dateModified": "2026-12-04T02:28:27.547069+00:00",
+   "dateModified": "2026-12-04T08:54:49.052959+00:00",
    "isAccessibleForFree": true,
    "sameAs": "https://github.com/lockyer-labs/runnersbench",
    "keywords": [
@@ -86,7 +86,18 @@
     "boat"
    ],
    "variableMeasured": [
+    "CI job (s)",
+    "$ per CI job",
+    "Zod tests (s)",
+    "PostHog type check (s)",
+    "PostHog lint (s)",
+    "Redis build (s)",
+    "Docker build, no cache (s)",
+    "Docker build, cached (s)",
     "Queue (s)",
+    "Cache restore 1 GB (s)",
+    "Cache save 1 GB (s)",
+    "Download (MB/s)",
     "Package install (s)",
     "CPU 1 thread (events/s)",
     "CPU all threads (events/s)",
@@ -95,18 +106,7 @@
     "Seq write (MB/s)",
     "4k rand read (IOPS)",
     "4k rand write (IOPS)",
-    "fsync writes (/s)",
-    "Download (MB/s)",
-    "Cache save 1 GB (s)",
-    "Cache restore 1 GB (s)",
-    "Docker build, no cache (s)",
-    "Docker build, cached (s)",
-    "Redis build (s)",
-    "PostHog lint (s)",
-    "PostHog type check (s)",
-    "Zod tests (s)",
-    "CI job (s)",
-    "$ per CI job"
+    "fsync writes (/s)"
    ],
    "distribution": [
     {
@@ -186,8 +186,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=1796351307">
-  <script src="app.js?v=1796351307" defer></script>
+  <link rel="stylesheet" href="style.css?v=1796374489">
+  <script src="app.js?v=1796374489" defer></script>
 </head>
 <body>
   <header class="hero">
@@ -234,6 +234,7 @@
         </span>
       </div>
       <div class="scroll bleed"><table id="benchmarks"></table></div>
+      <p class="caption">Hardware tests are synthetic. They help explain the workload results, but a machine can be tuned for them, so the headlines, the price chart and the comparison summary don't use them.</p>
       <p class="caption pricing-notes" hidden></p>
     </section>
     <section id="s-value">
@@ -282,7 +283,7 @@
   </main>
   <footer>
     <div class="wrap">
-      <p>Every runner runs <code>bench/run.py</code>: sysbench, fio, a download test, Docker builds, a Redis build, a PostHog lint and type check, and Zod's tests.</p>
+      <p>Every runner runs <code>bench/run.py</code>: real workloads (a Redis build, PostHog's lint and type check, Zod's tests and Docker builds), CI platform tests (queue, cache, download and package installs), and synthetic sysbench and fio hardware tests.</p>
       <p class="links">
         <a href="https://github.com/lockyer-labs/runnersbench">Source and methodology</a>
         <a href="https://github.com/lockyer-labs/runnersbench/issues/new?template=provider.yml">Suggest a provider</a>
