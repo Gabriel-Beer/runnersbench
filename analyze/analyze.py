@@ -174,30 +174,39 @@ def coordinates(network, location):
         return list(known) if known else None
 
 
-# (key, column header, extractor, higher_is_better)
-METRICS = [
-    ("queue", "Queue (s)", lambda r: get(r, "timing", "queue_seconds"), False),
-    ("apt_install", "Package install (s)", lambda r: get(r, "benchmarks", "apt_install", "seconds"), False),
-    ("cpu_single", "CPU 1 thread (events/s)", lambda r: get(r, "benchmarks", "cpu_single", "events_per_second"), True),
-    ("cpu_multi", "CPU all threads (events/s)", lambda r: get(r, "benchmarks", "cpu_multi", "events_per_second"), True),
-    ("memory", "Memory bandwidth (MiB/s)", lambda r: get(r, "benchmarks", "memory", "mib_per_second"), True),
-    ("seq_read", "Seq read (MB/s)", lambda r: get(r, "benchmarks", "disk", "seq_read", "mb_per_second"), True),
-    ("seq_write", "Seq write (MB/s)", lambda r: get(r, "benchmarks", "disk", "seq_write", "mb_per_second"), True),
-    ("rand_read", "4k rand read (IOPS)", lambda r: get(r, "benchmarks", "disk", "rand_read", "iops"), True),
-    ("rand_write", "4k rand write (IOPS)", lambda r: get(r, "benchmarks", "disk", "rand_write", "iops"), True),
-    ("fsync", "fsync writes (/s)", lambda r: get(r, "benchmarks", "fsync", "writes_per_second"), True),
-    ("download", "Download (MB/s)", lambda r: get(r, "benchmarks", "download", "mb_per_second"), True),
-    ("cache_save", "Cache save 1 GB (s)", lambda r: get(r, "benchmarks", "cache", "save_seconds"), False),
-    ("cache_restore", "Cache restore 1 GB (s)", lambda r: get(r, "benchmarks", "cache", "restore_seconds"), False),
-    ("docker_cold", "Docker build, no cache (s)", lambda r: get(r, "benchmarks", "docker", "cold_seconds"), False),
-    ("docker_cached", "Docker build, cached (s)", lambda r: get(r, "benchmarks", "docker", "cached_seconds"), False),
-    ("redis_build", "Redis build (s)", lambda r: get(r, "benchmarks", "compile_redis", "seconds"), False),
-    ("posthog_lint", "PostHog lint (s)", lambda r: get(r, "benchmarks", "posthog_lint", "seconds"), False),
-    ("posthog_typecheck", "PostHog type check (s)", lambda r: get(r, "benchmarks", "posthog_typecheck", "seconds"), False),
-    ("zod_test", "Zod tests (s)", lambda r: get(r, "benchmarks", "zod_test", "seconds"), False),
-    ("ci_job", "CI job (s)", ci_job_seconds, False),
-    ("ci_cost", "$ per CI job", cost_per_job, False),
+# (key, column header, extractor, higher_is_better), grouped. Real workloads come first: the hardware tests are
+# synthetic and a machine can be tuned for them, so they come last.
+METRIC_GROUPS = [
+    ("Real-world workloads", [
+        ("ci_job", "CI job (s)", ci_job_seconds, False),
+        ("ci_cost", "$ per CI job", cost_per_job, False),
+        ("zod_test", "Zod tests (s)", lambda r: get(r, "benchmarks", "zod_test", "seconds"), False),
+        ("posthog_typecheck", "PostHog type check (s)", lambda r: get(r, "benchmarks", "posthog_typecheck", "seconds"), False),
+        ("posthog_lint", "PostHog lint (s)", lambda r: get(r, "benchmarks", "posthog_lint", "seconds"), False),
+        ("redis_build", "Redis build (s)", lambda r: get(r, "benchmarks", "compile_redis", "seconds"), False),
+        ("docker_cold", "Docker build, no cache (s)", lambda r: get(r, "benchmarks", "docker", "cold_seconds"), False),
+        ("docker_cached", "Docker build, cached (s)", lambda r: get(r, "benchmarks", "docker", "cached_seconds"), False),
+    ]),
+    ("CI platform", [
+        ("queue", "Queue (s)", lambda r: get(r, "timing", "queue_seconds"), False),
+        ("cache_restore", "Cache restore 1 GB (s)", lambda r: get(r, "benchmarks", "cache", "restore_seconds"), False),
+        ("cache_save", "Cache save 1 GB (s)", lambda r: get(r, "benchmarks", "cache", "save_seconds"), False),
+        ("download", "Download (MB/s)", lambda r: get(r, "benchmarks", "download", "mb_per_second"), True),
+        ("apt_install", "Package install (s)", lambda r: get(r, "benchmarks", "apt_install", "seconds"), False),
+    ]),
+    ("Hardware tests", [
+        ("cpu_single", "CPU 1 thread (events/s)", lambda r: get(r, "benchmarks", "cpu_single", "events_per_second"), True),
+        ("cpu_multi", "CPU all threads (events/s)", lambda r: get(r, "benchmarks", "cpu_multi", "events_per_second"), True),
+        ("memory", "Memory bandwidth (MiB/s)", lambda r: get(r, "benchmarks", "memory", "mib_per_second"), True),
+        ("seq_read", "Seq read (MB/s)", lambda r: get(r, "benchmarks", "disk", "seq_read", "mb_per_second"), True),
+        ("seq_write", "Seq write (MB/s)", lambda r: get(r, "benchmarks", "disk", "seq_write", "mb_per_second"), True),
+        ("rand_read", "4k rand read (IOPS)", lambda r: get(r, "benchmarks", "disk", "rand_read", "iops"), True),
+        ("rand_write", "4k rand write (IOPS)", lambda r: get(r, "benchmarks", "disk", "rand_write", "iops"), True),
+        ("fsync", "fsync writes (/s)", lambda r: get(r, "benchmarks", "fsync", "writes_per_second"), True),
+    ]),
 ]
+METRICS = [m for _, metrics in METRIC_GROUPS for m in metrics]
+METRIC_GROUP = {m[0]: group for group, metrics in METRIC_GROUPS for m in metrics}
 
 
 def fmt(value, header=""):
@@ -273,7 +282,8 @@ def summarise(results):
             {"run_id": run_id, "url": f"https://github.com/{repo}/actions/runs/{run_id}"}
             for repo, run_id in sorted({(r["github"]["repository"], r["github"]["run_id"]) for r in results})
         ],
-        "metrics": [{"key": k, "label": h, "higher_is_better": hib} for k, h, _, hib in METRICS],
+        "metrics": [{"key": k, "label": h, "higher_is_better": hib, "group": METRIC_GROUP[k]}
+                    for k, h, _, hib in METRICS],
         "runners": runners,
         "colors": {p: COLORS.get(p, DEFAULT_COLOR) for p in sorted({x["provider"] for x in runners})},
         "errors": errors,

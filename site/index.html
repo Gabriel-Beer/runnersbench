@@ -82,6 +82,7 @@
         </span>
       </div>
       <div class="scroll bleed"><table id="benchmarks"></table></div>
+      <p class="caption">Hardware tests are synthetic. They help explain the workload results, but a machine can be tuned for them, so the headlines, the price chart and the comparison summary don't use them.</p>
       <p class="caption pricing-notes" hidden></p>
     </section>
     <section id="s-value">
@@ -125,7 +126,7 @@
   </main>
   <footer>
     <div class="wrap">
-      <p>Every runner runs <code>bench/run.py</code>: sysbench, fio, a download test, Docker builds, a Redis build, a PostHog lint and type check, and Zod's tests.</p>
+      <p>Every runner runs <code>bench/run.py</code>: real workloads (a Redis build, PostHog's lint and type check, Zod's tests and Docker builds), CI platform tests (queue, cache, download and package installs), and synthetic sysbench and fio hardware tests.</p>
       <p class="links">
         <a href="https://github.com/lockyer-labs/runnersbench">Source and methodology</a>
         <a href="https://github.com/lockyer-labs/runnersbench/issues/new?template=provider.yml">Suggest a provider</a>
