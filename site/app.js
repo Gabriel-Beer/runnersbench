@@ -520,15 +520,6 @@ function niceStep(span, count) {
   return [1, 2, 5, 10].map((f) => f * power).find((step) => step >= raw);
 }
 
-// 1-2-5 steps in cents, from the last one at or below low to the first one at or above high.
-function centTicks(low, high) {
-  const steps = [];
-  for (let e = -3; e <= 3; e++) for (const f of [1, 2, 5]) steps.push(Number((f * 10 ** e).toPrecision(1)));
-  const from = steps.findLastIndex((v) => v <= low);
-  const to = steps.findIndex((v) => v >= high);
-  return steps.slice(Math.max(from, 0), to + 1);
-}
-
 let measurer;
 function textWidth(text, font) {
   measurer ??= document.createElement("canvas").getContext("2d");
@@ -565,10 +556,11 @@ function drawScatter() {
   const x0 = Math.floor(Math.min(...secs) / step) * step;
   const x1 = Math.max(Math.ceil(Math.max(...secs) / step) * step, x0 + step);
   const cents = points.map((r) => r.medians.redis_cost * 100);
-  const yTicks = centTicks(Math.min(...cents), Math.max(...cents));
-  const [lo, hi] = [Math.log(yTicks[0]), Math.log(yTicks.at(-1))];
+  const yStep = niceStep(Math.max(...cents), 5);
+  const yTicks = Array.from({ length: Math.ceil(Math.max(...cents) / yStep) + 1 }, (_, i) => Number((i * yStep).toPrecision(3)));
+  const hi = yTicks.at(-1);
   const sx = (v) => pad.left + ((v - x0) / (x1 - x0)) * plotW;
-  const sy = (c) => pad.top + ((hi - Math.log(c)) / (hi - lo || 1)) * plotH;
+  const sy = (c) => pad.top + ((hi - c) / hi) * plotH;
 
   const chart = svg("svg", { width, height, viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": "Redis build time against cost per build for each runner" });
   const grid = svg("g", { class: "axis" });
@@ -581,7 +573,7 @@ function drawScatter() {
       svg("text", { x: pad.left - 8, y: sy(c) + 4, "text-anchor": "end" }, `${c}¢`));
   }
   grid.append(svg("text", { class: "title", x: pad.left + plotW / 2, y: height - 10, "text-anchor": "middle" }, "Redis build (s) · further left is faster"),
-    svg("text", { class: "title", x: pad.left - 8, y: 16 }, "Cost per Redis build, log scale · lower is cheaper"));
+    svg("text", { class: "title", x: pad.left - 8, y: 16 }, "Cost per Redis build · lower is cheaper"));
   chart.append(grid);
   if (front.length > 1) {
     chart.append(svg("polyline", { class: "frontier", points: front.map((r) => `${sx(r.medians.redis_build)},${sy(r.medians.redis_cost * 100)}`).join(" ") }));
