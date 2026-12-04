@@ -23,12 +23,12 @@ The headline workload is a CI job: a Redis build with make -j, PostHog's lint (r
 | Monk CI | monkci-ubuntu-24.04-4 | $0.008 | per minute, rounded up | 127 | $0.0240* | 47.1 | 29.8 | 8.7 | 40.8 | 18.1 | 9.7 | 10.0 | 12.8 | 27.5 | 523 | 9.5 |
 | Ubicloud | ubicloud-standard-4 | $0.004 | per minute, rounded up | 129 | $0.0120 | 49.3 | 29.3 | 8.8 | 38.4 | 21.9 | 9.2 | 17.0 | 13.2 | 10.8 | 364 | 8.6 |
 | WarpBuild | warp-ubuntu-2404-x64-4x | $0.008 | per minute, rounded up | 131 | $0.0240 | 54.7 | 33.1 | 7.7 | 36.5 | 21.7 | 10.2 | 10.0 | 6.8 | 4.9 | 714 | 8.5 |
+| Celesto | celesto-large | $0.00133333 | per second | 136 | $0.0030 | 59.1 | 29.9 | 9.9 | 38.3 | 45.6 | 15.2 | 17.0 | 7.2 | 6.7 | 374 | 3.4 |
 | Homemade | homemade-small | $0.00054 | per second | 137 | $0.0012* | 54.0 | 43.3 | 9.9 | 32.4 | 17.6 | 8.4 | 7.0 | 3.3 | 5.3 | 34.3 | 12.3 |
 | Bitrise | bitrise-runner-linux-x64 | $0.0125 | per minute, rounded up | 138 | $0.0375* | 51.7 | 30.8 | 8.4 | 46.6 | – | – | 38.0 | 4.8 | 6.8 | 613 | 14.3 |
 | Run Cloud | runcloud-standard-4 | $0.00138888 | per second | 152 | $0.0035 | 68.7 | 40.6 | 7.0 | 47.6 | 45.6 | 23.1 | 15.0 | 22.0 | 25.7 | 562 | 7.2 |
 | Groundbox | groundbox-4vcpu | $0.006 | per second | 157 | $0.0157 | 68.9 | 44.9 | 10.9 | 29.0 | 11.4 | – | 7.0 | 2.6 | 3.6 | 85.4 | 4.1 |
 | boat | boat | $0.0006 | per second | 159 | $0.0016* | 40.4 | 65.1 | 6.3 | 52.6 | 45.8 | – | 9.0 | 13.3 | 36.9 | 529 | 18.4 |
-| Celesto | celesto-large | $0.00133333 | per second | 172 | $0.0038 | 59.8 | 37.1 | 14.2 | 47.0 | 40.6 | 14.1 | 11.0 | 11.3 | 6.7 | 473 | 3.1 |
 | GitHub | ubuntu-24.04 | $0.012 | per minute, rounded up | 172 | $0.0360* | 61.1 | 40.4 | 11.5 | 60.4 | 23.9 | 14.2 | 4.0 | 14.2 | 6.0 | 425 | 28.0 |
 | Runloft | runloft-ubuntu-24.04-4cpu | $0.006 | per second | 218 | $0.0218 | 88.2 | 64.2 | 14.2 | 59.8 | – | – | 9.0 | 13.3 | 9.8 | 393 | 8.2 |
 | Latchkey | latchkey-medium | $0.005 | per minute, rounded up | 220 | $0.0200* | 76.9 | 49.4 | 13.6 | 81.9 | 23.6 | 13.6 | 20.0 | 5.9 | 4.3 | 441 | 36.1 |
@@ -72,7 +72,7 @@ On Linux x64, Avrea ran the CI job fastest, in 74 s, ahead of Checklane (77 s) a
 
 ### Which GitHub Actions runner is the cheapest?
 
-On Linux x64, Run Cloud was the cheapest pay-as-you-go runner at $0.0035 per CI job, against $0.0375 for Bitrise. Instabox's compute cost was lower, at $0.0012, but extra costs apply: Pro is $20 a month and includes $20 of usage. The free plan runs one instabox-medium machine at a time. On Linux arm64, FlameWill was the cheapest pay-as-you-go runner at $0.0066 per CI job, against $0.0250 for Depot. On macOS, Groundbox was the cheapest pay-as-you-go runner at $0.0242 per CI job, against $0.2480 for GitHub. Costs use each provider's list price and how it rounds a job's duration; providers that need a plan or charge other fees are listed but not ranked cheapest.
+On Linux x64, Celesto was the cheapest pay-as-you-go runner at $0.0030 per CI job, against $0.0375 for Bitrise. Instabox's compute cost was lower, at $0.0012, but extra costs apply: Pro is $20 a month and includes $20 of usage. The free plan runs one instabox-medium machine at a time. On Linux arm64, FlameWill was the cheapest pay-as-you-go runner at $0.0066 per CI job, against $0.0250 for Depot. On macOS, Groundbox was the cheapest pay-as-you-go runner at $0.0242 per CI job, against $0.2480 for GitHub. Costs use each provider's list price and how it rounds a job's duration; providers that need a plan or charge other fees are listed but not ranked cheapest.
 
 ### Which runner providers are compared?
 
@@ -88,7 +88,7 @@ Archil, Bitrise, Blacksmith, FlameWill, GitHub, Heaven, Latchkey, Monk CI, Names
 
 ### Which runners are faster than GitHub's own runners?
 
-On Linux x64, GitHub's ubuntu-24.04 took 172 s. Faster: Avrea 2.3×, Checklane 2.2×, Buildkite 2.1×, Luxor 2.1×, Namespace 2.0×, StarSling 2.0×, Archil 1.8×, Depot 1.8×, RunJob 1.6×, Blacksmith 1.5×, Instabox 1.4×, Heaven 1.4×, Monk CI 1.4×, Ubicloud 1.3×, WarpBuild 1.3×, Homemade 1.3×, Bitrise 1.2×, Run Cloud 1.1×, Groundbox 1.1× and boat 1.1×. About the same: Celesto. Slower: Runloft and Latchkey. On Linux arm64, GitHub's ubuntu-24.04-arm took 156 s. Faster: Avrea 2.6×, Depot 1.3×, WarpBuild 1.2× and FlameWill 1.1×. Slower: Blacksmith and Ubicloud. On macOS, GitHub's macos-26 took 180 s. Faster: Groundbox 6.3×, Avrea 5.6×, Bitrise 4.9×, Blacksmith 4.6×, WarpBuild 4.6×, Depot 4.5× and Luxor 3.3×. Each figure is how many times faster the runner ran the CI job than GitHub's runner on the same platform.
+On Linux x64, GitHub's ubuntu-24.04 took 172 s. Faster: Avrea 2.3×, Checklane 2.2×, Buildkite 2.1×, Luxor 2.1×, Namespace 2.0×, StarSling 2.0×, Archil 1.8×, Depot 1.8×, RunJob 1.6×, Blacksmith 1.5×, Instabox 1.4×, Heaven 1.4×, Monk CI 1.4×, Ubicloud 1.3×, WarpBuild 1.3×, Celesto 1.3×, Homemade 1.3×, Bitrise 1.2×, Run Cloud 1.1×, Groundbox 1.1× and boat 1.1×. Slower: Runloft and Latchkey. On Linux arm64, GitHub's ubuntu-24.04-arm took 156 s. Faster: Avrea 2.6×, Depot 1.3×, WarpBuild 1.2× and FlameWill 1.1×. Slower: Blacksmith and Ubicloud. On macOS, GitHub's macos-26 took 180 s. Faster: Groundbox 6.3×, Avrea 5.6×, Bitrise 4.9×, Blacksmith 4.6×, WarpBuild 4.6×, Depot 4.5× and Luxor 3.3×. Each figure is how many times faster the runner ran the CI job than GitHub's runner on the same platform.
 
 ### Is GitHub's arm64 runner faster than its x64 runner?
 
