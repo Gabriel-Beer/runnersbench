@@ -297,6 +297,15 @@
         "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
         "ty": "0.0.82",
         "wall_seconds": 50.181149611999984
+      },
+      "zod_test": {
+        "seconds": 42.20067355100002,
+        "tests": 8323,
+        "setup_seconds": 18.65390747500001,
+        "commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+        "nub": "0.8.3",
+        "node": "24.23.0",
+        "wall_seconds": 61.65340450299999
       }
     },
     "cpu_accounting": {
@@ -346,6 +355,18 @@
           "sha": "2a905d22d7c192a4f3d8e2fea90b02fef92b4bb8"
         },
         "started_at": "2026-12-04T00:16:02.213887+00:00"
+      },
+      {
+        "benchmarks": [
+          "zod_test"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47237997749",
+          "run_attempt": "1",
+          "sha": "2a73eb41307f1028363a26d3460b352861fd8397"
+        },
+        "started_at": "2026-12-04T00:43:07.316228+00:00"
       }
     ]
   },
@@ -647,6 +668,15 @@
         "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
         "ty": "0.0.82",
         "wall_seconds": 150.54745530099999
+      },
+      "zod_test": {
+        "seconds": 40.391128834,
+        "tests": 8323,
+        "setup_seconds": 20.278604334999983,
+        "commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+        "nub": "0.8.3",
+        "node": "24.23.0",
+        "wall_seconds": 61.44937713799999
       }
     },
     "cpu_accounting": {
@@ -696,6 +726,18 @@
           "sha": "2a905d22d7c192a4f3d8e2fea90b02fef92b4bb8"
         },
         "started_at": "2026-12-04T00:16:05.639670+00:00"
+      },
+      {
+        "benchmarks": [
+          "zod_test"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47237997749",
+          "run_attempt": "1",
+          "sha": "2a73eb41307f1028363a26d3460b352861fd8397"
+        },
+        "started_at": "2026-12-04T00:43:03.766938+00:00"
       }
     ]
   },
@@ -997,6 +1039,15 @@
         "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
         "ty": "0.0.82",
         "wall_seconds": 88.87788892699973
+      },
+      "zod_test": {
+        "seconds": 34.65290488200003,
+        "tests": 8323,
+        "setup_seconds": 81.42958474199997,
+        "commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+        "nub": "0.8.3",
+        "node": "24.23.0",
+        "wall_seconds": 116.77818061899995
       }
     },
     "cpu_accounting": {
@@ -1046,6 +1097,18 @@
           "sha": "2a905d22d7c192a4f3d8e2fea90b02fef92b4bb8"
         },
         "started_at": "2026-12-04T00:16:10.637179+00:00"
+      },
+      {
+        "benchmarks": [
+          "zod_test"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47237997749",
+          "run_attempt": "1",
+          "sha": "2a73eb41307f1028363a26d3460b352861fd8397"
+        },
+        "started_at": "2026-12-04T00:43:09.798796+00:00"
       }
     ]
   }
