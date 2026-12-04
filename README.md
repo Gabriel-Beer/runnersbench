@@ -67,10 +67,11 @@ each provider runs its smallest Apple Silicon machine on macOS 26.
 | **Network** | Download a 1 GB [release asset](https://github.com/lockyer-labs/runnersbench/releases/tag/download-test) from GitHub over 4 connections, for 10 s or the whole file, so sustained limits show rather than bursts |
 | **Cache** | Save and restore 1 GiB of incompressible data using `actions/cache` on GitHub Actions or `buildkite-agent cache` on Buildkite |
 | **Docker build** | A [small React app](bench/docker) built with no cache, then rebuilt after a source edit in a second job on a fresh runner (Linux only). Layers are kept by each provider's own Docker caching where it has one (Blacksmith and FlameWill builders, Depot and Namespace remote builders, Groundbox's default builder, Avrea's cache), otherwise by the Actions cache (`type=gha`), which most providers serve from their own storage |
-| **Redis build** | `make -j$(nproc)`, and its cost at list price with each provider's billing rounding |
+| **Redis build** | `make -j$(nproc)` |
 | **PostHog lint** | [PostHog](https://github.com/PostHog/posthog)'s CI lint at a fixed commit: `ruff check`, `ruff format --check` and `oxlint`, at the versions its lockfiles pin, on about 78,000 files. Downloading the source and tools isn't timed |
 | **PostHog type check** | `ty check` on the same PostHog commit, at the version its lockfile pins (Linux only: it needs about 7 GB, which swaps on the smallest Macs). PostHog's dependencies aren't installed, so third-party imports stay unresolved; the errors that causes are counted but don't fail the run |
 | **Zod tests** | [Zod](https://github.com/colinhacks/zod)'s `test` script at v4.6.7: Vitest runs about 8,300 tests and type-checks them with `tsc`, on Node 24 through [nub](https://github.com/nubjs/nub), the package manager Zod uses. Installing and building Zod isn't timed. A failing test fails the run |
+| **CI job** | The Redis build, PostHog lint and Zod tests added together as one job, and its cost at list price with each provider's billing rounding |
 
 Plus the system details each runner reports: CPU model, memory, disk,
 virtualization, kernel, location and network.

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GitHub Actions runner benchmarks: speed and cost compared · runners/bench</title>
-  <meta name="description" content="Independent benchmarks of GitHub Actions runner providers on 4 vCPU Linux x64 and arm64 runners and Apple Silicon Macs: CPU, memory, disk, network, queue time, a Redis build and what it costs.">
+  <meta name="description" content="Independent benchmarks of GitHub Actions runner providers on 4 vCPU Linux x64 and arm64 runners and Apple Silicon Macs: CPU, memory, disk, network, queue time, real CI workloads and what they cost.">
   <link rel="canonical" href="https://runnersbench.com/">
   <meta name="author" content="Daniel Lockyer">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://runnersbench.com/">
   <meta property="og:title" content="GitHub Actions runner benchmarks: speed and cost compared">
-  <meta property="og:description" content="GitHub Actions runner providers benchmarked side by side on Linux x64, arm64 and macOS: CPU, disk, network, a Redis build and its cost.">
+  <meta property="og:description" content="GitHub Actions runner providers benchmarked side by side on Linux x64, arm64 and macOS: CPU, disk, network, real CI workloads and their cost.">
   <meta property="og:image" content="https://runnersbench.com/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
   <meta name="twitter:site" content="@daniellockyer">
   <meta name="twitter:creator" content="@daniellockyer">
   <meta name="twitter:title" content="GitHub Actions runner benchmarks: speed and cost compared">
-  <meta name="twitter:description" content="GitHub Actions runner providers benchmarked side by side on Linux x64, arm64 and macOS: CPU, disk, network, a Redis build and its cost.">
+  <meta name="twitter:description" content="GitHub Actions runner providers benchmarked side by side on Linux x64, arm64 and macOS: CPU, disk, network, real CI workloads and their cost.">
   <meta name="twitter:image" content="https://runnersbench.com/og.png">
   <meta name="twitter:image:alt" content="runners/bench: CI runner benchmarks, GitHub Actions runner providers side by side">
   <!-- seo:jsonld -->
@@ -86,7 +86,7 @@
     </section>
     <section id="s-value">
       <h2>Price and speed</h2>
-      <p class="note">How long each runner takes to build Redis, against what that build costs.</p>
+      <p class="note">How long each runner takes to run a CI job (a Redis build, PostHog's lint and Zod's tests, back to back), against what that job costs.</p>
       <div id="scatter" class="scatter"></div>
     </section>
     <section id="s-leaderboards">

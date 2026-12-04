@@ -42,26 +42,26 @@ def questions(data):
 
     fastest, cheapest, covered = [], [], []
     for label, runners in by_platform(data):
-        order = ranked(runners, "redis_build")
+        order = ranked(runners, "ci_job")
         if order:
-            runner_up = join(f"{r['provider_name']} ({r['medians']['redis_build']:.1f} s)" for r in order[1:3]) if order[1:] else ""
-            fastest.append(f"On {label}, {order[0]['provider_name']} built Redis fastest, in "
-                           f"{order[0]['medians']['redis_build']:.1f} s" + (f", ahead of {runner_up}." if runner_up else "."))
-        order = ranked(runners, "redis_cost")
+            runner_up = join(f"{r['provider_name']} ({r['medians']['ci_job']:.0f} s)" for r in order[1:3]) if order[1:] else ""
+            fastest.append(f"On {label}, {order[0]['provider_name']} ran the CI job fastest, in "
+                           f"{order[0]['medians']['ci_job']:.0f} s" + (f", ahead of {runner_up}." if runner_up else "."))
+        order = ranked(runners, "ci_cost")
         plain = [r for r in order if not r.get("pricing_caveat")]
         if plain:
             cheapest.append(f"On {label}, {plain[0]['provider_name']} was the cheapest pay-as-you-go runner at "
-                            f"${plain[0]['medians']['redis_cost']:.4f} per Redis build, against "
-                            f"${order[-1]['medians']['redis_cost']:.4f} for {order[-1]['provider_name']}.")
+                            f"${plain[0]['medians']['ci_cost']:.4f} per CI job, against "
+                            f"${order[-1]['medians']['ci_cost']:.4f} for {order[-1]['provider_name']}.")
             if order[0] is not plain[0]:
                 cheapest.append(f"{order[0]['provider_name']}'s compute cost was lower, at "
-                                f"${order[0]['medians']['redis_cost']:.4f}, but extra costs apply: {order[0]['pricing_caveat']}")
+                                f"${order[0]['medians']['ci_cost']:.4f}, but extra costs apply: {order[0]['pricing_caveat']}")
         covered.append(f"{label}: {join(sorted({r['provider_name'] for r in runners}))}.")
     per_minute = sorted({r["provider_name"] for r in data["runners"] if (r.get("billing") or "").startswith("per minute")})
 
     qa = [
         ("Which GitHub Actions runner is the fastest?",
-         " ".join(fastest) + " Build time is the median of three runs of make -j on the Redis source."),
+         " ".join(fastest) + " The CI job is a Redis build with make -j, PostHog's lint and Zod's test suite run back to back; times are the median of three runs."),
         ("Which GitHub Actions runner is the cheapest?",
          " ".join(cheapest) + " Costs use each provider's list price and how it rounds a job's duration; providers that need a plan or charge other fees are listed but not ranked cheapest."),
         ("Which runner providers are compared?", " ".join(covered)
@@ -86,7 +86,7 @@ def jsonld(data, names, qa):
         {"@type": "WebSite", "@id": URL + "#website", "url": URL, "name": "runners/bench",
          "description": "Benchmarks of GitHub Actions runner providers."},
         {"@type": "Dataset", "@id": URL + "#dataset", "url": URL, "name": "GitHub Actions runner benchmarks",
-         "description": f"CPU, memory, disk, network, queue time, Redis build time and cost for GitHub Actions runners from {join(names)}, "
+         "description": f"CPU, memory, disk, network, queue time, CI job time and cost for GitHub Actions runners from {join(names)}, "
                         "on 4 vCPU Linux x64 and arm64 runners and Apple Silicon Macs.",
          "creator": {"@type": "Person", "name": "Daniel Lockyer", "url": "https://x.com/daniellockyer"},
          "dateModified": data["generated_at"], "isAccessibleForFree": True, "sameAs": REPO,

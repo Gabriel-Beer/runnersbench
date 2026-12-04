@@ -128,8 +128,18 @@ def virtualization(system):
     return vm or raw
 
 
-def cost_per_build(r):
-    price, seconds = get(r, "spec", "price_per_minute"), get(r, "benchmarks", "compile_redis", "seconds")
+# A Redis build, PostHog's lint and Zod's tests back to back, priced as one job so per-minute rounding weighs
+# about as much as it does on a real CI run.
+CI_JOB = ["compile_redis", "posthog_lint", "zod_test"]
+
+
+def ci_job_seconds(r):
+    parts = [get(r, "benchmarks", key, "seconds") for key in CI_JOB]
+    return None if None in parts else sum(parts)
+
+
+def cost_per_job(r):
+    price, seconds = get(r, "spec", "price_per_minute"), ci_job_seconds(r)
     if price is None or seconds is None:
         return None
     return price * billed_seconds(seconds, get(r, "spec", "billing") or {}) / 60
@@ -185,7 +195,8 @@ METRICS = [
     ("posthog_lint", "PostHog lint (s)", lambda r: get(r, "benchmarks", "posthog_lint", "seconds"), False),
     ("posthog_typecheck", "PostHog type check (s)", lambda r: get(r, "benchmarks", "posthog_typecheck", "seconds"), False),
     ("zod_test", "Zod tests (s)", lambda r: get(r, "benchmarks", "zod_test", "seconds"), False),
-    ("redis_cost", "$ per Redis build", cost_per_build, False),
+    ("ci_job", "CI job (s)", ci_job_seconds, False),
+    ("ci_cost", "$ per CI job", cost_per_job, False),
 ]
 
 
@@ -284,15 +295,15 @@ def report(summary):
         for key, header, _, higher_is_better in METRICS:
             # Costs that leave out a plan or other fees are shown, but can't be the cheapest.
             column = [y["medians"][key] for y in runners
-                      if y["medians"][key] is not None and not (key == "redis_cost" and y["pricing_caveat"])]
+                      if y["medians"][key] is not None and not (key == "ci_cost" and y["pricing_caveat"])]
             best = (max if higher_is_better else min)(column) if len(column) > 1 else None
             value = x["medians"][key]
             text = fmt(value, header)
             if x["ranges"][key] and x["ranges"][key][0] != x["ranges"][key][1]:
                 text += f" ({' to '.join(fmt(v, header) for v in x['ranges'][key])})"
-            if key == "redis_cost" and value is not None and x["pricing_caveat"]:
+            if key == "ci_cost" and value is not None and x["pricing_caveat"]:
                 text += "\\*"
-            caveated = key == "redis_cost" and x["pricing_caveat"]
+            caveated = key == "ci_cost" and x["pricing_caveat"]
             cells.append(f"**{text}**" if value is not None and value == best and not caveated else text)
         bench_rows.append(cells)
 
