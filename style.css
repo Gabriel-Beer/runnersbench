@@ -90,7 +90,7 @@ main section { scroll-margin-top: 64px; }
 .links-top a { color: var(--hero-text); text-decoration: none; white-space: nowrap; }
 .links-top a:hover { color: var(--hero-fg); }
 h1 { font: 500 64px/1.05 var(--display); letter-spacing: -0.02em; margin: 0 0 16px; }
-.lede { color: var(--hero-text); max-width: 60ch; margin: 0 0 40px; }
+.lede { color: var(--hero-text); max-width: 80ch; margin: 0 0 40px; }
 .stats-for { font: 500 13px var(--body); color: var(--hero-soft); margin: 0 0 12px; }
 .platforms { margin-top: 24px; }
 .platforms + main > section:first-child { margin-top: 36px; }
