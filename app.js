@@ -486,19 +486,45 @@ function renderCustom(data) {
   }
 }
 
+// Only the first group's boards show until "Show all" is clicked; kept across platform tabs.
+let allBoards = false;
+
 function renderBoards(data) {
   const container = document.getElementById("boards");
+  const first = data.metrics.find((m) => ranked(data.runners, m).length)?.group;
+  const extra = [];
   let group = null;
   for (const metric of data.metrics) {
     const order = ranked(data.runners, metric);
     if (!order.length) continue;
+    const add = (node) => {
+      if (metric.group !== first) {
+        node.hidden = !allBoards;
+        extra.push(node);
+      }
+      container.append(node);
+    };
     if (metric.group !== group) {
+      if (group === first) {
+        const toggle = el("button", { type: "button", className: "show-all" });
+        const label = () => {
+          toggle.textContent = allBoards ? "Show fewer" : "Show all";
+          toggle.setAttribute("aria-expanded", allBoards);
+        };
+        label();
+        toggle.addEventListener("click", () => {
+          allBoards = !allBoards;
+          for (const node of extra) node.hidden = !allBoards;
+          label();
+        });
+        container.append(toggle);
+      }
       group = metric.group;
-      container.append(el("h3", { className: "group-title", textContent: group }));
+      add(el("h3", { className: "group-title", textContent: group }));
     }
     const max = Math.max(...order.map((r) => r.ranges?.[metric.key]?.[1] ?? r.medians[metric.key]));
     const top = best(data.runners, metric);
-    container.append(el("div", { className: "board" },
+    add(el("div", { className: "board" },
       el("h3", {}, metric.label, hint(metric)),
       ...order.map((r) => {
         const value = r.medians[metric.key];

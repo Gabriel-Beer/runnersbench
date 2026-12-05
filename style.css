@@ -211,6 +211,10 @@ tbody tr.group:first-child th { padding-top: 10px; }
 .board h3 { grid-column: 1 / -1; font: 500 17px var(--body); margin: 0 0 14px; }
 .grid > .group-title { grid-column: 1 / -1; font: 500 22px var(--display); margin: 16px 0 -8px; }
 .grid > .group-title:first-child { margin-top: 0; }
+.grid > .show-all { grid-column: 1 / -1; justify-self: start; padding: 0; border: 0; background: none; color: var(--link); font: 15px var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.grid > .show-all::after { content: " ▾"; }
+.grid > .show-all[aria-expanded="true"]::after { content: " ▴"; }
+.grid > [hidden] { display: none; }
 .board.custom { --name-col: 110px; grid-template-columns: var(--name-col) minmax(80px, 1fr) auto repeat(var(--picked, 0), auto); margin-bottom: 24px; }
 .custom .row.head { align-items: end; padding-bottom: 6px; color: var(--muted); font: 12px var(--body); }
 .custom .head .raw { max-width: 11ch; white-space: normal; }
