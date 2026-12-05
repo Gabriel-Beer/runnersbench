@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T15:56:02.242741+00:00",
+ "generated_at": "2026-12-05T15:57:13.415189+00:00",
  "sample_count": 126,
  "benchmark_versions": [
   6
@@ -81,7 +81,7 @@
   },
   {
    "key": "compile_single",
-   "label": "C compile, 1 thread (s)",
+   "label": "SQLite compile, 1 thread (s)",
    "higher_is_better": false,
    "group": "Real-world workloads"
   },

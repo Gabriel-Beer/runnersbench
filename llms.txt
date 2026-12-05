@@ -6,7 +6,7 @@ The headline workload is a CI job: a Redis build with make -j, PostHog's lint (r
 
 ## Linux x64
 
-| Provider | Runner label | $ per minute | Billing | CI job (s) | $ per CI job | Zod tests (s) | PostHog type check (s) | PostHog lint (s) | Redis build (s) | C compile, 1 thread (s) | Docker build, no cache (s) | Docker build, cached (s) | Queue (s) | Cache restore 1 GB (s) | Cache save 1 GB (s) | Download (MB/s) | Package install (s) |
+| Provider | Runner label | $ per minute | Billing | CI job (s) | $ per CI job | Zod tests (s) | PostHog type check (s) | PostHog lint (s) | Redis build (s) | SQLite compile, 1 thread (s) | Docker build, no cache (s) | Docker build, cached (s) | Queue (s) | Cache restore 1 GB (s) | Cache save 1 GB (s) | Download (MB/s) | Package install (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Avrea | avrea-ubuntu-24.04-4-vcpu | $0.008 | per second | 74.2 | $0.0100 | 31.0 | 15.6 | 4.9 | 22.6 | 11.2 | 10.2 | 4.2 | 8.0 | 2.3 | 3.9 | 604 | 3.1 |
 | Checklane | checklane-4vcpu-ubuntu-2404 | $0.004 | per second | 77.5 | $0.0052 | 32.2 | 17.1 | 5.0 | 23.2 | 11.5 | 7.7 | 4.6 | 7.0 | 2.6 | 2.0 | 385 | 3.4 |
@@ -39,7 +39,7 @@ The headline workload is a CI job: a Redis build with make -j, PostHog's lint (r
 
 ## Linux arm64
 
-| Provider | Runner label | $ per minute | Billing | CI job (s) | $ per CI job | Zod tests (s) | PostHog type check (s) | PostHog lint (s) | Redis build (s) | C compile, 1 thread (s) | Docker build, no cache (s) | Docker build, cached (s) | Queue (s) | Cache restore 1 GB (s) | Cache save 1 GB (s) | Download (MB/s) | Package install (s) |
+| Provider | Runner label | $ per minute | Billing | CI job (s) | $ per CI job | Zod tests (s) | PostHog type check (s) | PostHog lint (s) | Redis build (s) | SQLite compile, 1 thread (s) | Docker build, no cache (s) | Docker build, cached (s) | Queue (s) | Cache restore 1 GB (s) | Cache save 1 GB (s) | Download (MB/s) | Package install (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Avrea | avrea-ubuntu-24.04-arm-4-vcpu | $0.024 | per second | 61.0 | $0.0248 | 23.2 | 13.7 | 3.7 | 19.3 | 9.0 | 9.4 | 3.5 | 14.0 | 2.4 | 2.4 | 200 | 4.2 |
 | Depot | depot-ubuntu-24.04-arm-4 | $0.012 | per second | 125 | $0.0250* | 51.4 | 27.6 | 7.5 | 38.5 | 19.5 | 13.5 | 7.2 | 3.0 | 2.6 | 4.0 | 502 | 4.3 |
@@ -53,7 +53,7 @@ The headline workload is a CI job: a Redis build with make -j, PostHog's lint (r
 
 ## macOS
 
-| Provider | Runner label | $ per minute | Billing | CI job (s) | $ per CI job | Zod tests (s) | PostHog type check (s) | PostHog lint (s) | Redis build (s) | C compile, 1 thread (s) | Docker build, no cache (s) | Docker build, cached (s) | Queue (s) | Cache restore 1 GB (s) | Cache save 1 GB (s) | Download (MB/s) | Package install (s) |
+| Provider | Runner label | $ per minute | Billing | CI job (s) | $ per CI job | Zod tests (s) | PostHog type check (s) | PostHog lint (s) | Redis build (s) | SQLite compile, 1 thread (s) | Docker build, no cache (s) | Docker build, cached (s) | Queue (s) | Cache restore 1 GB (s) | Cache save 1 GB (s) | Download (MB/s) | Package install (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Groundbox | groundbox-macos | $0.05 | per second | 28.6 | $0.0242 | 13.8 | – | 2.7 | 12.3 | 5.1 | – | – | 21.0 | – | 1.2 | 38.9 | 5.5 |
 | Tuist | tuist-macos | $0.05 | per second | 31.6 | $0.0267 | 15.8 | – | 2.6 | 13.2 | 5.8 | – | – | 7.0 | 2.2 | 2.0 | 418 | 4.1 |
