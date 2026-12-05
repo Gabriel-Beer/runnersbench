@@ -103,7 +103,7 @@
       "notes": "CircleCI Linux VM, large (4 vCPU, 15 GB), on the ubuntu-2404 image. Runs .circleci/config.yml, started by the bench-circleci job.",
       "pricing_source": "https://circleci.com/pricing/price-list/",
       "circleci": {
-        "project_slug": "gh/lockyer-labs/runnersbench",
+        "project_slug": "circleci/WNYvECErFP73diKRWugYGd/HpNqmovsLYpqRYc6FTyaqi",
         "resource_class": "large"
       }
     },
