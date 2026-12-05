@@ -99,7 +99,7 @@
       "billing": {"increment_seconds": 1},
       "pricing_caveat": "Billed at 20 credits a minute; the price assumes $0.0006 a credit, the Performance plan's rate.",
       "docker": false,
-      "enabled": true,
+      "enabled": false,
       "notes": "CircleCI Linux VM, large (4 vCPU, 15 GB), on the ubuntu-2404 image. Runs .circleci/config.yml, started by the bench-circleci job.",
       "pricing_source": "https://circleci.com/pricing/price-list/",
       "circleci": {
