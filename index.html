@@ -54,7 +54,7 @@
     "name": "Daniel Lockyer",
     "url": "https://x.com/daniellockyer"
    },
-   "dateModified": "2026-12-04T17:50:25.065386+00:00",
+   "dateModified": "2026-12-05T06:21:40.430773+00:00",
    "isAccessibleForFree": true,
    "sameAs": "https://github.com/lockyer-labs/runnersbench",
    "keywords": [
@@ -217,7 +217,7 @@
      "name": "How often are the results updated?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The benchmark runs weekly on GitHub Actions and the code is open source. These results were updated on 4 December 2026, covering 25 providers."
+      "text": "The benchmark runs weekly on GitHub Actions and the code is open source. These results were updated on 5 December 2026, covering 25 providers."
      }
     }
    ]
@@ -228,8 +228,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=47389853569">
-  <script src="app.js?v=47389853569" defer></script>
+  <link rel="stylesheet" href="style.css?v=1796451700">
+  <script src="app.js?v=1796451700" defer></script>
 </head>
 <body>
   <header class="hero">
@@ -244,7 +244,7 @@
       </nav>
       <h1>CI runner benchmarks</h1>
       <p class="lede" id="lede">25 GitHub Actions runner providers, benchmarked side by side on Linux x64, arm64 and macOS. Refreshed weekly.</p>
-      <div id="tabs" class="tabs" role="tablist"></div>
+      <p id="stats-for" class="stats-for"></p>
       <div id="stats" class="stats"></div>
       <div class="hero-foot">
         <p id="meta" class="meta"></p>
@@ -254,13 +254,16 @@
   </header>
   <nav class="section-nav" aria-label="Sections">
     <div class="wrap">
-      <a href="#s-benchmarks">Benchmarks</a>
-      <a href="#s-value">Price and speed</a>
-      <a href="#s-leaderboards">Leaderboards</a>
-      <a href="#s-compare">Compare</a>
-      <a href="#s-runners">Runners</a>
-      <a href="#s-locations">Locations</a>
-      <a href="#questions">Questions</a>
+      <div id="tabs" class="tabs" role="tablist" aria-label="Platform"></div>
+      <div class="section-links">
+        <a href="#s-benchmarks">Benchmarks</a>
+        <a href="#s-value">Price and speed</a>
+        <a href="#s-leaderboards">Leaderboards</a>
+        <a href="#s-compare">Compare</a>
+        <a href="#s-runners">Runners</a>
+        <a href="#s-locations">Locations</a>
+        <a href="#questions">Questions</a>
+      </div>
     </div>
   </nav>
   <main class="wrap">
@@ -341,7 +344,7 @@
         <div><h3>What is the fastest and cheapest macOS runner for GitHub Actions?</h3><p>Groundbox was both the fastest Mac, running the CI job in 29 s, and the cheapest pay-as-you-go one, at $0.0242 per CI job. GitHub&#x27;s macos-26 took 180 s and $0.2480. Each Mac is the provider&#x27;s smallest Apple Silicon size on macOS 26.</p></div>
         <div><h3>Which GitHub Actions runner builds Docker images fastest?</h3><p>On Linux x64, Blacksmith built the image fastest with no cache, in 7.5 s, and Avrea rebuilt it fastest from cache, in 4.2 s. On Linux arm64, FlameWill built the image fastest with no cache, in 8.7 s, and Avrea rebuilt it fastest from cache, in 3.5 s. The image is a small React app; the cached build is a rebuild after a source change on a fresh runner, using each provider&#x27;s own Docker layer cache where it has one.</p></div>
         <div><h3>Which GitHub Actions runner starts jobs fastest?</h3><p>On Linux x64, Heaven (2 s), Depot (3 s) and GitHub (4 s) started jobs soonest. On Linux arm64, Depot (3 s), GitHub (6 s) and Blacksmith (12 s) started jobs soonest. On macOS, GitHub (6 s), Depot (10 s) and Groundbox (21 s) started jobs soonest. Queue time is from the job being created to a runner picking it up, from the GitHub API.</p></div>
-        <div><h3>How often are the results updated?</h3><p>The benchmark runs weekly on GitHub Actions and the code is open source. These results were updated on 4 December 2026, covering 25 providers.</p></div>
+        <div><h3>How often are the results updated?</h3><p>The benchmark runs weekly on GitHub Actions and the code is open source. These results were updated on 5 December 2026, covering 25 providers.</p></div>
       </div>
     </section>
     <section id="errors-section" hidden>

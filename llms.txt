@@ -1,6 +1,6 @@
 # runnersbench
 
-> Independent, open-source benchmarks of 25 GitHub Actions runner providers (Archil, Avrea, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, Depot, FlameWill, GitHub, Groundbox, Heaven, Homemade, Instabox, Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, StarSling, Ubicloud, WarpBuild and boat), run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. Results are refreshed weekly; these were updated on 4 December 2026.
+> Independent, open-source benchmarks of 25 GitHub Actions runner providers (Archil, Avrea, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, Depot, FlameWill, GitHub, Groundbox, Heaven, Homemade, Instabox, Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, StarSling, Ubicloud, WarpBuild and boat), run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. Results are refreshed weekly; these were updated on 5 December 2026.
 
 The headline workload is a CI job: a Redis build with make -j, PostHog's lint (ruff and oxlint) and type check (ty), and Zod's Vitest suite, run back to back. Macs skip the type check, which needs more memory than the smallest Macs have. Its cost uses each provider's list price and billing rounding. Synthetic sysbench and fio hardware tests are in the data but not used for rankings, because a machine can be tuned for them.
 
@@ -108,7 +108,7 @@ On Linux x64, Heaven (2 s), Depot (3 s) and GitHub (4 s) started jobs soonest. O
 
 ### How often are the results updated?
 
-The benchmark runs weekly on GitHub Actions and the code is open source. These results were updated on 4 December 2026, covering 25 providers.
+The benchmark runs weekly on GitHub Actions and the code is open source. These results were updated on 5 December 2026, covering 25 providers.
 
 ## Links
 
