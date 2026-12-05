@@ -229,7 +229,7 @@ def llms_txt(data, names, qa):
 
 def jsonld(data, names, qa):
     graph = [
-        {"@type": "WebSite", "@id": URL + "#website", "url": URL, "name": "runners/bench",
+        {"@type": "WebSite", "@id": URL + "#website", "url": URL, "name": "runnersbench",
          "description": "Benchmarks of GitHub Actions runner providers."},
         {"@type": "Dataset", "@id": URL + "#dataset", "url": URL, "name": "GitHub Actions runner benchmarks",
          "description": f"CPU, memory, disk, network, queue time, CI job time and cost for GitHub Actions runners from {join(names)}, "

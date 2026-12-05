@@ -1,4 +1,4 @@
-<a href="https://runnersbench.com/"><img src="site/og.png" alt="runners/bench: CI runner benchmarks"></a>
+<a href="https://runnersbench.com/"><img src="site/og.png" alt="runnersbench: CI runner benchmarks"></a>
 
 <p align="center">
   <a href="https://runnersbench.com/"><img src="https://img.shields.io/badge/results-runnersbench.com-2b3445?style=flat-square" alt="Results"></a>
