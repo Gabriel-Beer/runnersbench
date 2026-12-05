@@ -827,6 +827,7 @@ function render(data, platform, afterRender) {
   for (const id of ["stats", "benchmarks", "runners", "map", "custom", "boards", "compare", "errors"]) {
     document.getElementById(id).replaceChildren();
   }
+  document.getElementById("stats-for").textContent = `${PLATFORMS.find(([key]) => key === platform)[1]} · ${runners.length} runners`;
   document.getElementById("meta").textContent =
     `Updated ${new Date(data.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} · median of 3 runs · benchmark v${data.benchmark_versions.join(", ")}`;
   renderStats(view);
@@ -905,7 +906,7 @@ function enableSectionNav() {
   const nav = document.querySelector(".section-nav");
   const links = [...nav.querySelectorAll("a")];
   const sections = links.map((a) => document.querySelector(a.getAttribute("href")));
-  const bar = nav.querySelector(".wrap");
+  const bar = nav.querySelector(".section-links");
   let shown;
   for (const [i, a] of links.entries()) {
     a.addEventListener("click", (e) => {
