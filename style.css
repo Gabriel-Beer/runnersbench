@@ -138,6 +138,12 @@ h2 { font: 500 40px/1.1 var(--display); letter-spacing: -0.015em; margin: 0 0 8p
 td.caveated, .row.caveated .val { color: var(--muted); }
 .row.caveated .fill { opacity: 0.35; }
 .pricing-notes { max-width: 110ch; margin-top: 10px; line-height: 1.6; white-space: normal; }
+.pricing-notes summary { cursor: pointer; list-style: none; }
+.pricing-notes summary::-webkit-details-marker { display: none; }
+.pricing-notes .more { text-decoration: underline; text-underline-offset: 3px; }
+.pricing-notes .more::after { content: " ▾"; }
+.pricing-notes details[open] .more::after { content: " ▴"; }
+.pricing-notes ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .pricing-notes strong { font-weight: 600; }
 #runners .sub { display: block; font-size: 12px; color: var(--muted); white-space: normal; max-width: 24ch; }
 #runners .provider .sub { font: 12px var(--mono); max-width: 22ch; }
