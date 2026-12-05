@@ -109,8 +109,11 @@ function caveat(runner, metric) {
 function renderCaveats(runners) {
   const flagged = runners.filter((r) => r.pricing_caveat);
   for (const node of document.querySelectorAll(".pricing-notes")) {
-    node.replaceChildren(...(flagged.length ? ["* Extra costs apply. These costs cover compute only and leave out: ",
-      ...flagged.flatMap((r, i) => [i ? " " : "", el("strong", { textContent: r.provider_name }), ` ${r.pricing_caveat}`])] : []));
+    const who = flagged.length === 1 ? `${flagged[0].provider_name} needs` : `${flagged.length} providers need`;
+    node.replaceChildren(...(flagged.length ? [el("details", {},
+      el("summary", {}, `* ${who} a plan or charge other fees, so their cost is compute only and isn't ranked cheapest. `,
+        el("span", { className: "more", textContent: "What's left out" })),
+      el("ul", {}, ...flagged.map((r) => el("li", {}, el("strong", { textContent: r.provider_name }), ` ${r.pricing_caveat}`))))] : []));
     node.hidden = !flagged.length;
   }
 }
