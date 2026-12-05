@@ -104,6 +104,7 @@
       "pricing_source": "https://circleci.com/pricing/price-list/",
       "circleci": {
         "project_slug": "circleci/WNYvECErFP73diKRWugYGd/HpNqmovsLYpqRYc6FTyaqi",
+        "definition_id": "86f8babb-91bd-42b3-91f2-c475e63f0a49",
         "resource_class": "large"
       }
     },
