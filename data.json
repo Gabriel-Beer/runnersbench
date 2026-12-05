@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T06:42:54.052198+00:00",
+ "generated_at": "2026-12-05T10:19:16.114475+00:00",
  "sample_count": 120,
  "benchmark_versions": [
   6
@@ -30,8 +30,8 @@
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47389853569"
   },
   {
-   "run_id": "47489710733",
-   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47489710733"
+   "run_id": "47508125159",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47508125159"
   }
  ],
  "metrics": [
@@ -3934,121 +3934,121 @@
    "memory_gib": 15.6,
    "disk_gb": 106,
    "virtualization": "kvm",
-   "location": "Helsinki, FI",
+   "location": "Beauharnois, CA",
    "coordinates": [
-    60.1695,
-    24.9354
+    45.3134,
+    -73.8725
    ],
-   "network": "AS24940 Hetzner Online GmbH",
+   "network": "AS16276 OVH SAS",
    "medians": {
-    "ci_job": 96.98244379799996,
-    "ci_cost": 0.0038799999999999998,
-    "zod_test": 38.70889160799999,
-    "posthog_typecheck": 24.88891447499998,
-    "posthog_lint": 6.241763890000016,
-    "redis_build": 26.667915473999983,
-    "docker_cold": 44.41999636999999,
-    "docker_cached": null,
-    "queue": 9.0,
-    "cache_restore": 2.9791619777679443,
-    "cache_save": 16.008437395095825,
-    "download": 105.52494461053423,
-    "apt_install": 12.391102135,
-    "cpu_single": 6122.06,
-    "cpu_multi": 23935.74,
-    "memory": 20445.0,
-    "seq_read": 740.249381,
-    "seq_write": 524.986957,
-    "rand_read": 148921.938537,
-    "rand_write": 140640.423972,
-    "fsync": 9745.825417
+    "ci_job": 107.30791162499997,
+    "ci_cost": 0.00432,
+    "zod_test": 44.11401581299998,
+    "posthog_typecheck": 25.308867495999976,
+    "posthog_lint": 5.896101821000002,
+    "redis_build": 31.988926495000015,
+    "docker_cold": 28.502534656999998,
+    "docker_cached": 9.235939345000002,
+    "queue": 12.0,
+    "cache_restore": 4.0073676109313965,
+    "cache_save": 13.211277484893799,
+    "download": 82.76411599776125,
+    "apt_install": 11.863978499000002,
+    "cpu_single": 6060.32,
+    "cpu_multi": 23847.24,
+    "memory": 19636.44,
+    "seq_read": 757.619398,
+    "seq_write": 121.580097,
+    "rand_read": 71813.886853,
+    "rand_write": 59597.453673,
+    "fsync": 5249.375062
    },
    "ranges": {
     "ci_job": [
-     93.09822604300004,
-     100.29928426700002
+     86.37939322200003,
+     121.69978504099998
     ],
     "ci_cost": [
-     0.0037599999999999995,
-     0.004039999999999999
+     0.0034799999999999996,
+     0.004879999999999999
     ],
     "zod_test": [
-     37.081892485000026,
-     40.355996584000025
+     35.954285553000034,
+     47.06833884600002
     ],
     "posthog_typecheck": [
-     23.23566801100003,
-     25.682831238999995
+     20.050829127999975,
+     33.750188133999984
     ],
     "posthog_lint": [
-     6.112750073000001,
-     6.359997324999966
+     5.449752197000009,
+     7.989583406999969
     ],
     "redis_build": [
-     26.230723626000014,
-     28.812609318
+     24.924526344000014,
+     32.89167465400001
     ],
     "docker_cold": [
-     40.189285967,
-     52.313791095
+     21.742769872,
+     37.748697267
     ],
     "docker_cached": null,
     "queue": [
-     9.0,
-     9.0
+     12.0,
+     13.0
     ],
     "cache_restore": [
-     2.8119518756866455,
-     5.8769004344940186
+     3.454023599624634,
+     4.014476537704468
     ],
     "cache_save": [
-     14.812528133392334,
-     16.247031211853027
+     12.7825288772583,
+     13.887919425964355
     ],
     "download": [
-     96.278686724892,
-     106.83671548153993
+     48.42694819047682,
+     109.93853654693744
     ],
     "apt_install": [
-     12.245133312,
-     14.437917755000004
+     10.503116971999997,
+     14.269855158999999
     ],
     "cpu_single": [
-     6103.59,
-     6137.19
+     6022.47,
+     6411.32
     ],
     "cpu_multi": [
-     23822.81,
-     24071.07
+     16969.01,
+     24472.42
     ],
     "memory": [
-     19737.39,
-     21327.72
+     17544.89,
+     22964.96
     ],
     "seq_read": [
-     601.652278,
-     1087.852173
+     666.805428,
+     1350.825358
     ],
     "seq_write": [
-     484.974262,
-     739.72728
+     117.828521,
+     444.547583
     ],
     "rand_read": [
-     140498.366776,
-     152795.080328
+     65472.835144,
+     77523.831745
     ],
     "rand_write": [
-     138330.577961,
-     147422.705153
+     57410.30598,
+     78471.568562
     ],
     "fsync": [
-     9285.171483,
-     11112.888711
+     4736.526347,
+     5398.560144
     ]
    },
    "sample_count": 3,
-   "measured_at": "2026-12-05T06:36:21.182678+00:00",
-   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47489710733"
+   "measured_at": "2026-12-05T10:12:43.140466+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47508125159"
   },
   {
    "provider": "latchkey",
@@ -5442,19 +5442,13 @@
   },
   {
    "label": "jog-4vcpu",
-   "run_id": "47489710733",
+   "run_id": "47508125159",
    "benchmark": "docker",
    "error": "the cached build didn't reuse the npm ci layer"
   },
   {
    "label": "jog-4vcpu",
-   "run_id": "47489710733",
-   "benchmark": "docker",
-   "error": "the cached build didn't reuse the npm ci layer"
-  },
-  {
-   "label": "jog-4vcpu",
-   "run_id": "47489710733",
+   "run_id": "47508125159",
    "benchmark": "docker",
    "error": "the cached build didn't reuse the npm ci layer"
   },
