@@ -426,6 +426,19 @@
         "nub": "0.8.3",
         "node": "24.23.0",
         "wall_seconds": 51.335315762
+      },
+      "compile_single": {
+        "source": "sqlite-amalgamation-3500400.zip",
+        "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "seconds": 11.356382972999999,
+        "download": {
+          "mb_per_second": 3.968527,
+          "bytes": 2845716,
+          "seconds": 0.717071,
+          "connect_seconds": 0.127777,
+          "ttfb_seconds": 0.305685
+        },
+        "wall_seconds": 12.104090424
       }
     },
     "cpu_accounting": {
@@ -499,6 +512,18 @@
           "sha": "2a73eb41307f1028363a26d3460b352861fd8397"
         },
         "started_at": "2026-12-04T00:41:52.906765+00:00"
+      },
+      {
+        "benchmarks": [
+          "compile_single"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47538429742",
+          "run_attempt": "1",
+          "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
+        },
+        "started_at": "2026-12-05T15:50:02.542053+00:00"
       }
     ]
   },
@@ -929,6 +954,19 @@
         "nub": "0.8.3",
         "node": "24.23.0",
         "wall_seconds": 48.260347843999995
+      },
+      "compile_single": {
+        "source": "sqlite-amalgamation-3500400.zip",
+        "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "seconds": 11.768345361000002,
+        "download": {
+          "mb_per_second": 2.092553,
+          "bytes": 2845716,
+          "seconds": 1.359925,
+          "connect_seconds": 0.212594,
+          "ttfb_seconds": 0.526846
+        },
+        "wall_seconds": 13.160981405999998
       }
     },
     "cpu_accounting": {
@@ -1002,6 +1040,18 @@
           "sha": "2a73eb41307f1028363a26d3460b352861fd8397"
         },
         "started_at": "2026-12-04T00:41:53.691205+00:00"
+      },
+      {
+        "benchmarks": [
+          "compile_single"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47538429742",
+          "run_attempt": "1",
+          "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
+        },
+        "started_at": "2026-12-05T15:50:02.526955+00:00"
       }
     ]
   },
@@ -1433,6 +1483,19 @@
         "nub": "0.8.3",
         "node": "24.23.0",
         "wall_seconds": 49.259738410000004
+      },
+      "compile_single": {
+        "source": "sqlite-amalgamation-3500400.zip",
+        "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "seconds": 11.324163442,
+        "download": {
+          "mb_per_second": 3.354163,
+          "bytes": 2845716,
+          "seconds": 0.848413,
+          "connect_seconds": 0.192885,
+          "ttfb_seconds": 0.370762
+        },
+        "wall_seconds": 12.204899568999998
       }
     },
     "cpu_accounting": {
@@ -1506,6 +1569,18 @@
           "sha": "2a73eb41307f1028363a26d3460b352861fd8397"
         },
         "started_at": "2026-12-04T00:41:53.975788+00:00"
+      },
+      {
+        "benchmarks": [
+          "compile_single"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47538429742",
+          "run_attempt": "1",
+          "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
+        },
+        "started_at": "2026-12-05T15:50:02.467612+00:00"
       }
     ]
   }

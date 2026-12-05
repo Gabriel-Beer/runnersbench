@@ -200,6 +200,19 @@
       },
       "docker": {
         "skipped": "no Docker on macOS runners"
+      },
+      "compile_single": {
+        "source": "sqlite-amalgamation-3500400.zip",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+        "seconds": 5.7124941669999885,
+        "download": {
+          "mb_per_second": 2.333244,
+          "bytes": 2845716,
+          "seconds": 1.219639,
+          "connect_seconds": 0.121466,
+          "ttfb_seconds": 0.452853
+        },
+        "wall_seconds": 6.990168916999977
       }
     },
     "only": null,
@@ -209,7 +222,21 @@
     "timing": {
       "queue_seconds": 7.0,
       "job_seconds": 181.0
-    }
+    },
+    "updates": [
+      {
+        "benchmarks": [
+          "compile_single"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47538429742",
+          "run_attempt": "1",
+          "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
+        },
+        "started_at": "2026-12-05T15:50:11.702865+00:00"
+      }
+    ]
   },
   {
     "schema_version": 1,
@@ -412,6 +439,19 @@
       },
       "docker": {
         "skipped": "no Docker on macOS runners"
+      },
+      "compile_single": {
+        "source": "sqlite-amalgamation-3500400.zip",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+        "seconds": 5.755980000000136,
+        "download": {
+          "mb_per_second": 1.991504,
+          "bytes": 2845716,
+          "seconds": 1.428928,
+          "connect_seconds": 0.173076,
+          "ttfb_seconds": 0.516519
+        },
+        "wall_seconds": 7.2494076250000035
       }
     },
     "only": null,
@@ -421,7 +461,21 @@
     "timing": {
       "queue_seconds": 195.0,
       "job_seconds": 181.0
-    }
+    },
+    "updates": [
+      {
+        "benchmarks": [
+          "compile_single"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47538429742",
+          "run_attempt": "1",
+          "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
+        },
+        "started_at": "2026-12-05T15:50:46.341698+00:00"
+      }
+    ]
   },
   {
     "schema_version": 1,
@@ -624,6 +678,19 @@
       },
       "docker": {
         "skipped": "no Docker on macOS runners"
+      },
+      "compile_single": {
+        "source": "sqlite-amalgamation-3500400.zip",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+        "seconds": 7.5723552919999975,
+        "download": {
+          "mb_per_second": 2.267931,
+          "bytes": 2845716,
+          "seconds": 1.254763,
+          "connect_seconds": 0.153989,
+          "ttfb_seconds": 0.484187
+        },
+        "wall_seconds": 8.865451624999992
       }
     },
     "only": null,
@@ -633,6 +700,20 @@
     "timing": {
       "queue_seconds": 7.0,
       "job_seconds": 184.0
-    }
+    },
+    "updates": [
+      {
+        "benchmarks": [
+          "compile_single"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47538429742",
+          "run_attempt": "1",
+          "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
+        },
+        "started_at": "2026-12-05T15:50:09.868787+00:00"
+      }
+    ]
   }
 ]

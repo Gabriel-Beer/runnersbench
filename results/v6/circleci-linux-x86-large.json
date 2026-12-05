@@ -294,6 +294,19 @@
         "size_mb": 1024,
         "save_seconds": 3.7797255516052246,
         "restore_seconds": 3.435518741607666
+      },
+      "compile_single": {
+        "source": "sqlite-amalgamation-3500400.zip",
+        "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "seconds": 22.946849427999993,
+        "download": {
+          "mb_per_second": 14.30691,
+          "bytes": 2845716,
+          "seconds": 0.198905,
+          "connect_seconds": 0.021447,
+          "ttfb_seconds": 0.069738
+        },
+        "wall_seconds": 23.19842017100001
       }
     },
     "only": null,
@@ -311,7 +324,21 @@
     "circleci": {
       "pipeline_url": "https://app.circleci.com/pipelines/circleci/WNYvECErFP73diKRWugYGd/HpNqmovsLYpqRYc6FTyaqi/10",
       "job_url": "https://app.circleci.com/pipelines/circleci/WNYvECErFP73diKRWugYGd/HpNqmovsLYpqRYc6FTyaqi/10/workflows/fc7345c9-f445-47e3-84b8-debfa7ef7bbe/jobs/2"
-    }
+    },
+    "updates": [
+      {
+        "benchmarks": [
+          "compile_single"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47538429742",
+          "run_attempt": "1",
+          "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
+        },
+        "started_at": "2026-12-05T15:50:08.250525+00:00"
+      }
+    ]
   },
   {
     "schema_version": 1,
@@ -608,6 +635,19 @@
         "size_mb": 1024,
         "save_seconds": 3.704897165298462,
         "restore_seconds": 3.321495294570923
+      },
+      "compile_single": {
+        "source": "sqlite-amalgamation-3500400.zip",
+        "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "seconds": 22.068448680000003,
+        "download": {
+          "mb_per_second": 10.460691,
+          "bytes": 2845716,
+          "seconds": 0.272039,
+          "connect_seconds": 0.086191,
+          "ttfb_seconds": 0.134769
+        },
+        "wall_seconds": 22.39242238
       }
     },
     "only": null,
@@ -625,7 +665,21 @@
     "circleci": {
       "pipeline_url": "https://app.circleci.com/pipelines/circleci/WNYvECErFP73diKRWugYGd/HpNqmovsLYpqRYc6FTyaqi/11",
       "job_url": "https://app.circleci.com/pipelines/circleci/WNYvECErFP73diKRWugYGd/HpNqmovsLYpqRYc6FTyaqi/11/workflows/2f317d75-f8d2-4816-b9d0-62b59f206048/jobs/3"
-    }
+    },
+    "updates": [
+      {
+        "benchmarks": [
+          "compile_single"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47538429742",
+          "run_attempt": "1",
+          "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
+        },
+        "started_at": "2026-12-05T15:50:08.757535+00:00"
+      }
+    ]
   },
   {
     "schema_version": 1,
@@ -922,6 +976,19 @@
         "size_mb": 1024,
         "save_seconds": 3.6903295516967773,
         "restore_seconds": 3.3078064918518066
+      },
+      "compile_single": {
+        "source": "sqlite-amalgamation-3500400.zip",
+        "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "seconds": 23.153100164999998,
+        "download": {
+          "mb_per_second": 10.633619,
+          "bytes": 2845716,
+          "seconds": 0.267615,
+          "connect_seconds": 0.088036,
+          "ttfb_seconds": 0.134802
+        },
+        "wall_seconds": 23.473467583
       }
     },
     "only": null,
@@ -939,6 +1006,20 @@
     "circleci": {
       "pipeline_url": "https://app.circleci.com/pipelines/circleci/WNYvECErFP73diKRWugYGd/HpNqmovsLYpqRYc6FTyaqi/9",
       "job_url": "https://app.circleci.com/pipelines/circleci/WNYvECErFP73diKRWugYGd/HpNqmovsLYpqRYc6FTyaqi/9/workflows/2a91d9a4-2927-4519-af89-76e0c6081e72/jobs/1"
-    }
+    },
+    "updates": [
+      {
+        "benchmarks": [
+          "compile_single"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "47538429742",
+          "run_attempt": "1",
+          "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
+        },
+        "started_at": "2026-12-05T15:50:06.736985+00:00"
+      }
+    ]
   }
 ]
