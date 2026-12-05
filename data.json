@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-05T10:57:17.260198+00:00",
- "sample_count": 123,
+ "generated_at": "2026-12-05T11:18:26.769413+00:00",
+ "sample_count": 126,
  "benchmark_versions": [
   6
  ],
@@ -36,6 +36,10 @@
   {
    "run_id": "47511412675",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47511412675"
+  },
+  {
+   "run_id": "47513126502",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47513126502"
   }
  ],
  "metrics": [
@@ -3232,6 +3236,135 @@
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
   },
   {
+   "provider": "circleci",
+   "provider_name": "CircleCI",
+   "label": "circleci-linux-x86-large",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.012,
+   "billing": "per second",
+   "pricing_caveat": "Billed at 20 credits a minute; the price assumes $0.0006 a credit, the Performance plan's rate.",
+   "cpu_models": [
+    "Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz"
+   ],
+   "vcpus": 4,
+   "memory_gib": 15.3,
+   "disk_gb": 155,
+   "virtualization": "amazon",
+   "location": "Ashburn, US",
+   "coordinates": [
+    39.0437,
+    -77.4875
+   ],
+   "network": "AS14618 Amazon.com, Inc.",
+   "medians": {
+    "ci_job": 201.821952526,
+    "ci_cost": 0.0404,
+    "zod_test": 75.00051376800002,
+    "posthog_typecheck": 47.89745262299999,
+    "posthog_lint": 14.556667472000015,
+    "redis_build": 63.42407805100001,
+    "docker_cold": null,
+    "docker_cached": null,
+    "queue": 4.339,
+    "cache_restore": 3.321495294570923,
+    "cache_save": 3.704897165298462,
+    "download": 685.2861555773083,
+    "apt_install": 15.58377264,
+    "cpu_single": 2974.62,
+    "cpu_multi": 6184.89,
+    "memory": 23567.4,
+    "seq_read": 524.671684,
+    "seq_write": 524.671684,
+    "rand_read": 4997.467848,
+    "rand_write": 4997.601119,
+    "fsync": 351.094672
+   },
+   "ranges": {
+    "ci_job": [
+     200.05968723800007,
+     206.434181676
+    ],
+    "ci_cost": [
+     0.0402,
+     0.0414
+    ],
+    "zod_test": [
+     73.68895382899996,
+     78.02746921600004
+    ],
+    "posthog_typecheck": [
+     47.07842794700002,
+     50.950664593
+    ],
+    "posthog_lint": [
+     14.381563562000025,
+     14.779033149999975
+    ],
+    "redis_build": [
+     62.80077054200001,
+     65.730226687
+    ],
+    "docker_cold": null,
+    "docker_cached": null,
+    "queue": [
+     3.435,
+     9.298
+    ],
+    "cache_restore": [
+     3.3078064918518066,
+     3.435518741607666
+    ],
+    "cache_save": [
+     3.6903295516967773,
+     3.7797255516052246
+    ],
+    "download": [
+     483.3804279041436,
+     719.9544525711244
+    ],
+    "apt_install": [
+     14.260045069,
+     15.999542472000002
+    ],
+    "cpu_single": [
+     2963.65,
+     2974.94
+    ],
+    "cpu_multi": [
+     6175.1,
+     6191.29
+    ],
+    "memory": [
+     19973.6,
+     23859.07
+    ],
+    "seq_read": [
+     524.567025,
+     524.706593
+    ],
+    "seq_write": [
+     524.671684,
+     524.671735
+    ],
+    "rand_read": [
+     4996.601586,
+     4997.667755
+    ],
+    "rand_write": [
+     4996.934764,
+     4997.601119
+    ],
+    "fsync": [
+     349.965003,
+     357.464254
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-12-05T11:11:33.324660+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47513126502"
+  },
+  {
    "provider": "depot",
    "provider_name": "Depot",
    "label": "depot-ubuntu-24.04-4",
@@ -5523,6 +5656,7 @@
   "buildkite": "#6cc5b0",
   "celesto": "#3ca951",
   "checklane": "#ff8ab7",
+  "circleci": "#343a40",
   "depot": "#a463f2",
   "flamewill": "#97bbf5",
   "github": "#9c6b4e",
@@ -5695,6 +5829,10 @@
    "soc2": "In progress",
    "note": "ISO 27001 is also in progress.",
    "source": "https://trust.celesto.ai/"
+  },
+  "circleci": {
+   "soc2": "Type II",
+   "source": "https://circleci.com/security/"
   },
   "depot": {
    "soc2": "Type II",

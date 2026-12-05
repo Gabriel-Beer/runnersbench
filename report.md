@@ -1,6 +1,6 @@
 # Runner benchmark report
 
-Benchmark version 6. 123 samples from 8 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
+Benchmark version 6. 126 samples from 9 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
 
 ## Runners
 
@@ -30,6 +30,7 @@ Benchmark version 6. 123 samples from 8 workflow run(s). Benchmark values are me
 | buildkite | `buildkite-linux-amd64-4x16` | AMD EPYC | 4 | 15.7 | 101 | kvm + container | Ashburn, US | AS401483 Namespace Labs | 3 |
 | celesto | `celesto-large` | AMD EPYC-Milan Processor | 4 | 14.5 | 59 | kvm | Warrenton, US | AS16276 OVH SAS | 3 |
 | checklane | `checklane-4vcpu-ubuntu-2404` | AMD Ryzen 9 9950X | 4 | 15.6 | 169 | kvm | London, GB | AS212027 PebbleHost Ltd | 3 |
+| circleci | `circleci-linux-x86-large` | Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz | 4 | 15.3 | 155 | amazon | Ashburn, US | AS14618 Amazon.com, Inc. | 3 |
 | depot | `depot-ubuntu-24.04-4` | AMD EPYC 9R45 96-Core Processor | 4 | 15.6 | 156 | kvm | Ashburn, US | AS14618 Amazon.com, Inc. | 3 |
 | github | `ubuntu-24.04` | AMD EPYC 9V74 80-Core Processor<br>Intel(R) Xeon(R) 6975P-C | 4 | 15.3 | 155 | amazon | Boardman, US | AS16509 Amazon.com, Inc. | 3 |
 | groundbox | `groundbox-4vcpu` | AMD EPYC | 4 | 15.6 | 63 | kvm | Warrenton, US | AS16276 OVH SAS | 3 |
@@ -76,6 +77,7 @@ Benchmark version 6. 123 samples from 8 workflow run(s). Benchmark values are me
 | buildkite | `buildkite-linux-amd64-4x16` | 80.1 (78.6 to 81.0) | $0.0216 ($0.0211 to $0.0216)\* | 33.3 (30.9 to 34.0) | 18.1 (17.9 to 20.4) | 5.4 (5.4 to 5.5) | 23.4 (21.9 to 23.5) | 10.4 (9.7 to 10.8) | 6.1 (6.1 to 6.1) | 5.6 (5.3 to 10.7) | 4.9 (4.8 to 5.0) | 4.8 (4.5 to 5.7) | **725 (678 to 817)** | 4.3 (3.9 to 4.7) | 6,820 (6,806 to 6,884) | 26,877 (26,641 to 27,347) | 14,143 (13,776 to 21,954) | 5,288 (5,183 to 5,943) | 3,392 (2,776 to 4,003) | 689,069 (688,067 to 689,244) | 473,513 (458,816 to 589,305) | 67,338 (63,211 to 71,566) |
 | celesto | `celesto-large` | 136 (135 to 203) | $0.0030 ($0.0030 to $0.0045) | 59.1 (57.8 to 78.2) | 29.9 (29.4 to 53.5) | 9.9 (8.9 to 12.3) | 38.3 (37.9 to 59.2) | 45.6 (45.0 to 54.6) | 15.2 (14.4 to 22.0) | 17.0 (15.0 to 22.0) | 7.2 (5.3 to 20.9) | 6.7 (6.0 to 7.0) | 374 (146 to 404) | 3.4 (3.3 to 6.2) | 4,321 (3,197 to 4,327) | 16,971 (13,028 to 17,062) | 46,104 (37,059 to 50,174) | 15,107 (11,441 to 15,577) | 10,264 (6,201 to 10,621) | 58,303 (45,434 to 60,647) | 60,115 (47,294 to 61,499) | 3,190 (1,723 to 3,859) |
 | checklane | `checklane-4vcpu-ubuntu-2404` | 77.5 (77.4 to 77.9) | $0.0052 | 32.2 (32.2 to 32.4) | 17.1 (16.9 to 17.6) | 5.0 (4.8 to 5.0) | 23.2 (23.1 to 23.3) | 7.7 (7.4 to 8.2) | 4.6 (4.4 to 5.0) | 7.0 | 2.6 (1.9 to 3.4) | 2.0 (2.0 to 2.2) | 385 (338 to 422) | 3.4 (3.3 to 3.4) | 6,898 (6,885 to 6,976) | 26,708 (26,211 to 27,028) | 20,884 (19,193 to 21,472) | 26,837 (24,399 to 30,003) | 11,803 (9,360 to 12,753) | **715,177 (667,415 to 1,164,625)** | **746,292 (691,148 to 772,359)** | 182,358 (168,262 to 191,056) |
+| circleci | `circleci-linux-x86-large` | 202 (200 to 206) | $0.0404 ($0.0402 to $0.0414)\* | 75.0 (73.7 to 78.0) | 47.9 (47.1 to 51.0) | 14.6 (14.4 to 14.8) | 63.4 (62.8 to 65.7) | – | – | 4.3 (3.4 to 9.3) | 3.3 (3.3 to 3.4) | 3.7 (3.7 to 3.8) | 685 (483 to 720) | 15.6 (14.3 to 16.0) | 2,975 (2,964 to 2,975) | 6,185 (6,175 to 6,191) | 23,567 (19,974 to 23,859) | 525 (525 to 525) | 525 (525 to 525) | 4,997 (4,997 to 4,998) | 4,998 (4,997 to 4,998) | 351 (350 to 357) |
 | depot | `depot-ubuntu-24.04-4` | 98.1 (90.9 to 100) | $0.0198 ($0.0182 to $0.0202)\* | 37.0 (36.0 to 39.7) | 24.2 (20.7 to 25.6) | 7.3 (5.5 to 7.3) | 29.6 (25.9 to 30.7) | 12.5 (11.6 to 12.6) | 8.9 (2.6 to 10.3) | 3.0 (3.0 to 11.0) | 2.6 (2.1 to 2.8) | 4.2 (3.9 to 4.7) | 564 (494 to 660) | 3.2 (3.2 to 3.3) | 5,332 (5,095 to 5,479) | 21,094 (20,410 to 21,506) | 33,425 (31,325 to 63,832) | 9,372 (9,117 to 10,398) | 12,491 (11,645 to 15,008) | 424,707 (403,945 to 498,885) | 406,541 (335,145 to 463,803) | 83,411 (57,002 to 92,772) |
 | github | `ubuntu-24.04` | 172 (165 to 199) | $0.0360 ($0.0360 to $0.0480)\* | 61.1 (54.1 to 81.1) | 40.4 (34.8 to 47.0) | 11.5 (10.2 to 11.5) | 60.4 (59.3 to 64.8) | 23.9 (21.3 to 24.6) | 14.2 (13.9 to 18.3) | 4.0 | 14.2 (11.8 to 15.4) | 6.0 (5.5 to 9.4) | 425 (393 to 521) | 28.0 (22.6 to 31.0) | 3,299 (3,295 to 4,532) | 6,945 (6,924 to 9,534) | 27,024 (26,368 to 27,316) | 472 (403 to 472) | 226 (226 to 230) | 68,681 (17,998 to 69,070) | 33,545 (16,305 to 33,546) | 6,113 (1,986 to 8,404) |
 | groundbox | `groundbox-4vcpu` | 157 (147 to 162) | $0.0157 ($0.0148 to $0.0162) | 68.9 (68.5 to 70.3) | 44.9 (41.4 to 52.4) | 10.9 (9.6 to 11.3) | 29.0 (27.9 to 30.4) | 11.4 (10.9 to 11.4) | – | 7.0 | 2.6 (1.6 to 2.6) | 3.6 (2.2 to 3.6) | 85.4 (57.6 to 111) | 4.1 (4.1 to 4.4) | 6,832 (6,643 to 6,846) | 26,185 (26,089 to 26,967) | 10,906 (10,191 to 20,819) | 8,008 (6,382 to 8,300) | 2,233 (1,523 to 2,542) | 406,968 (262,289 to 407,468) | 314,174 (302,294 to 389,612) | 50,312 (49,461 to 54,535) |
@@ -104,6 +106,7 @@ Benchmark version 6. 123 samples from 8 workflow run(s). Benchmark values are me
 - `bitrise-runner-linux-x64`: Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate.
 - `boat`: Needs a plan from $20 a month, which comes back as VM time. Job starts above the plan's included number cost $0.03-0.07 each.
 - `buildkite-linux-amd64-4x16`: 4 vCPU hosted agents need the Pro plan, $30 per active user a month.
+- `circleci-linux-x86-large`: Billed at 20 credits a minute; the price assumes $0.0006 a credit, the Performance plan's rate.
 - `depot-ubuntu-24.04-4`: Needs a plan: Developer is $20 a month with 2,000 minutes included.
 - `ubuntu-24.04`: Free on public repos. This is GitHub's 4-core larger runner rate, which needs a GitHub Team ($4 per user a month) or Enterprise Cloud plan.
 - `homemade-small`: Pro is $20 a month and includes $20 of running time. Hobby is free with lower limits.
