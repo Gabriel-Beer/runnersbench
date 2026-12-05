@@ -41,7 +41,9 @@ def apply_providers(results, path):
     with open(path) as f:
         specs = {r["label"]: r for r in json.load(f)["runners"]}
     for r in results:
-        r["spec"] = {**r["spec"], **specs.get(r["spec"].get("label"), {})}
+        spec = specs.get(r["spec"].get("label"))
+        if spec:  # The entry replaces the stored one, so a field removed from providers.json goes too.
+            r["spec"] = {**spec, **{k: r["spec"][k] for k in ("rep", "slug") if k in r["spec"]}}
 
 
 def job_name(spec):

@@ -294,8 +294,7 @@
       "label": "heaven-4vcpu-ubuntu-2404",
       "arch": "x64",
       "price_per_minute": 0.001333,
-      "billing": {"increment_seconds": 60},
-      "pricing_caveat": "Capacity is a block you hold, not a charge per job: a 4 vCPU, 16 GiB block is $40 a month with unlimited minutes, or $0.08 an hour (this rate) with a one-hour minimum. A block runs one 4 vCPU job at a time.",
+      "billing": {"increment_seconds": 1, "minimum_seconds": 60},
       "enabled": true,
       "notes": "heaven.dev. Ubuntu 24.04, 4 vCPU, 16 GiB, a fresh VM per job, started ahead of the job in the account's own capacity.",
       "pricing_source": "https://heaven.dev/pricing"
