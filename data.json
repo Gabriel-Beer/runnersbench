@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-05T10:37:45.410393+00:00",
- "sample_count": 120,
+ "generated_at": "2026-12-05T10:57:17.260198+00:00",
+ "sample_count": 123,
  "benchmark_versions": [
   6
  ],
@@ -32,6 +32,10 @@
   {
    "run_id": "47508125159",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47508125159"
+  },
+  {
+   "run_id": "47511412675",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47511412675"
   }
  ],
  "metrics": [
@@ -1923,6 +1927,123 @@
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
   },
   {
+   "provider": "tuist",
+   "provider_name": "Tuist",
+   "label": "tuist-macos",
+   "arch": "arm64",
+   "platform": "macos",
+   "price_per_minute": 0.05,
+   "billing": "per second",
+   "pricing_caveat": null,
+   "cpu_models": [
+    "Apple M5 Pro (Virtual)"
+   ],
+   "vcpus": 8,
+   "memory_gib": 24.0,
+   "disk_gb": 269,
+   "virtualization": "apple",
+   "location": "Berlin, DE",
+   "coordinates": [
+    52.5244,
+    13.4105
+   ],
+   "network": "AS218377 Tuist GmbH",
+   "medians": {
+    "ci_job": 31.622040914999843,
+    "ci_cost": 0.02666666666666667,
+    "zod_test": 15.845527458000106,
+    "posthog_typecheck": null,
+    "posthog_lint": 2.6289585420008734,
+    "redis_build": 13.194172582999954,
+    "docker_cold": null,
+    "docker_cached": null,
+    "queue": 7.0,
+    "cache_restore": 2.209028959274292,
+    "cache_save": 2.045799970626831,
+    "download": 418.4011645588454,
+    "apt_install": 4.079976875000057,
+    "cpu_single": null,
+    "cpu_multi": null,
+    "memory": 193120.19,
+    "seq_read": 27828.959592,
+    "seq_write": 30729.616766,
+    "rand_read": 93230.784614,
+    "rand_write": 50896.20692,
+    "fsync": null
+   },
+   "ranges": {
+    "ci_job": [
+     31.537813041000845,
+     32.57236000100002
+    ],
+    "ci_cost": [
+     0.02666666666666667,
+     0.027500000000000004
+    ],
+    "zod_test": [
+     15.825745791999907,
+     16.573586583999997
+    ],
+    "posthog_typecheck": null,
+    "posthog_lint": [
+     2.602122539999982,
+     2.726837083000021
+    ],
+    "redis_build": [
+     13.063327040999866,
+     13.271936334000003
+    ],
+    "docker_cold": null,
+    "docker_cached": null,
+    "queue": [
+     7.0,
+     195.0
+    ],
+    "cache_restore": [
+     2.187655210494995,
+     2.3864262104034424
+    ],
+    "cache_save": [
+     1.7909672260284424,
+     2.1037650108337402
+    ],
+    "download": [
+     398.0645372942529,
+     597.7721184977033
+    ],
+    "apt_install": [
+     3.9714940420000033,
+     4.109449458000199
+    ],
+    "cpu_single": null,
+    "cpu_multi": null,
+    "memory": [
+     191253.15,
+     195632.92
+    ],
+    "seq_read": [
+     26391.807232,
+     30150.631698
+    ],
+    "seq_write": [
+     30119.386216,
+     31182.082099
+    ],
+    "rand_read": [
+     93190.587294,
+     94238.317446
+    ],
+    "rand_write": [
+     32545.89694,
+     53759.74935
+    ],
+    "fsync": null
+   },
+   "sample_count": 3,
+   "measured_at": "2026-12-05T10:54:17.696777+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47511412675"
+  },
+  {
    "provider": "warpbuild",
    "provider_name": "WarpBuild",
    "label": "warp-macos-26-arm64-6x",
@@ -3520,8 +3641,8 @@
    "arch": "x64",
    "platform": "x64",
    "price_per_minute": 0.001333,
-   "billing": "per minute, rounded up",
-   "pricing_caveat": "Capacity is a block you hold, not a charge per job: a 4 vCPU, 16 GiB block is $40 a month with unlimited minutes, or $0.08 an hour (this rate) with a one-hour minimum. A block runs one 4 vCPU job at a time.",
+   "billing": "per second, 1 min minimum",
+   "pricing_caveat": null,
    "cpu_models": [
     "AMD EPYC-Genoa-v2 Processor"
    ],
@@ -3537,7 +3658,7 @@
    "network": "AS32613 Leaseweb Canada Inc.",
    "medians": {
     "ci_job": 125.14043525100624,
-    "ci_cost": 0.003999,
+    "ci_cost": 0.0027993,
     "zod_test": 50.66046001799987,
     "posthog_typecheck": 31.33435018000091,
     "posthog_lint": 8.386850972998218,
@@ -3564,8 +3685,8 @@
      126.01421360599647
     ],
     "ci_cost": [
-     0.003999,
-     0.003999
+     0.0027770833333333332,
+     0.002821516666666667
     ],
     "zod_test": [
      49.65938968099999,
@@ -5418,6 +5539,7 @@
   "runjob": "#c2255c",
   "runloft": "#e8590c",
   "starsling": "#8f2d56",
+  "tuist": "#b197fc",
   "ubicloud": "#8c8c1a",
   "warpbuild": "#00a3a3"
  },
