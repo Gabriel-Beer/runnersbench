@@ -170,7 +170,9 @@ the other runners.
    when the API sets its `run_bench` parameter.
 2. Set `circleci.project_slug` in `providers.json` (`gh/<org>/<repo>`, or
    `circleci/<org id>/<project id>` for a GitHub App project) and
-   `circleci.resource_class` (`large` is 4 vCPU on Ubuntu 24.04).
+   `circleci.resource_class` (`large` is 4 vCPU on Ubuntu 24.04). A GitHub App
+   project also needs `circleci.definition_id`, the pipeline definition ID from
+   Project Settings → Project Setup.
 3. Save a personal API token as the `CIRCLECI_API_TOKEN` Actions secret.
 4. Set `enabled` to `true`.
 

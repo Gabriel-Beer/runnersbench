@@ -5,7 +5,8 @@ Triggers a pipeline of .circleci/config.yml on the current branch, waits for its
 downloads result.json and adds queue and job times from the CircleCI API. A pipeline runs the
 branch's latest commit: unlike Buildkite, the API takes a branch or tag, not a commit SHA.
 Needs CIRCLECI_API_TOKEN (a personal API token) and RUNNER_SPEC with a "circleci" object naming
-the project_slug (e.g. gh/lockyer-labs/runnersbench) and the resource_class.
+the project_slug (e.g. gh/lockyer-labs/runnersbench) and the resource_class. A project connected
+through CircleCI's GitHub App (a circleci/... slug) also needs the definition_id of its pipeline.
 """
 
 import argparse
@@ -112,7 +113,13 @@ def main():
         "github_run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
         "github_sha": os.environ["GITHUB_SHA"],
     }
-    pipeline = api(f"{slug}/pipeline", {"branch": os.environ["GITHUB_REF_NAME"], "parameters": parameters})
+    branch = os.environ["GITHUB_REF_NAME"]
+    if cc.get("definition_id"):
+        # GitHub App projects reject the older endpoint, which has no way to say which pipeline to run.
+        pipeline = api(f"{slug}/pipeline/run", {"definition_id": cc["definition_id"], "config": {"branch": branch},
+                                               "checkout": {"branch": branch}, "parameters": parameters})
+    else:
+        pipeline = api(f"{slug}/pipeline", {"branch": branch, "parameters": parameters})
     pipeline_url = f"{APP}/{cc['project_slug']}/{pipeline['number']}"
     print(f"::notice title=CircleCI pipeline::{pipeline_url}", flush=True)
 
