@@ -627,20 +627,27 @@ function drawScatter() {
   // Each label goes in the first spot around its dot that doesn't overlap a dot or another label.
   // The far spots get a leader line back to the dot.
   const family = getComputedStyle(node).fontFamily;
-  const taken = points.map((r) => {
-    const [x, y] = [sx(r.medians.ci_job), sy(r.medians.ci_cost * 100)];
-    return [x - 7, y - 7, x + 7, y + 7];
-  });
-  const clear = (box) => box[0] >= pad.left + 2 && box[2] <= width && box[1] >= pad.top - 6 && box[3] <= pad.top + plotH
-    && !taken.some((t) => box[0] < t[2] + 2 && box[2] + 2 > t[0] && box[1] < t[3] + 1 && box[3] + 1 > t[1]);
   const order = [...front, ...points.filter((r) => !front.includes(r)).sort((a, b) => a.medians.ci_job - b.medians.ci_job)];
-  const groups = new Map();
+  // Runners whose dots would land on the same spot share one label, with their dots side by side.
+  const clusters = [];
   for (const r of order) {
     const [x, y] = [sx(r.medians.ci_job), sy(r.medians.ci_cost * 100)];
-    const onFront = front.includes(r);
-    const w = textWidth(r.provider_name, `${onFront ? 600 : 400} 12px ${family}`);
-    const near = [[10, 0], [-10 - w, 0], [-w / 2, -16], [-w / 2, 15], [8, -12], [8, 12], [-8 - w, -12], [-8 - w, 12]];
-    const far = [[18, -26], [18, 26], [-18 - w, -26], [-18 - w, 26], [-w / 2, -34], [-w / 2, 34]];
+    const same = clusters.find((c) => Math.hypot(c.x - x, c.y - y) < 4);
+    if (same) same.members.push(r);
+    else clusters.push({ x, y, members: [r] });
+  }
+  const dotX = (c, i) => c.x + (i - (c.members.length - 1) / 2) * 8;
+  const taken = clusters.flatMap((c) => c.members.map((_, i) => [dotX(c, i) - 7, c.y - 7, dotX(c, i) + 7, c.y + 7]));
+  const clear = (box) => box[0] >= pad.left + 2 && box[2] <= width && box[1] >= pad.top - 6 && box[3] <= pad.top + plotH
+    && !taken.some((t) => box[0] < t[2] + 2 && box[2] + 2 > t[0] && box[1] < t[3] + 1 && box[3] + 1 > t[1]);
+  for (const c of clusters) {
+    const { x, y, members } = c;
+    const onFront = members.some((r) => front.includes(r));
+    const name = members.map((r) => r.provider_name).join(", ");
+    const w = textWidth(name, `${onFront ? 600 : 400} 12px ${family}`);
+    const half = (members.length - 1) * 4;
+    const near = [[10 + half, 0], [-10 - half - w, 0], [-w / 2, -16], [-w / 2, 15], [8 + half, -12], [8 + half, 12], [-8 - half - w, -12], [-8 - half - w, 12]];
+    const far = [[18 + half, -26], [18 + half, 26], [-18 - half - w, -26], [-18 - half - w, 26], [-w / 2, -34], [-w / 2, 34]];
     const spots = [...near, ...far].map(([dx, dy]) => [x + dx, y + dy + 4]);
     const box = ([tx, ty]) => [tx, ty - 11, tx + w, ty + 2];
     const index = spots.findIndex((s) => clear(box(s)));
@@ -655,14 +662,13 @@ function drawScatter() {
         leader = svg("line", { class: "leader", x1: x + ((ax - x) / d) * 7, y1: y + ((ay - y) / d) * 7, x2: ax, y2: ay });
       }
     }
-    const tip = `${r.provider_name} · ${r.label}\n${fmt(r.medians.ci_job, { label: "" })} s · ${compact(r.medians.ci_cost, cost)} per job${eligible(r, cost) ? "" : " + fees"}`;
-    groups.set(r, svg("g", { class: onFront ? "pt front" : "pt" },
+    const tip = members.map((r) => `${r.provider_name} · ${r.label}\n${fmt(r.medians.ci_job, { label: "" })} s · ${compact(r.medians.ci_cost, cost)} per job${eligible(r, cost) ? "" : " + fees"}`).join("\n\n");
+    chart.append(svg("g", { class: onFront ? "pt front" : "pt" },
       svg("title", {}, tip),
       leader,
-      svg("circle", { class: eligible(r, cost) ? "dot" : "dot hollow", cx: x, cy: y, r: 6, style: `--provider:${color(r.provider)}` }),
-      svg("text", { class: spot ? "name" : "name spare", x: tx, y: ty }, r.provider_name)));
+      ...members.map((r, i) => svg("circle", { class: eligible(r, cost) ? "dot" : "dot hollow", cx: dotX(c, i), cy: y, r: 6, style: `--provider:${color(r.provider)}` })),
+      svg("text", { class: spot ? "name" : "name spare", x: tx, y: ty }, name)));
   }
-  chart.append(...points.map((r) => groups.get(r)));
   node.append(chart);
 
   const notes = ["Bottom left is best."];
