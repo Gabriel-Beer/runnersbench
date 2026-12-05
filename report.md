@@ -1,6 +1,6 @@
 # Runner benchmark report
 
-Benchmark version 6. 126 samples from 9 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
+Benchmark version 6. 129 samples from 10 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
 
 ## Runners
 
@@ -46,6 +46,7 @@ Benchmark version 6. 126 samples from 9 workflow run(s). Benchmark values are me
 | runjob | `puzl-ubuntu-24.04` | AMD EPYC 7502 32-Core Processor | 12 | 30.7 | 158 | kvm | Tallinn, EE | AS57063 GPU Computing OU | 3 |
 | runloft | `runloft-ubuntu-24.04-4cpu` | AMD EPYC | 4 | 12.0 | 19 | – | Wheaton, US | AS13335 Cloudflare, Inc. | 3 |
 | starsling | `starsling-ubuntu-24.04` | AMD EPYC 9655P 96-Core Processor | 5 | 15.1 | 541 | kvm | New York City, US | AS398465 Rackdog, LLC | 3 |
+| tuist | `tuist-linux-large` | AMD Ryzen 9 9950X 16-Core Processor | 5 | 17.6 | 105 | – | Gravelines, FR | AS16276 OVH SAS | 3 |
 | ubicloud | `ubicloud-standard-4` | AMD EPYC 4565P 16-Core Processor<br>AMD Ryzen 9 7950X3D 16-Core Processor | 4 | 15.6 | 155 | kvm | Falkenstein, DE | AS24940 Hetzner Online GmbH | 3 |
 | warpbuild | `warp-ubuntu-2404-x64-4x` | AMD Ryzen 9 9950X 16-Core Processor | 4 | 15.6 | 265 | kvm | Chicago, US | AS398418 WarpBuild | 3 |
 
@@ -93,6 +94,7 @@ Benchmark version 6. 126 samples from 9 workflow run(s). Benchmark values are me
 | runjob | `puzl-ubuntu-24.04` | 108 (107 to 113) | – | 50.6 (49.6 to 52.0) | 25.2 (22.6 to 29.9) | 5.5 (5.4 to 5.7) | 27.3 (27.1 to 27.4) | 31.2 (30.3 to 31.9) | 43.8 (41.6 to 58.6) | 21.2 (16.4 to 21.4) | 15.0 (13.0 to 15.0) | 38.7 (33.2 to 44.3) | 7.7 (1.5 to 7.8) | 183 (174 to 198) | 19.0 (14.9 to 19.8) | 1,221 (1,211 to 1,226) | 14,564 (14,564 to 14,667) | 68,345 (23,903 to 70,941) | 10,975 (7,476 to 13,992) | 5,764 (3,723 to 7,382) | 182,308 (109,694 to 213,752) | 155,415 (99,831 to 167,391) | 6,128 (4,900 to 6,409) |
 | runloft | `runloft-ubuntu-24.04-4cpu` | 218 (185 to 248) | $0.0218 ($0.0185 to $0.0248) | 88.2 (60.9 to 110) | 64.2 (38.1 to 86.5) | 14.2 (10.0 to 16.6) | 59.8 (41.9 to 60.2) | 21.0 (20.3 to 30.3) | – | – | 9.0 (9.0 to 10.0) | 13.3 (11.5 to 15.7) | 9.8 (8.0 to 11.6) | 393 (281 to 502) | 8.2 (5.8 to 13.3) | 3,659 (3,585 to 4,160) | 14,173 (12,539 to 16,023) | 46,126 (44,934 to 65,091) | 822 (732 to 1,617) | 588 (546 to 1,033) | 85,803 (53,032 to 89,486) | 72,996 (67,124 to 126,461) | 1,340 (1,148 to 3,984) |
 | starsling | `starsling-ubuntu-24.04` | 85.0 (81.0 to 98.5) | $0.0115 ($0.0109 to $0.0132) | 32.4 (31.9 to 33.8) | 23.0 (19.3 to 24.2) | 5.2 (4.9 to 5.6) | 24.1 (23.3 to 36.8) | 14.1 (13.4 to 14.3) | 17.7 (17.1 to 17.9) | 11.8 (9.3 to 12.9) | 8.0 (8.0 to 9.0) | 8.5 (6.3 to 10.6) | 3.9 (3.2 to 4.5) | 605 (275 to 627) | 7.9 (7.3 to 8.7) | 5,597 (5,591 to 5,599) | 27,778 (27,106 to 27,909) | 68,746 (53,487 to 77,694) | 15,452 (13,438 to 21,617) | 8,784 (8,575 to 12,624) | 209,043 (185,715 to 223,135) | 192,481 (183,953 to 197,771) | 26,759 (22,994 to 31,006) |
+| tuist | `tuist-linux-large` | 81.3 (76.5 to 92.5) | $0.0066 ($0.0062 to $0.0074) | 35.4 (31.1 to 39.7) | 18.6 (17.8 to 22.6) | 4.8 (4.7 to 5.3) | 22.9 (22.6 to 24.9) | 11.4 (11.2 to 13.5) | 11.0 (10.3 to 17.7) | 7.9 (7.4 to 8.5) | 11.0 (11.0 to 16.0) | 1.8 (1.1 to 2.8) | 2.1 (2.0 to 2.6) | 112 (111 to 114) | 3.1 (2.7 to 4.7) | 6,740 (6,713 to 6,756) | 26,528 (26,489 to 26,775) | 17,300 (17,178 to 17,493) | 42,714 (36,714 to 42,882) | 12,872 (11,713 to 16,261) | 515,560 (483,257 to 548,788) | 338,677 (324,743 to 342,319) | 117,657 (92,569 to 122,563) |
 | ubicloud | `ubicloud-standard-4` | 129 (117 to 130) | $0.0120 ($0.0080 to $0.0120) | 49.3 (43.1 to 51.4) | 29.3 (26.5 to 36.1) | 8.8 (8.7 to 9.0) | 38.4 (35.6 to 39.3) | 12.6 (11.8 to 15.3) | 21.9 (20.6 to 23.6) | 9.2 (9.2 to 9.3) | 17.0 (16.0 to 18.0) | 13.2 (9.5 to 16.3) | 10.8 (8.4 to 12.1) | 364 (317 to 395) | 8.6 (8.2 to 10.3) | 5,873 (5,787 to 6,191) | 12,379 (12,255 to 13,203) | 16,833 (16,060 to 17,557) | 2,905 (2,868 to 3,360) | 2,713 (1,300 to 2,883) | 167,842 (155,590 to 176,448) | 152,574 (139,095 to 168,396) | 4,126 (4,003 to 6,025) |
 | warpbuild | `warp-ubuntu-2404-x64-4x` | 131 (116 to 132) | $0.0240 ($0.0160 to $0.0240) | 54.7 (41.6 to 55.0) | 33.1 (28.5 to 33.4) | 7.7 (7.6 to 8.1) | 36.5 (34.7 to 37.8) | 12.9 (12.5 to 14.3) | 21.7 (17.8 to 21.7) | 10.2 (8.8 to 14.6) | 10.0 (9.0 to 10.0) | 6.8 (6.2 to 6.9) | 4.9 (4.5 to 5.0) | 714 (708 to 757) | 8.5 (7.5 to 8.6) | 6,091 (6,075 to 6,220) | 12,732 (12,638 to 13,184) | 17,142 (13,034 to 20,023) | 3,820 (3,723 to 3,964) | 2,715 (2,695 to 3,344) | 41,242 (30,598 to 71,627) | 25,275 (24,426 to 40,193) | 2,136 (1,877 to 2,209) |
 
@@ -129,6 +131,7 @@ Benchmark version 6. 126 samples from 9 workflow run(s). Benchmark values are me
 - `bitrise-runner-linux-x64` docker: docker buildx build exited 1: #15 [stage-3 2/2] COPY --from=build /app/dist /usr/share/nginx/html
 - `bitrise-runner-linux-x64` docker: docker buildx build exited 1: ld /app/dist /usr/share/nginx/html
 - `starsling-ubuntu-24.04` cache: cache-hit='', restored 0 bytes
+- `tuist-linux-large` docker: the cached build didn't reuse the npm ci layer
 - `flamewill-4vcpu-16gb-ubuntu-2404` docker: the cached build didn't reuse the npm ci layer
 - `flamewill-4vcpu-16gb-ubuntu-2404` docker: the cached build didn't reuse the npm ci layer
 - `buildkite-linux-amd64-4x16` docker: the cached build didn't reuse the npm ci layer

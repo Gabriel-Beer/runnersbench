@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-05T15:57:13.415189+00:00",
- "sample_count": 126,
+ "generated_at": "2026-12-05T16:25:58.938003+00:00",
+ "sample_count": 129,
  "benchmark_versions": [
   6
  ],
@@ -40,6 +40,10 @@
   {
    "run_id": "47513126502",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47513126502"
+  },
+  {
+   "run_id": "47541333309",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47541333309"
   }
  ],
  "metrics": [
@@ -5582,6 +5586,146 @@
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
   },
   {
+   "provider": "tuist",
+   "provider_name": "Tuist",
+   "label": "tuist-linux-large",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.0048,
+   "billing": "per second",
+   "pricing_caveat": null,
+   "cpu_models": [
+    "AMD Ryzen 9 9950X 16-Core Processor"
+   ],
+   "vcpus": 5,
+   "memory_gib": 17.6,
+   "disk_gb": 105,
+   "virtualization": null,
+   "location": "Gravelines, FR",
+   "coordinates": [
+    50.9865,
+    2.1281
+   ],
+   "network": "AS16276 OVH SAS",
+   "medians": {
+    "ci_job": 81.34190954100012,
+    "ci_cost": 0.006559999999999999,
+    "zod_test": 35.390002761999995,
+    "posthog_typecheck": 18.58236592500009,
+    "posthog_lint": 4.753186502000062,
+    "redis_build": 22.883395148000005,
+    "compile_single": 11.419545720999992,
+    "docker_cold": 11.037269836,
+    "docker_cached": 7.935191559499998,
+    "queue": 11.0,
+    "cache_restore": 1.8355293273925781,
+    "cache_save": 2.148688793182373,
+    "download": 111.66685404029803,
+    "apt_install": 3.053082132,
+    "cpu_single": 6739.78,
+    "cpu_multi": 26528.35,
+    "memory": 17299.93,
+    "seq_read": 42714.460887,
+    "seq_write": 12871.950181,
+    "rand_read": 515560.429305,
+    "rand_write": 338677.088194,
+    "fsync": 117656.734327
+   },
+   "ranges": {
+    "ci_job": [
+     76.52267558500003,
+     92.47102573999985
+    ],
+    "ci_cost": [
+     0.00616,
+     0.0074399999999999996
+    ],
+    "zod_test": [
+     31.149360795999996,
+     39.690017750999914
+    ],
+    "posthog_typecheck": [
+     17.754900553000027,
+     22.570131547000074
+    ],
+    "posthog_lint": [
+     4.735019088000001,
+     5.303514567999855
+    ],
+    "redis_build": [
+     22.616354351999973,
+     24.907361874000003
+    ],
+    "compile_single": [
+     11.24619161999999,
+     13.472248440999977
+    ],
+    "docker_cold": [
+     10.344440902999963,
+     17.672507809000003
+    ],
+    "docker_cached": [
+     7.3999945089999954,
+     8.47038861
+    ],
+    "queue": [
+     11.0,
+     16.0
+    ],
+    "cache_restore": [
+     1.1184313297271729,
+     2.791247606277466
+    ],
+    "cache_save": [
+     2.009415626525879,
+     2.59307861328125
+    ],
+    "download": [
+     111.13776047658529,
+     113.52580883664609
+    ],
+    "apt_install": [
+     2.6778776719999655,
+     4.710895472000004
+    ],
+    "cpu_single": [
+     6712.75,
+     6756.08
+    ],
+    "cpu_multi": [
+     26488.79,
+     26775.11
+    ],
+    "memory": [
+     17178.47,
+     17493.18
+    ],
+    "seq_read": [
+     36713.860479,
+     42882.221863
+    ],
+    "seq_write": [
+     11712.709946,
+     16260.512194
+    ],
+    "rand_read": [
+     483256.782881,
+     548787.814146
+    ],
+    "rand_write": [
+     324742.683821,
+     342319.312046
+    ],
+    "fsync": [
+     92569.143086,
+     122563.243676
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-12-05T16:20:13.272326+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47541333309"
+  },
+  {
    "provider": "ubicloud",
    "provider_name": "Ubicloud",
    "label": "ubicloud-standard-4",
@@ -5971,6 +6115,12 @@
    "run_id": "46535601969",
    "benchmark": "cache",
    "error": "cache-hit='', restored 0 bytes"
+  },
+  {
+   "label": "tuist-linux-large",
+   "run_id": "47541333309",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the npm ci layer"
   },
   {
    "label": "flamewill-4vcpu-16gb-ubuntu-2404",
