@@ -163,8 +163,19 @@
       "price_per_minute": 0.0024,
       "billing": {"increment_seconds": 1},
       "enabled": true,
-      "notes": "usejog.com. Ubuntu 24.04, billed per second. jog-max is a faster tier at twice the price.",
+      "notes": "usejog.com. Ubuntu 24.04, billed per second.",
       "pricing_source": "https://usejog.com/#pricing"
+    },
+    {
+      "provider": "jog",
+      "name": "Jog Max",
+      "label": "jog-max-4vcpu",
+      "arch": "x64",
+      "price_per_minute": 0.0048,
+      "billing": {"increment_seconds": 1},
+      "enabled": true,
+      "notes": "Jog's faster tier on AMD Zen 5 CPUs, at twice the price of jog-4vcpu. Ubuntu 24.04, 4 vCPU, 16 GB, billed per second.",
+      "pricing_source": "https://usejog.com/docs/runners"
     },
     {
       "provider": "runjob",
