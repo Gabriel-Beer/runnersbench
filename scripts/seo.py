@@ -259,7 +259,7 @@ def main():
     path = os.path.join(site, "index.html")
     with open(path) as f:
         html = f.read()
-    lede = f"{len(names)} GitHub Actions runner providers, benchmarked side by side on Linux x64, arm64 and macOS. Refreshed weekly."
+    lede = f"{len(names)} GitHub Actions runner providers, benchmarked side by side on Linux x64, arm64 and macOS."
     html = re.sub(r'(<p class="lede" id="lede">).*?(</p>)', lambda m: m.group(1) + lede + m.group(2), html, flags=re.S)
     faq = "\n".join(f"        <div><h3>{escape(q)}</h3><p>{escape(a)}</p></div>" for q, a in qa)
     html = html.replace("        <!-- seo:faq -->", faq).replace("  <!-- seo:jsonld -->", "  " + jsonld(data, names, qa))
