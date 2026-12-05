@@ -452,13 +452,13 @@
     {
       "provider": "namespace",
       "name": "Namespace",
-      "label": "nscloud-macos-tahoe-arm64-4x7",
+      "label": "nscloud-macos-tahoe-arm64-6x14",
       "arch": "arm64",
       "os": "macos",
-      "price_per_minute": 0.04,
+      "price_per_minute": 0.06,
       "billing": {"increment_seconds": 60, "minimum_seconds": 60, "grace_seconds": 15},
       "enabled": true,
-      "notes": "4x7 is Namespace's smallest macOS shape: 4 vCPU and 7 GB at 40 unit minutes a minute. Usage above a plan's included unit minutes is billed at the $0.06 overage rate.",
+      "notes": "6x14 is Namespace's smallest macOS shape that can be picked by label (4x7 jobs were never picked up): 6 vCPU and 14 GB at 60 unit minutes a minute. Usage above a plan's included unit minutes is billed at the $0.09 overage rate.",
       "pricing_source": "https://namespace.so/docs/architecture/compute/machine-shapes"
     },
     {
