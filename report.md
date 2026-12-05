@@ -1,6 +1,6 @@
 # Runner benchmark report
 
-Benchmark version 6. 117 samples from 6 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
+Benchmark version 6. 120 samples from 7 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
 
 ## Runners
 
@@ -35,6 +35,7 @@ Benchmark version 6. 117 samples from 6 workflow run(s). Benchmark values are me
 | heaven | `heaven-4vcpu-ubuntu-2404` | AMD EPYC-Genoa-v2 Processor | 4 | 15.8 | 8 | kvm | Montréal, CA | AS32613 Leaseweb Canada Inc. | 3 |
 | homemade | `homemade-small` | AMD EPYC | 4 | 7.8 | 32 | kvm | Gravelines, FR | AS16276 OVH SAS | 3 |
 | instabox | `instabox-medium` | AMD EPYC | 4 | 7.8 | 21 | kvm | Boardman, US | AS16509 Amazon.com, Inc. | 3 |
+| jog | `jog-4vcpu` | AMD EPYC | 4 | 15.6 | 106 | kvm | Helsinki, FI | AS24940 Hetzner Online GmbH | 3 |
 | latchkey | `latchkey-medium` | AMD EPYC 7R13 Processor | 4 | 15.2 | 103 | amazon | Ashburn, US | AS14618 Amazon.com, Inc. | 3 |
 | luxor | `luxor-ubuntu-medium-4c-8g` | AMD Ryzen 9 9950X 16-Core Processor | 4 | 7.8 | 156 | kvm | Seattle, US | AS19538 Luxor | 3 |
 | monkci | `monkci-ubuntu-24.04-4` | AMD EPYC 9B45 | 4 | 14.6 | 144 | google | North Charleston, US | AS396982 Google LLC | 3 |
@@ -79,6 +80,7 @@ Benchmark version 6. 117 samples from 6 workflow run(s). Benchmark values are me
 | heaven | `heaven-4vcpu-ubuntu-2404` | 125 (124 to 126) | $0.0040\* | 50.7 (49.7 to 53.0) | 31.3 (30.5 to 31.5) | 8.4 (8.1 to 9.1) | 34.1 (33.8 to 35.0) | 23.1 (22.1 to 24.2) | 10.4 (10.1 to 11.4) | **2.0** | 10.1 (7.0 to 10.9) | 5.2 (5.2 to 5.6) | 554 (530 to 744) | 5.9 (5.1 to 6.3) | 4,707 (4,649 to 4,710) | 18,067 (18,044 to 18,249) | 90,147 (79,191 to 96,216) | 20,165 (18,961 to 20,203) | 18,811 (14,589 to 20,652) | 322,338 (317,636 to 329,088) | 301,795 (299,618 to 307,206) | **486,532 (473,062 to 493,540)** |
 | homemade | `homemade-small` | 137 (132 to 138) | $0.0012 ($0.0012 to $0.0013)\* | 54.0 (47.5 to 54.2) | 43.3 (40.4 to 44.0) | 9.9 (8.6 to 10.3) | 32.4 (29.9 to 32.8) | 17.6 (16.6 to 18.2) | 8.4 (8.3 to 9.0) | 7.0 | 3.3 (3.0 to 3.7) | 5.3 (4.5 to 5.5) | 34.3 (32.8 to 60.7) | 12.3 (8.6 to 13.0) | 5,432 (5,423 to 5,493) | 20,631 (20,505 to 21,207) | 8,060 (8,021 to 15,680) | 3,928 (3,021 to 7,690) | 1,126 (1,090 to 1,674) | 268,832 (265,823 to 283,744) | 167,902 (165,622 to 218,907) | 28,772 (25,414 to 32,524) |
 | instabox | `instabox-medium` | 123 (121 to 125) | $0.0012 ($0.0011 to $0.0012)\* | 48.7 (48.3 to 49.8) | 31.4 (30.2 to 31.7) | 7.9 (7.6 to 7.9) | 34.2 (33.4 to 37.2) | 29.1 (27.4 to 52.0) | 16.7 (15.5 to 18.3) | 519 (225 to 817) | 21.0 (20.5 to 21.1) | 70.4 (70.1 to 70.5) | 497 (278 to 520) | 8.0 (7.9 to 9.5) | 4,908 (4,804 to 5,021) | 19,497 (19,356 to 19,551) | 43,472 (33,511 to 45,723) | 4,053 (2,006 to 4,754) | 1,441 (909 to 1,788) | 207,197 (175,676 to 292,215) | 157,850 (135,907 to 265,250) | 3,245 (2,562 to 6,623) |
+| jog | `jog-4vcpu` | 97.0 (93.1 to 100) | $0.0039 ($0.0038 to $0.0040) | 38.7 (37.1 to 40.4) | 24.9 (23.2 to 25.7) | 6.2 (6.1 to 6.4) | 26.7 (26.2 to 28.8) | 44.4 (40.2 to 52.3) | – | 9.0 | 3.0 (2.8 to 5.9) | 16.0 (14.8 to 16.2) | 106 (96.3 to 107) | 12.4 (12.2 to 14.4) | 6,122 (6,104 to 6,137) | 23,936 (23,823 to 24,071) | 20,445 (19,737 to 21,328) | 740 (602 to 1,088) | 525 (485 to 740) | 148,922 (140,498 to 152,795) | 140,640 (138,331 to 147,423) | 9,746 (9,285 to 11,113) |
 | latchkey | `latchkey-medium` | 220 (220 to 223) | $0.0200\* | 76.9 (75.1 to 77.9) | 49.4 (48.8 to 49.5) | 13.6 (13.4 to 13.6) | 81.9 (79.7 to 83.3) | 23.6 (22.5 to 29.1) | 13.6 (13.6 to 14.1) | 20.0 (1.0 to 49.0) | 5.9 (5.6 to 6.5) | 4.3 (4.1 to 4.7) | 441 (399 to 475) | 36.1 (31.8 to 40.3) | 4,076 (4,073 to 4,076) | 9,112 (9,111 to 9,114) | 21,137 (20,987 to 21,474) | 46.9 (23.0 to 131) | 131 (131 to 131) | 2,998 (2,996 to 3,082) | 2,998 (2,998 to 2,998) | 342 (338 to 343) |
 | luxor | `luxor-ubuntu-medium-4c-8g` | 81.6 (81.2 to 84.3) | $0.0109 ($0.0109 to $0.0113) | 32.7 (32.5 to 32.7) | 20.5 (20.5 to 23.3) | 5.0 (5.0 to 5.1) | 23.2 (23.2 to 23.3) | 11.4 (11.3 to 11.5) | 5.1 (4.9 to 5.2) | 7.0 (7.0 to 8.0) | **1.6 (1.6 to 1.7)** | 3.7 (3.4 to 3.9) | 543 (97.3 to 594) | **2.6 (2.5 to 2.6)** | 6,844 (6,804 to 6,868) | 26,907 (26,687 to 26,933) | 21,409 (21,335 to 21,429) | 43,449 (42,500 to 43,638) | 19,095 (18,083 to 19,114) | 636,724 (614,746 to 640,355) | 557,736 (530,319 to 567,393) | 170,309 (132,976 to 180,348) |
 | monkci | `monkci-ubuntu-24.04-4` | 127 (125 to 127) | $0.0240\* | 47.1 (46.2 to 47.5) | 29.8 (29.4 to 30.7) | 8.7 (8.3 to 8.9) | 40.8 (40.4 to 41.0) | 18.1 (16.7 to 19.1) | 9.7 (8.5 to 9.9) | 10.0 | 12.8 (11.1 to 12.8) | 27.5 (25.6 to 28.2) | 523 (519 to 545) | 9.5 (9.0 to 11.0) | 5,122 (5,111 to 5,129) | 10,695 (10,677 to 10,719) | 31,351 (29,999 to 31,555) | 367 (367 to 367) | 367 (367 to 367) | 3,830 (3,827 to 3,834) | 3,825 (3,825 to 3,826) | 780 (754 to 843) |
@@ -113,6 +115,9 @@ Benchmark version 6. 117 samples from 6 workflow run(s). Benchmark values are me
 - `groundbox-4vcpu` docker: the cached build didn't reuse the npm ci layer
 - `groundbox-4vcpu` docker: the cached build didn't reuse the npm ci layer
 - `groundbox-4vcpu` docker: the cached build didn't reuse the npm ci layer
+- `jog-4vcpu` docker: the cached build didn't reuse the npm ci layer
+- `jog-4vcpu` docker: the cached build didn't reuse the npm ci layer
+- `jog-4vcpu` docker: the cached build didn't reuse the npm ci layer
 - `puzl-ubuntu-24.04` cache: cache-hit='', restored 0 bytes
 - `boat` docker: the cached build didn't reuse the npm ci layer
 - `boat` docker: the cached build didn't reuse the npm ci layer

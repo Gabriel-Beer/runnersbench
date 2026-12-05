@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-05T06:27:20.167409+00:00",
- "sample_count": 117,
+ "generated_at": "2026-12-05T06:42:54.052198+00:00",
+ "sample_count": 120,
  "benchmark_versions": [
   6
  ],
@@ -28,6 +28,10 @@
   {
    "run_id": "47389853569",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47389853569"
+  },
+  {
+   "run_id": "47489710733",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47489710733"
   }
  ],
  "metrics": [
@@ -3915,6 +3919,138 @@
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
   },
   {
+   "provider": "jog",
+   "provider_name": "Jog",
+   "label": "jog-4vcpu",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.0024,
+   "billing": "per second",
+   "pricing_caveat": null,
+   "cpu_models": [
+    "AMD EPYC"
+   ],
+   "vcpus": 4,
+   "memory_gib": 15.6,
+   "disk_gb": 106,
+   "virtualization": "kvm",
+   "location": "Helsinki, FI",
+   "coordinates": [
+    60.1695,
+    24.9354
+   ],
+   "network": "AS24940 Hetzner Online GmbH",
+   "medians": {
+    "ci_job": 96.98244379799996,
+    "ci_cost": 0.0038799999999999998,
+    "zod_test": 38.70889160799999,
+    "posthog_typecheck": 24.88891447499998,
+    "posthog_lint": 6.241763890000016,
+    "redis_build": 26.667915473999983,
+    "docker_cold": 44.41999636999999,
+    "docker_cached": null,
+    "queue": 9.0,
+    "cache_restore": 2.9791619777679443,
+    "cache_save": 16.008437395095825,
+    "download": 105.52494461053423,
+    "apt_install": 12.391102135,
+    "cpu_single": 6122.06,
+    "cpu_multi": 23935.74,
+    "memory": 20445.0,
+    "seq_read": 740.249381,
+    "seq_write": 524.986957,
+    "rand_read": 148921.938537,
+    "rand_write": 140640.423972,
+    "fsync": 9745.825417
+   },
+   "ranges": {
+    "ci_job": [
+     93.09822604300004,
+     100.29928426700002
+    ],
+    "ci_cost": [
+     0.0037599999999999995,
+     0.004039999999999999
+    ],
+    "zod_test": [
+     37.081892485000026,
+     40.355996584000025
+    ],
+    "posthog_typecheck": [
+     23.23566801100003,
+     25.682831238999995
+    ],
+    "posthog_lint": [
+     6.112750073000001,
+     6.359997324999966
+    ],
+    "redis_build": [
+     26.230723626000014,
+     28.812609318
+    ],
+    "docker_cold": [
+     40.189285967,
+     52.313791095
+    ],
+    "docker_cached": null,
+    "queue": [
+     9.0,
+     9.0
+    ],
+    "cache_restore": [
+     2.8119518756866455,
+     5.8769004344940186
+    ],
+    "cache_save": [
+     14.812528133392334,
+     16.247031211853027
+    ],
+    "download": [
+     96.278686724892,
+     106.83671548153993
+    ],
+    "apt_install": [
+     12.245133312,
+     14.437917755000004
+    ],
+    "cpu_single": [
+     6103.59,
+     6137.19
+    ],
+    "cpu_multi": [
+     23822.81,
+     24071.07
+    ],
+    "memory": [
+     19737.39,
+     21327.72
+    ],
+    "seq_read": [
+     601.652278,
+     1087.852173
+    ],
+    "seq_write": [
+     484.974262,
+     739.72728
+    ],
+    "rand_read": [
+     140498.366776,
+     152795.080328
+    ],
+    "rand_write": [
+     138330.577961,
+     147422.705153
+    ],
+    "fsync": [
+     9285.171483,
+     11112.888711
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-12-05T06:36:21.182678+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47489710733"
+  },
+  {
    "provider": "latchkey",
    "provider_name": "Latchkey",
    "label": "latchkey-medium",
@@ -5273,6 +5409,7 @@
   "heaven": "#f08c00",
   "homemade": "#a9c934",
   "instabox": "#2e9fd8",
+  "jog": "#1c32ff",
   "latchkey": "#cc33aa",
   "luxor": "#2f4b7c",
   "monkci": "#5f3dc4",
@@ -5300,6 +5437,24 @@
   {
    "label": "groundbox-4vcpu",
    "run_id": "46535601969",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the npm ci layer"
+  },
+  {
+   "label": "jog-4vcpu",
+   "run_id": "47489710733",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the npm ci layer"
+  },
+  {
+   "label": "jog-4vcpu",
+   "run_id": "47489710733",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the npm ci layer"
+  },
+  {
+   "label": "jog-4vcpu",
+   "run_id": "47489710733",
    "benchmark": "docker",
    "error": "the cached build didn't reuse the npm ci layer"
   },
