@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-05T23:52:39.589583+00:00",
- "sample_count": 132,
+ "generated_at": "2026-12-06T10:32:37.319914+00:00",
+ "sample_count": 135,
  "benchmark_versions": [
   6
  ],
@@ -48,6 +48,10 @@
   {
    "run_id": "47556735181",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47556735181"
+  },
+  {
+   "run_id": "47638283357",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47638283357"
   }
  ],
  "metrics": [
@@ -882,6 +886,146 @@
    "sample_count": 3,
    "measured_at": "2026-11-30T23:20:22.644484+00:00",
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
+  },
+  {
+   "provider": "groundbox",
+   "provider_name": "Groundbox",
+   "label": "groundbox-4vcpu-arm",
+   "arch": "arm64",
+   "platform": "arm64",
+   "price_per_minute": 0.006,
+   "billing": "per second",
+   "pricing_caveat": null,
+   "cpu_models": [
+    "Neoverse-V2"
+   ],
+   "vcpus": 4,
+   "memory_gib": 15.6,
+   "disk_gb": 77,
+   "virtualization": "google",
+   "location": "North Charleston, US",
+   "coordinates": [
+    32.8546,
+    -79.9748
+   ],
+   "network": "AS396982 Google LLC",
+   "medians": {
+    "ci_job": 128.60119844999994,
+    "ci_cost": 0.0129,
+    "zod_test": 50.91645323199998,
+    "posthog_typecheck": 30.05028747900002,
+    "posthog_lint": 7.54582690299992,
+    "redis_build": 37.740477782,
+    "compile_single": 19.773190649000014,
+    "docker_cold": 22.854412151000002,
+    "docker_cached": 11.720203331999997,
+    "queue": 26.0,
+    "cache_restore": 8.404917001724243,
+    "cache_save": 4.078668832778931,
+    "download": 666.2023027872896,
+    "apt_install": 18.182685290000002,
+    "cpu_single": 3568.0,
+    "cpu_multi": 14228.83,
+    "memory": 106074.65,
+    "seq_read": 264.232242,
+    "seq_write": 264.215252,
+    "rand_read": 3446.568954,
+    "rand_write": 3447.63491,
+    "fsync": 831.716828
+   },
+   "ranges": {
+    "ci_job": [
+     123.12838094599996,
+     129.33882956800005
+    ],
+    "ci_cost": [
+     0.0124,
+     0.013000000000000001
+    ],
+    "zod_test": [
+     50.088355020999984,
+     52.790148896000005
+    ],
+    "posthog_typecheck": [
+     28.200579812,
+     32.39844053300004
+    ],
+    "posthog_lint": [
+     7.373809827999992,
+     7.7522950250000235
+    ],
+    "redis_build": [
+     37.46563628499999,
+     38.746098168
+    ],
+    "compile_single": [
+     19.578893453999996,
+     20.414399084999985
+    ],
+    "docker_cold": [
+     20.215719290000003,
+     25.468680729
+    ],
+    "docker_cached": [
+     10.893457961,
+     11.858380657999998
+    ],
+    "queue": [
+     26.0,
+     27.0
+    ],
+    "cache_restore": [
+     7.897149562835693,
+     8.684617280960083
+    ],
+    "cache_save": [
+     3.909843921661377,
+     4.243117570877075
+    ],
+    "download": [
+     640.0975430819844,
+     668.4651958953237
+    ],
+    "apt_install": [
+     18.011944607000004,
+     19.128689449
+    ],
+    "cpu_single": [
+     3566.89,
+     3569.57
+    ],
+    "cpu_multi": [
+     14210.71,
+     14232.79
+    ],
+    "memory": [
+     105492.47,
+     107298.45
+    ],
+    "seq_read": [
+     264.214702,
+     264.232796
+    ],
+    "seq_write": [
+     264.19771,
+     264.215252
+    ],
+    "rand_read": [
+     3446.302465,
+     3447.768155
+    ],
+    "rand_write": [
+     3447.501666,
+     3447.768155
+    ],
+    "fsync": [
+     611.877624,
+     864.013599
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-12-06T10:25:34.888082+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47638283357"
   },
   {
    "provider": "ubicloud",
@@ -3790,7 +3934,7 @@
    "label": "groundbox-4vcpu",
    "arch": "x64",
    "platform": "x64",
-   "price_per_minute": 0.006,
+   "price_per_minute": 0.007,
    "billing": "per second",
    "pricing_caveat": null,
    "cpu_models": [
@@ -3808,7 +3952,7 @@
    "network": "AS16276 OVH SAS",
    "medians": {
     "ci_job": 156.63698467599994,
-    "ci_cost": 0.015700000000000002,
+    "ci_cost": 0.018316666666666665,
     "zod_test": 68.908314614,
     "posthog_typecheck": 44.93815637899999,
     "posthog_lint": 10.921287438,
@@ -3836,8 +3980,8 @@
      161.61211395200002
     ],
     "ci_cost": [
-     0.0148,
-     0.0162
+     0.017266666666666666,
+     0.018900000000000004
     ],
     "zod_test": [
      68.50018692100001,
