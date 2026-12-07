@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-07T15:41:40.726455+00:00",
- "sample_count": 135,
+ "generated_at": "2026-12-07T23:51:27.874572+00:00",
+ "sample_count": 138,
  "benchmark_versions": [
   6
  ],
@@ -52,6 +52,10 @@
   {
    "run_id": "47638283357",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47638283357"
+  },
+  {
+   "run_id": "47946972869",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47946972869"
   }
  ],
  "metrics": [
@@ -2681,6 +2685,146 @@
    "sample_count": 3,
    "measured_at": "2026-11-30T23:20:18.463918+00:00",
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
+  },
+  {
+   "provider": "beam",
+   "provider_name": "Beam",
+   "label": "beam-4vcpu-ubuntu-2404",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.006,
+   "billing": "per second",
+   "pricing_caveat": null,
+   "cpu_models": [
+    "AMD Ryzen 9 9950X 16-Core Processor"
+   ],
+   "vcpus": 4,
+   "memory_gib": 16.2,
+   "disk_gb": 53,
+   "virtualization": "kvm",
+   "location": "Dallas, US",
+   "coordinates": [
+    32.7244,
+    -96.6755
+   ],
+   "network": "AS26863 Gameserverkings",
+   "medians": {
+    "ci_job": 102.95255346700006,
+    "ci_cost": 0.0103,
+    "zod_test": 36.428858709999986,
+    "posthog_typecheck": 24.47302374000003,
+    "posthog_lint": 5.862524351000047,
+    "redis_build": 36.188146665999994,
+    "compile_single": 12.965235941000003,
+    "docker_cold": 23.927396947000005,
+    "docker_cached": 10.640178668999997,
+    "queue": 36.0,
+    "cache_restore": 15.25450611114502,
+    "cache_save": 6.395858526229858,
+    "download": 95.22868365996975,
+    "apt_install": 7.1711349259999935,
+    "cpu_single": 6901.45,
+    "cpu_multi": 26615.91,
+    "memory": 17365.15,
+    "seq_read": 21689.816578,
+    "seq_write": 5865.622722,
+    "rand_read": 101639.890674,
+    "rand_write": 82186.720885,
+    "fsync": 14123.387661
+   },
+   "ranges": {
+    "ci_job": [
+     88.19110140300009,
+     112.311080866
+    ],
+    "ci_cost": [
+     0.0089,
+     0.011300000000000001
+    ],
+    "zod_test": [
+     32.47773255200002,
+     40.38393636799998
+    ],
+    "posthog_typecheck": [
+     17.921125968000013,
+     26.557315856999992
+    ],
+    "posthog_lint": [
+     5.687859913000068,
+     6.324082808000014
+    ],
+    "redis_build": [
+     32.10438296999999,
+     39.04574583300001
+    ],
+    "compile_single": [
+     11.560236484,
+     14.396596707000015
+    ],
+    "docker_cold": [
+     21.147358510000004,
+     25.686035876999995
+    ],
+    "docker_cached": [
+     9.925623411,
+     11.043627950000001
+    ],
+    "queue": [
+     36.0,
+     36.0
+    ],
+    "cache_restore": [
+     12.133127450942993,
+     19.116994619369507
+    ],
+    "cache_save": [
+     5.097818374633789,
+     11.671580076217651
+    ],
+    "download": [
+     92.59285616267373,
+     96.75411613084195
+    ],
+    "apt_install": [
+     6.107570836999997,
+     11.796138662000004
+    ],
+    "cpu_single": [
+     6247.72,
+     7192.06
+    ],
+    "cpu_multi": [
+     23387.05,
+     28145.44
+    ],
+    "memory": [
+     14740.49,
+     20035.57
+    ],
+    "seq_read": [
+     19359.686523,
+     26168.545333
+    ],
+    "seq_write": [
+     54.629929,
+     5962.225084
+    ],
+    "rand_read": [
+     97075.994934,
+     435012.465836
+    ],
+    "rand_write": [
+     51846.210253,
+     340853.009799
+    ],
+    "fsync": [
+     594.94524,
+     47496.050395
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-12-07T23:44:12.196651+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47946972869"
   },
   {
    "provider": "bitrise",
@@ -6298,6 +6442,7 @@
  "colors": {
   "archil": "#66a80f",
   "avrea": "#4269d0",
+  "beam": "#228be6",
   "bitrise": "#492f5c",
   "blacksmith": "#efb118",
   "boat": "#ff725c",
@@ -6468,6 +6613,10 @@
    "soc2": "Type II",
    "iso27001": true,
    "source": "https://avrea.com/trust-security"
+  },
+  "beam": {
+   "soc2": "Type II",
+   "source": "https://docs.beam.cloud/v2/security/security"
   },
   "bitrise": {
    "soc2": "Type II",
