@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T10:32:37.319914+00:00",
+ "generated_at": "2026-12-07T09:20:44.564189+00:00",
  "sample_count": 135,
  "benchmark_versions": [
   6
@@ -2962,9 +2962,9 @@
    "label": "boat",
    "arch": "x64",
    "platform": "x64",
-   "price_per_minute": 0.0006,
+   "price_per_minute": 0.0035,
    "billing": "per second",
-   "pricing_caveat": "Needs a plan from $20 a month, which comes back as VM time. Job starts above the plan's included number cost $0.03-0.07 each.",
+   "pricing_caveat": "Needs a plan from $20 a month, which comes back as CI and VM time.",
    "cpu_models": [
     "AMD EPYC 4585PX 16-Core Processor"
    ],
@@ -2980,7 +2980,7 @@
    "network": "AS16276 OVH SAS",
    "medians": {
     "ci_job": 159.47429571900003,
-    "ci_cost": 0.0015999999999999999,
+    "ci_cost": 0.009333333333333334,
     "zod_test": 40.391128834,
     "posthog_typecheck": 65.13818620499978,
     "posthog_lint": 6.29306145999999,
@@ -3008,8 +3008,8 @@
      177.26198986900013
     ],
     "ci_cost": [
-     0.00137,
-     0.00178
+     0.007991666666666668,
+     0.010383333333333333
     ],
     "zod_test": [
      34.65290488200003,

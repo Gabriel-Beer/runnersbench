@@ -19012,14 +19012,14 @@
       "name": "boat",
       "label": "boat",
       "arch": "x64",
-      "price_per_minute": 0.0006,
+      "price_per_minute": 0.0035,
       "billing": {
         "increment_seconds": 1
       },
-      "pricing_caveat": "Needs a plan from $20 a month, which comes back as VM time. Job starts above the plan's included number cost $0.03-0.07 each.",
+      "pricing_caveat": "Needs a plan from $20 a month, which comes back as CI and VM time.",
       "enabled": true,
-      "notes": "boat.dev. Ubuntu 24.04, one fresh VM per job, billed per second. Needs a plan from $20/month; the plan amount comes back as VM time. Starts above the plan's included count cost $0.03-0.07 each.",
-      "pricing_source": "https://docs.boat.dev/pricing",
+      "notes": "boat.dev. Ubuntu 24.04, 4 vCPU, 8 GB, one fresh VM per job, billed per second at boat's CI rate; job starts are free. Needs a plan from $20/month; the plan amount comes back as CI and VM time.",
+      "pricing_source": "https://docs.boat.dev/ci#cost",
       "rep": 1,
       "slug": "boat"
     },
@@ -19408,14 +19408,14 @@
       "name": "boat",
       "label": "boat",
       "arch": "x64",
-      "price_per_minute": 0.0006,
+      "price_per_minute": 0.0035,
       "billing": {
         "increment_seconds": 1
       },
-      "pricing_caveat": "Needs a plan from $20 a month, which comes back as VM time. Job starts above the plan's included number cost $0.03-0.07 each.",
+      "pricing_caveat": "Needs a plan from $20 a month, which comes back as CI and VM time.",
       "enabled": true,
-      "notes": "boat.dev. Ubuntu 24.04, one fresh VM per job, billed per second. Needs a plan from $20/month; the plan amount comes back as VM time. Starts above the plan's included count cost $0.03-0.07 each.",
-      "pricing_source": "https://docs.boat.dev/pricing",
+      "notes": "boat.dev. Ubuntu 24.04, 4 vCPU, 8 GB, one fresh VM per job, billed per second at boat's CI rate; job starts are free. Needs a plan from $20/month; the plan amount comes back as CI and VM time.",
+      "pricing_source": "https://docs.boat.dev/ci#cost",
       "rep": 2,
       "slug": "boat"
     },
@@ -19804,14 +19804,14 @@
       "name": "boat",
       "label": "boat",
       "arch": "x64",
-      "price_per_minute": 0.0006,
+      "price_per_minute": 0.0035,
       "billing": {
         "increment_seconds": 1
       },
-      "pricing_caveat": "Needs a plan from $20 a month, which comes back as VM time. Job starts above the plan's included number cost $0.03-0.07 each.",
+      "pricing_caveat": "Needs a plan from $20 a month, which comes back as CI and VM time.",
       "enabled": true,
-      "notes": "boat.dev. Ubuntu 24.04, one fresh VM per job, billed per second. Needs a plan from $20/month; the plan amount comes back as VM time. Starts above the plan's included count cost $0.03-0.07 each.",
-      "pricing_source": "https://docs.boat.dev/pricing",
+      "notes": "boat.dev. Ubuntu 24.04, 4 vCPU, 8 GB, one fresh VM per job, billed per second at boat's CI rate; job starts are free. Needs a plan from $20/month; the plan amount comes back as CI and VM time.",
+      "pricing_source": "https://docs.boat.dev/ci#cost",
       "rep": 3,
       "slug": "boat"
     },

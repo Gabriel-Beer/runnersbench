@@ -1,6 +1,6 @@
 # runnersbench
 
-> Independent, open-source benchmarks of 29 GitHub Actions runner providers (Archil, Avrea, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, CircleCI, Depot, FlameWill, GitHub, Groundbox, Heaven, Homemade, Instabox, Jog, Jog Max, Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, StarSling, Tuist, Ubicloud, WarpBuild and boat), run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. Results are refreshed weekly; these were updated on 6 December 2026.
+> Independent, open-source benchmarks of 29 GitHub Actions runner providers (Archil, Avrea, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, CircleCI, Depot, FlameWill, GitHub, Groundbox, Heaven, Homemade, Instabox, Jog, Jog Max, Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, StarSling, Tuist, Ubicloud, WarpBuild and boat), run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. Results are refreshed weekly; these were updated on 7 December 2026.
 
 The headline workload is a CI job: a Redis build with make -j, PostHog's lint (ruff and oxlint) and type check (ty), and Zod's Vitest suite, run back to back. Macs skip the type check, which needs more memory than the smallest Macs have. Its cost uses each provider's list price and billing rounding. Synthetic sysbench and fio hardware tests are in the data but not used for rankings, because a machine can be tuned for them.
 
@@ -31,13 +31,13 @@ The headline workload is a CI job: a Redis build with make -j, PostHog's lint (r
 | Bitrise | bitrise-runner-linux-x64 | $0.0125 | per minute, rounded up | 138 | $0.0375* | 51.7 | 30.8 | 8.4 | 46.6 | 15.2 | – | – | 38.0 | 4.8 | 6.8 | 613 | 14.3 |
 | Run Cloud | runcloud-standard-4 | $0.00138888 | per second | 152 | $0.0035 | 68.7 | 40.6 | 7.0 | 47.6 | 13.3 | 45.6 | 23.1 | 15.0 | 22.0 | 25.7 | 562 | 7.2 |
 | Groundbox | groundbox-4vcpu | $0.007 | per second | 157 | $0.0183 | 68.9 | 44.9 | 10.9 | 29.0 | 14.6 | 11.4 | – | 7.0 | 2.6 | 3.6 | 85.4 | 4.1 |
-| boat | boat | $0.0006 | per second | 159 | $0.0016* | 40.4 | 65.1 | 6.3 | 52.6 | 12.5 | 45.8 | – | 9.0 | 13.3 | 36.9 | 529 | 18.4 |
+| boat | boat | $0.0035 | per second | 159 | $0.0093* | 40.4 | 65.1 | 6.3 | 52.6 | 12.5 | 45.8 | – | 9.0 | 13.3 | 36.9 | 529 | 18.4 |
 | GitHub | ubuntu-24.04 | $0.012 | per minute, rounded up | 172 | $0.0360* | 61.1 | 40.4 | 11.5 | 60.4 | 24.6 | 23.9 | 14.2 | 4.0 | 14.2 | 6.0 | 425 | 28.0 |
 | CircleCI | circleci-linux-x86-large | $0.012 | per second | 202 | $0.0404* | 75.0 | 47.9 | 14.6 | 63.4 | 22.9 | – | – | 4.3 | 3.3 | 3.7 | 685 | 15.6 |
 | Runloft | runloft-ubuntu-24.04-4cpu | $0.006 | per second | 218 | $0.0218 | 88.2 | 64.2 | 14.2 | 59.8 | 21.0 | – | – | 9.0 | 13.3 | 9.8 | 393 | 8.2 |
 | Latchkey | latchkey-medium | $0.005 | per minute, rounded up | 220 | $0.0200* | 76.9 | 49.4 | 13.6 | 81.9 | 25.0 | 23.6 | 13.6 | 20.0 | 5.9 | 4.3 | 441 | 36.1 |
 
-\* Compute cost only. Archil: Needs the Developer plan, with a $10 monthly minimum that usage counts toward. Uploads such as cache saves cost $0.07 per GB. Bitrise: Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate. boat: Needs a plan from $20 a month, which comes back as VM time. Job starts above the plan's included number cost $0.03-0.07 each. Buildkite: 4 vCPU hosted agents need the Pro plan, $30 per active user a month. CircleCI: Billed at 20 credits a minute; the price assumes $0.0006 a credit, the Performance plan's rate. Depot: Needs a plan: Developer is $20 a month with 2,000 minutes included. GitHub: Free on public repos. This is GitHub's 4-core larger runner rate, which needs a GitHub Team ($4 per user a month) or Enterprise Cloud plan. Homemade: Pro is $20 a month and includes $20 of running time. Hobby is free with lower limits. Instabox: Pro is $20 a month and includes $20 of usage. The free plan runs one instabox-medium machine at a time. Latchkey: Needs a plan: Developer is $5 a month with 2,000 free small-equivalent minutes (1,000 on this size), and extra seats are $5 a month each. Monk CI: Needs a plan: Pro is $20 a month with 5,000 2-vCPU minutes included.
+\* Compute cost only. Archil: Needs the Developer plan, with a $10 monthly minimum that usage counts toward. Uploads such as cache saves cost $0.07 per GB. Bitrise: Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate. boat: Needs a plan from $20 a month, which comes back as CI and VM time. Buildkite: 4 vCPU hosted agents need the Pro plan, $30 per active user a month. CircleCI: Billed at 20 credits a minute; the price assumes $0.0006 a credit, the Performance plan's rate. Depot: Needs a plan: Developer is $20 a month with 2,000 minutes included. GitHub: Free on public repos. This is GitHub's 4-core larger runner rate, which needs a GitHub Team ($4 per user a month) or Enterprise Cloud plan. Homemade: Pro is $20 a month and includes $20 of running time. Hobby is free with lower limits. Instabox: Pro is $20 a month and includes $20 of usage. The free plan runs one instabox-medium machine at a time. Latchkey: Needs a plan: Developer is $5 a month with 2,000 free small-equivalent minutes (1,000 on this size), and extra seats are $5 a month each. Monk CI: Needs a plan: Pro is $20 a month with 5,000 2-vCPU minutes included.
 
 ## Linux arm64
 
@@ -114,7 +114,7 @@ On Linux x64, Heaven (2 s), Depot (3 s) and GitHub (4 s) started jobs soonest. O
 
 ### How often are the results updated?
 
-The benchmark runs weekly on GitHub Actions and the code is open source. These results were updated on 6 December 2026, covering 29 providers.
+The benchmark runs weekly on GitHub Actions and the code is open source. These results were updated on 7 December 2026, covering 29 providers.
 
 ## Links
 
