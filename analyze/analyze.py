@@ -144,8 +144,8 @@ def ci_job_seconds(r):
 
 
 def docker_seconds(r):
-    # Earlier results timed a different image, so only builds of PostHog's count.
-    if not (get(r, "benchmarks", "docker", "image") or "").startswith("PostHog/posthog@"):
+    # Earlier results timed a different image, so only builds of Plausible's count.
+    if not (get(r, "benchmarks", "docker", "image") or "").startswith("plausible/analytics@"):
         return None
     return get(r, "benchmarks", "docker", "build_seconds")
 
@@ -197,7 +197,7 @@ METRIC_GROUPS = [
         ("posthog_lint", "PostHog lint (s)", lambda r: get(r, "benchmarks", "posthog_lint", "seconds"), False),
         ("redis_build", "Redis build (s)", lambda r: get(r, "benchmarks", "compile_redis", "seconds"), False),
         ("compile_single", "SQLite compile, 1 thread (s)", lambda r: get(r, "benchmarks", "compile_single", "seconds"), False),
-        ("docker_build", "PostHog Docker build (s)", docker_seconds, False),
+        ("docker_build", "Plausible Docker build (s)", docker_seconds, False),
         ("apt_install", "Package install (s)", lambda r: get(r, "benchmarks", "apt_install", "seconds"), False),
     ]),
     ("CI platform", [

@@ -73,7 +73,7 @@ def questions(data):
          + " Linux runners are each provider's 4 vCPU size on Ubuntu 24.04; Macs are each provider's smallest Apple Silicon size on macOS 26."),
         ("How are the runners benchmarked?",
          "Every runner runs the same script at the same moment, three times: sysbench CPU and memory tests after a warm-up, "
-         "fio sequential, 4k random and fsync disk tests, a 10-second sustained download test, package installs, a 1 GB actions/cache save and restore, a cold build of PostHog's Docker image, a Redis build, a single-threaded C compile, PostHog's lint and type check, and Zod's tests. "
+         "fio sequential, 4k random and fsync disk tests, a 10-second sustained download test, package installs, a 1 GB actions/cache save and restore, a cold build of Plausible's Docker image, a Redis build, a single-threaded C compile, PostHog's lint and type check, and Zod's tests. "
          "Queue time comes from the GitHub API. The site shows each metric's median and the spread across runs."),
     ]
     if per_minute:
@@ -140,7 +140,7 @@ def questions(data):
             docker.append(text + ".")
     if docker:
         qa.append(("Which GitHub Actions runner builds Docker images fastest?",
-                   "The Docker test builds PostHog's production image from scratch with buildx, the same build as RunsOn's runner benchmark. "
+                   "The Docker test builds Plausible Analytics' production image, an Elixir release with npm-built assets, from scratch with buildx. "
                    + " ".join(docker)))
 
     queue = []

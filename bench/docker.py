@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Time a cold build of PostHog's production image with buildx, the Docker build in RunsOn's runner
-benchmark (https://runs-on.com/benchmarks/, .github/workflows/docker.yml in runs-on-demo/benchmark-public).
+"""Time a cold build of Plausible Analytics' production image with buildx: an Elixir release with npm-built
+assets, which fits a 4 vCPU, 8 GB runner.
 
-PostHog is fetched at the same commit, untimed by the build, and built with nothing cached and the
-result kept only in the build cache, as RunsOn's docker/build-push-action step does with outputs: type=cacheonly.
+Plausible is fetched at a pinned release, untimed, and built with nothing cached and the result kept only
+in the build cache (--output type=cacheonly), so no image export or load is timed.
 
-  docker.py build                              fetch PostHog and build it; writes docker.json
+  docker.py build                              fetch Plausible and build it; writes docker.json
   docker.py merge <docker dir> <results dir>   attach each docker.json to its runner's result.json
 """
 
@@ -18,9 +18,10 @@ import sys
 import time
 
 TEMP = os.environ.get("RUNNER_TEMP", "/tmp")
-POSTHOG_SHA = "ba81ecf8f5bccbaee4ec5a1613780e0acfd7585b"
+# v3.2.2
+PLAUSIBLE_SHA = "8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c"
 # analyze.py only counts results that name this image, so builds of an earlier image never mix in.
-IMAGE = f"PostHog/posthog@{POSTHOG_SHA}"
+IMAGE = f"plausible/analytics@{PLAUSIBLE_SHA}"
 
 
 def run(*cmd, cwd=None):
@@ -33,13 +34,13 @@ def run(*cmd, cwd=None):
 
 def build():
     result = {"image": IMAGE}
-    path = os.path.join(TEMP, "posthog")
+    path = os.path.join(TEMP, "plausible")
     shutil.rmtree(path, ignore_errors=True)
     os.makedirs(path)
     try:
         start = time.monotonic()
         run("git", "init", "-q", cwd=path)
-        run("git", "fetch", "-q", "--depth=1", "--no-tags", "https://github.com/PostHog/posthog.git", POSTHOG_SHA, cwd=path)
+        run("git", "fetch", "-q", "--depth=1", "--no-tags", "https://github.com/plausible/analytics.git", PLAUSIBLE_SHA, cwd=path)
         run("git", "checkout", "-q", "--detach", "FETCH_HEAD", cwd=path)
         result["fetch_seconds"] = time.monotonic() - start
         start = time.monotonic()

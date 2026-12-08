@@ -224,30 +224,19 @@ jobs:
           path: ${{ runner.temp }}/result.json
           if-no-files-found: error
 
-  # PostHog's production image built cold with buildx, as in RunsOn's benchmark (runs-on.com/benchmarks).
+  # Plausible Analytics' production image built cold with buildx.
   docker:
     needs: setup
     if: ${{ fromJSON(needs.setup.outputs.docker).include[0] }}
     name: docker ${{ matrix.label }} (${{ matrix.rep }})
     runs-on: ${{ matrix.label }}
-    timeout-minutes: 90
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.setup.outputs.docker) }}
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
-      # The build needs about 40 GB at Docker's root; runners with less get the usual cleanup, untimed.
-      - name: Make room
-        run: |
-          root=$(docker info -f '{{.DockerRootDir}}' 2>/dev/null || true)
-          [ -d "$root" ] || root=/
-          free=$(df -BG --output=avail "$root" | tail -1 | tr -dc 0-9)
-          echo "free at $root: ${free}G"
-          if [ "$free" -lt 40 ]; then
-            sudo rm -rf /opt/hostedtoolcache /usr/local/lib/android /usr/share/dotnet /opt/ghc || true
-            df -h "$root"
-          fi
       - uses: docker/setup-buildx-action@v4
       - name: Build
         continue-on-error: true

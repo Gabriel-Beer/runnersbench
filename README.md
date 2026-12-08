@@ -70,7 +70,7 @@ each provider runs its smallest Apple Silicon machine on macOS 26.
 | **Disk** | `fio` sequential read/write (1M), 4k random read/write IOPS, and 4k writes each followed by `fsync` (Linux only) |
 | **Network** | Download a 1 GB [release asset](https://github.com/lockyer-labs/runnersbench/releases/tag/download-test) from GitHub over 4 connections, for 10 s or the whole file, so sustained limits show rather than bursts |
 | **Cache** | Save and restore 1 GiB of incompressible data using `actions/cache` on GitHub Actions or `buildkite-agent cache` on Buildkite |
-| **PostHog Docker build** | [PostHog](https://github.com/PostHog/posthog)'s production image built from scratch with `docker buildx build` at a fixed commit, the same build as [RunsOn's benchmark](https://runs-on.com/benchmarks/); the source download isn't timed (Linux only) |
+| **Plausible Docker build** | [Plausible Analytics](https://github.com/plausible/analytics)' production image at v3.2.2 (an Elixir release with npm-built assets) built from scratch with `docker buildx build`; the source download isn't timed (Linux only) |
 | **Redis build** | `make -j$(nproc)` |
 | **SQLite compile, 1 thread** | `cc -O2 -c` on SQLite's [amalgamation](https://www.sqlite.org/amalgamation.html), one 9 MB C file, so it measures one core. The compiler differs by platform (gcc on Ubuntu, Apple clang on macOS), so compare within a platform. Downloading the source isn't timed |
 | **PostHog lint** | [PostHog](https://github.com/PostHog/posthog)'s CI lint at a fixed commit: `ruff check`, `ruff format --check` and `oxlint`, at the versions its lockfiles pin, on about 78,000 files. Downloading the source and tools isn't timed |
