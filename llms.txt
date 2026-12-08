@@ -1,6 +1,6 @@
 # runnersbench
 
-> Independent, open-source benchmarks of 30 GitHub Actions runner providers (Archil, Avrea, Beam, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, CircleCI, Depot, FlameWill, GitHub, Groundbox, Heaven, Homemade, Instabox, Jog, Jog Max, Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, StarSling, Tuist, Ubicloud, WarpBuild and boat), run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. Results are refreshed weekly; these were updated on 7 December 2026.
+> Independent, open-source benchmarks of 31 GitHub Actions runner providers (Archil, Avrea, Avrea 8 GB, Beam, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, CircleCI, Depot, FlameWill, GitHub, Groundbox, Heaven, Homemade, Instabox, Jog, Jog Max, Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, StarSling, Tuist, Ubicloud, WarpBuild and boat), run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. Results are refreshed weekly; these were updated on 8 December 2026.
 
 The headline workload is a CI job: a Redis build with make -j, PostHog's lint (ruff and oxlint) and type check (ty), and Zod's Vitest suite, run back to back. Macs skip the type check, which needs more memory than the smallest Macs have. Its cost uses each provider's list price and billing rounding. Synthetic sysbench and fio hardware tests are in the data but not used for rankings, because a machine can be tuned for them.
 
@@ -10,6 +10,7 @@ The headline workload is a CI job: a Redis build with make -j, PostHog's lint (r
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Avrea | avrea-ubuntu-24.04-4-vcpu | $0.008 | per second | 74.2 | $0.0100 | 31.0 | 15.6 | 4.9 | 22.6 | 11.2 | 10.2 | 4.2 | 8.0 | 2.3 | 3.9 | 604 | 3.1 |
 | Checklane | checklane-4vcpu-ubuntu-2404 | $0.004 | per second | 77.5 | $0.0052 | 32.2 | 17.1 | 5.0 | 23.2 | 11.5 | 7.7 | 4.6 | 7.0 | 2.6 | 2.0 | 385 | 3.4 |
+| Avrea 8 GB | avrea-ubuntu-24.04-4-vcpu-8gb | $0.006 | per second | 78.3 | $0.0079 | 31.4 | 16.9 | 4.9 | 22.7 | 11.8 | 9.0 | 3.9 | 9.0 | 2.4 | 3.9 | 510 | 3.5 |
 | Buildkite | buildkite-linux-amd64-4x16 | $0.016 | per second | 80.1 | $0.0216* | 33.3 | 18.1 | 5.4 | 23.4 | 11.7 | 10.4 | 6.1 | 5.6 | 4.9 | 4.8 | 725 | 4.3 |
 | Tuist | tuist-linux-large | $0.0048 | per second | 81.3 | $0.0066 | 35.4 | 18.6 | 4.8 | 22.9 | 11.4 | 11.0 | 7.9 | 11.0 | 1.8 | 2.1 | 112 | 3.1 |
 | Jog Max | jog-max-4vcpu | $0.0048 | per second | 81.4 | $0.0066 | 33.5 | 19.1 | 5.2 | 23.7 | 11.4 | 36.8 | 9.2 | 9.0 | 3.8 | 13.3 | 110 | 11.7 |
@@ -75,7 +76,7 @@ The headline workload is a CI job: a Redis build with make -j, PostHog's lint (r
 
 ### Which GitHub Actions runner is the fastest?
 
-On Linux x64, Avrea ran the CI job fastest, in 74 s, ahead of Checklane (77 s) and Buildkite (80 s). On Linux arm64, Avrea ran the CI job fastest, in 61 s, ahead of Depot (125 s) and Groundbox (129 s). On macOS, Groundbox ran the CI job fastest, in 29 s, ahead of Tuist (32 s) and Avrea (32 s). The CI job is a Redis build with make -j, PostHog's lint and ty type check, and Zod's test suite run back to back; Macs skip the type check, which needs more memory than the smallest Macs have. Times are the median of three runs.
+On Linux x64, Avrea ran the CI job fastest, in 74 s, ahead of Checklane (77 s) and Avrea 8 GB (78 s). On Linux arm64, Avrea ran the CI job fastest, in 61 s, ahead of Depot (125 s) and Groundbox (129 s). On macOS, Groundbox ran the CI job fastest, in 29 s, ahead of Tuist (32 s) and Avrea (32 s). The CI job is a Redis build with make -j, PostHog's lint and ty type check, and Zod's test suite run back to back; Macs skip the type check, which needs more memory than the smallest Macs have. Times are the median of three runs.
 
 ### Which GitHub Actions runner is the cheapest?
 
@@ -83,7 +84,7 @@ On Linux x64, Heaven was the cheapest pay-as-you-go runner at $0.0028 per CI job
 
 ### Which runner providers are compared?
 
-Linux x64: Archil, Avrea, Beam, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, CircleCI, Depot, GitHub, Groundbox, Heaven, Homemade, Instabox, Jog, Jog Max, Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, StarSling, Tuist, Ubicloud, WarpBuild and boat. Linux arm64: Avrea, Blacksmith, Depot, FlameWill, GitHub, Groundbox, Ubicloud and WarpBuild. macOS: Avrea, Bitrise, Blacksmith, Depot, GitHub, Groundbox, Luxor, Tuist and WarpBuild. Linux runners are each provider's 4 vCPU size on Ubuntu 24.04; Macs are each provider's smallest Apple Silicon size on macOS 26.
+Linux x64: Archil, Avrea, Avrea 8 GB, Beam, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, CircleCI, Depot, GitHub, Groundbox, Heaven, Homemade, Instabox, Jog, Jog Max, Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, StarSling, Tuist, Ubicloud, WarpBuild and boat. Linux arm64: Avrea, Blacksmith, Depot, FlameWill, GitHub, Groundbox, Ubicloud and WarpBuild. macOS: Avrea, Bitrise, Blacksmith, Depot, GitHub, Groundbox, Luxor, Tuist and WarpBuild. Linux runners are each provider's 4 vCPU size on Ubuntu 24.04; Macs are each provider's smallest Apple Silicon size on macOS 26.
 
 ### How are the runners benchmarked?
 
@@ -95,7 +96,7 @@ Archil, Bitrise, Blacksmith, FlameWill, GitHub, Latchkey, Monk CI, Namespace, Ub
 
 ### Which runners are faster than GitHub's own runners?
 
-On Linux x64, GitHub's ubuntu-24.04 took 172 s. Faster: Avrea 2.3×, Checklane 2.2×, Buildkite 2.1×, Tuist 2.1×, Jog Max 2.1×, Luxor 2.1×, Namespace 2.0×, StarSling 2.0×, Archil 1.8×, Depot 1.8×, Beam 1.7×, Jog 1.6×, RunJob 1.6×, Blacksmith 1.5×, Instabox 1.4×, Heaven 1.4×, Monk CI 1.4×, Ubicloud 1.3×, WarpBuild 1.3×, Celesto 1.3×, Homemade 1.3×, Bitrise 1.2×, Run Cloud 1.1×, Groundbox 1.1× and boat 1.1×. Slower: CircleCI, Runloft and Latchkey. On Linux arm64, GitHub's ubuntu-24.04-arm took 156 s. Faster: Avrea 2.6×, Depot 1.3×, Groundbox 1.2×, WarpBuild 1.2× and FlameWill 1.1×. Slower: Blacksmith and Ubicloud. On macOS, GitHub's macos-26 took 180 s. Faster: Groundbox 6.3×, Tuist 5.7×, Avrea 5.6×, Bitrise 4.9×, Blacksmith 4.6×, WarpBuild 4.6×, Depot 4.5× and Luxor 3.3×. Each figure is how many times faster the runner ran the CI job than GitHub's runner on the same platform.
+On Linux x64, GitHub's ubuntu-24.04 took 172 s. Faster: Avrea 2.3×, Checklane 2.2×, Avrea 8 GB 2.2×, Buildkite 2.1×, Tuist 2.1×, Jog Max 2.1×, Luxor 2.1×, Namespace 2.0×, StarSling 2.0×, Archil 1.8×, Depot 1.8×, Beam 1.7×, Jog 1.6×, RunJob 1.6×, Blacksmith 1.5×, Instabox 1.4×, Heaven 1.4×, Monk CI 1.4×, Ubicloud 1.3×, WarpBuild 1.3×, Celesto 1.3×, Homemade 1.3×, Bitrise 1.2×, Run Cloud 1.1×, Groundbox 1.1× and boat 1.1×. Slower: CircleCI, Runloft and Latchkey. On Linux arm64, GitHub's ubuntu-24.04-arm took 156 s. Faster: Avrea 2.6×, Depot 1.3×, Groundbox 1.2×, WarpBuild 1.2× and FlameWill 1.1×. Slower: Blacksmith and Ubicloud. On macOS, GitHub's macos-26 took 180 s. Faster: Groundbox 6.3×, Tuist 5.7×, Avrea 5.6×, Bitrise 4.9×, Blacksmith 4.6×, WarpBuild 4.6×, Depot 4.5× and Luxor 3.3×. Each figure is how many times faster the runner ran the CI job than GitHub's runner on the same platform.
 
 ### Is GitHub's arm64 runner faster than its x64 runner?
 
@@ -107,7 +108,7 @@ Groundbox was both the fastest Mac, running the CI job in 29 s, and the cheapest
 
 ### Which GitHub Actions runner builds Docker images fastest?
 
-On Linux x64, Blacksmith built the image fastest with no cache, in 7.5 s, and Avrea rebuilt it fastest from cache, in 4.2 s. On Linux arm64, FlameWill built the image fastest with no cache, in 8.7 s, and Avrea rebuilt it fastest from cache, in 3.5 s. The image is a small React app; the cached build is a rebuild after a source change on a fresh runner, using each provider's own Docker layer cache where it has one.
+On Linux x64, Blacksmith built the image fastest with no cache, in 7.5 s, and Avrea 8 GB rebuilt it fastest from cache, in 3.9 s. On Linux arm64, FlameWill built the image fastest with no cache, in 8.7 s, and Avrea rebuilt it fastest from cache, in 3.5 s. The image is a small React app; the cached build is a rebuild after a source change on a fresh runner, using each provider's own Docker layer cache where it has one.
 
 ### Which GitHub Actions runner starts jobs fastest?
 
@@ -115,7 +116,7 @@ On Linux x64, Heaven (2 s), Depot (3 s) and GitHub (4 s) started jobs soonest. O
 
 ### How often are the results updated?
 
-The benchmark runs weekly on GitHub Actions and the code is open source. These results were updated on 7 December 2026, covering 30 providers.
+The benchmark runs weekly on GitHub Actions and the code is open source. These results were updated on 8 December 2026, covering 31 providers.
 
 ## Links
 

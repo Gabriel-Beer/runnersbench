@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-07T23:51:27.874572+00:00",
- "sample_count": 138,
+ "generated_at": "2026-12-08T16:18:16.173894+00:00",
+ "sample_count": 141,
  "benchmark_versions": [
   6
  ],
@@ -56,6 +56,10 @@
   {
    "run_id": "47946972869",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/47946972869"
+  },
+  {
+   "run_id": "48103064169",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/48103064169"
   }
  ],
  "metrics": [
@@ -2685,6 +2689,146 @@
    "sample_count": 3,
    "measured_at": "2026-11-30T23:20:18.463918+00:00",
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
+  },
+  {
+   "provider": "avrea",
+   "provider_name": "Avrea 8 GB",
+   "label": "avrea-ubuntu-24.04-4-vcpu-8gb",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.006,
+   "billing": "per second",
+   "pricing_caveat": null,
+   "cpu_models": [
+    "AMD EPYC 4585PX 16-Core Processor"
+   ],
+   "vcpus": 4,
+   "memory_gib": 7.3,
+   "disk_gb": 156,
+   "virtualization": "kvm",
+   "location": "Roubaix, FR",
+   "coordinates": [
+    50.6942,
+    3.1746
+   ],
+   "network": "AS16276 OVH SAS",
+   "medians": {
+    "ci_job": 78.34057174800003,
+    "ci_cost": 0.0079,
+    "zod_test": 31.431769101999976,
+    "posthog_typecheck": 16.921162769999995,
+    "posthog_lint": 4.911673609000019,
+    "redis_build": 22.695173444000005,
+    "compile_single": 11.75700357400001,
+    "docker_cold": 9.004625650000001,
+    "docker_cached": 3.9017318900000006,
+    "queue": 9.0,
+    "cache_restore": 2.429774284362793,
+    "cache_save": 3.8541007041931152,
+    "download": 509.86485761720274,
+    "apt_install": 3.478242881,
+    "cpu_single": 6463.11,
+    "cpu_multi": 25306.38,
+    "memory": 16962.9,
+    "seq_read": 16070.173386,
+    "seq_write": 11921.558439,
+    "rand_read": 722648.090127,
+    "rand_write": 323861.342577,
+    "fsync": 53833.316668
+   },
+   "ranges": {
+    "ci_job": [
+     75.00725630100001,
+     78.47398150500001
+    ],
+    "ci_cost": [
+     0.0076,
+     0.0079
+    ],
+    "zod_test": [
+     31.302456809999995,
+     33.21080765700003
+    ],
+    "posthog_typecheck": [
+     16.097952437999993,
+     19.493968302000013
+    ],
+    "posthog_lint": [
+     4.908729774000022,
+     4.924111417000006
+    ],
+    "redis_build": [
+     22.639514327,
+     23.284489903999997
+    ],
+    "compile_single": [
+     11.154138555000003,
+     11.982563502000005
+    ],
+    "docker_cold": [
+     8.848911494,
+     10.148440818000001
+    ],
+    "docker_cached": [
+     3.7857228790000015,
+     3.934800589
+    ],
+    "queue": [
+     9.0,
+     11.0
+    ],
+    "cache_restore": [
+     2.2392280101776123,
+     2.442213773727417
+    ],
+    "cache_save": [
+     3.8336479663848877,
+     3.93380069732666
+    ],
+    "download": [
+     469.5735385855697,
+     573.3439080042814
+    ],
+    "apt_install": [
+     3.367482252000002,
+     4.754183571999999
+    ],
+    "cpu_single": [
+     6380.01,
+     6635.18
+    ],
+    "cpu_multi": [
+     25149.2,
+     25327.42
+    ],
+    "memory": [
+     15596.09,
+     18240.12
+    ],
+    "seq_read": [
+     15335.939515,
+     16935.959823
+    ],
+    "seq_write": [
+     11067.921678,
+     13511.678703
+    ],
+    "rand_read": [
+     705032.664489,
+     745636.357576
+    ],
+    "rand_write": [
+     318332.977801,
+     350802.813146
+    ],
+    "fsync": [
+     50349.265073,
+     56085.091491
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-12-08T16:13:19.306899+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/48103064169"
   },
   {
    "provider": "beam",
