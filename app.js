@@ -225,7 +225,6 @@ function renderTables(data) {
     `${runners.length} runners · ${metrics.length} metrics · median of ${Math.max(...runners.map((r) => r.sample_count))} runs · benchmark v${data.benchmark_versions.join(", ")}`;
   // Runners are rows and metrics are columns, so new runners make the table longer, not wider.
   const benchmarks = document.getElementById("benchmarks");
-  const hw = (m) => (m.group === HARDWARE ? " hw" : "");
   const groups = [];
   for (const m of metrics) {
     if (groups.at(-1)?.metrics[0].group === m.group) groups.at(-1).metrics.push(m);
@@ -234,11 +233,12 @@ function renderTables(data) {
   benchmarks.append(
     el("thead", {},
       el("tr", { className: "groups" },
-        el("th", { className: "corner", rowSpan: 2 }, el("button", { className: "sort", type: "button", title: "Restore the default order", textContent: "Runner" })),
-        ...groups.map((g) => el("th", { className: `group${hw(g.metrics[0])}`, colSpan: g.metrics.length, scope: "colgroup", textContent: g.metrics[0].group }))),
+        el("th", { className: "corner", rowSpan: 2 }, el("button", { className: "sort", type: "button", title: "Sort by CI job, fastest first", textContent: "Runner" })),
+        ...groups.map((g) => el("th", { className: "group", colSpan: g.metrics.length, scope: "colgroup", textContent: g.metrics[0].group }))),
       el("tr", {}, ...metrics.map((m) => {
-        const th = el("th", { className: `metric${hw(m)}`, scope: "col" },
-          el("button", { className: "sort", type: "button", title: `Sort runners by ${m.label}`, textContent: m.label.replace(/^\$ per (.*)/, "Cost per $1") }),
+        const th = el("th", { className: "metric", scope: "col" },
+          el("button", { className: "sort", type: "button", title: `Sort runners by ${m.label}` },
+            ...m.label.replace(/^\$ per (.*)/, "Cost per $1").split(/(?<=\/)/).flatMap((part, i) => (i ? [el("wbr"), part] : [part]))),
           hint(m),
           el("span", { className: "sort-order" }));
         th.dataset.row = m.key;
@@ -253,7 +253,7 @@ function renderTables(data) {
         const isBest = value !== null && value === bests[m.key] && eligible(r, m);
         const className = isBest ? "num best" : withFees[m.key] === r ? "num lowest-fees" : eligible(r, m) ? "num" : "num caveated";
         const vsBase = baseline && r !== baseline ? relative(value, baseline.medians[m.key], m) : null;
-        const cell = el("td", { className: className + hw(m) },
+        const cell = el("td", { className },
           el("span", { className: "raw-value", textContent: compact(value, m) }),
           el("span", { className: "vs-value", textContent: r === baseline && value !== null ? "1×" : vsBase === null ? "–" : times(vsBase) }));
         if (value !== null) cell.append(caveat(r, m) ?? "");
@@ -376,8 +376,10 @@ function enableHighlighting(node) {
 }
 
 // Reorders the runner rows by one metric, best first or worst first. Runners without a value go last.
+const DEFAULT_SORT = { row: "ci_job", bestFirst: true };
+
 function enableSorting(node) {
-  let sort = null;
+  let sort = DEFAULT_SORT;
 
   const apply = () => {
     const body = node.tBodies[0];
@@ -409,7 +411,7 @@ function enableSorting(node) {
     const button = !e.shiftKey && e.target.closest("button.sort");
     if (!button) return;
     const row = button.closest("th")?.dataset.row;
-    sort = !row ? null : sort?.row === row ? { row, bestFirst: !sort.bestFirst } : { row, bestFirst: true };
+    sort = !row ? DEFAULT_SORT : sort.row === row ? { row, bestFirst: !sort.bestFirst } : { row, bestFirst: true };
     apply();
   });
   return apply;
@@ -918,16 +920,6 @@ function enableHeatMap(node) {
 }
 
 // Off unless the visitor turned it on, which stores "1".
-function enableHardware(node) {
-  const toggle = document.getElementById("hw-toggle");
-  const apply = () => node.classList.toggle("show-hw", toggle.checked);
-  toggle.checked = localStorage.getItem("hw") === "1";
-  toggle.addEventListener("change", () => {
-    localStorage.setItem("hw", toggle.checked ? "1" : "");
-    apply();
-  });
-  apply();
-}
 function enableVsGithub(node) {
   const toggle = document.getElementById("vs-toggle");
   const control = document.getElementById("vs-control");
@@ -987,7 +979,6 @@ async function main() {
   const resetHighlights = enableHighlighting(document.getElementById("benchmarks"));
   const applySort = enableSorting(document.getElementById("benchmarks"));
   enableHeatMap(document.getElementById("benchmarks"));
-  enableHardware(document.getElementById("benchmarks"));
   const applyVs = enableVsGithub(document.getElementById("benchmarks"));
   enableScatterResize();
   document.querySelectorAll(".scroll").forEach(showOverflow);
