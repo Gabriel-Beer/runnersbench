@@ -204,7 +204,6 @@ METRIC_GROUPS = [
         ("queue", "Queue (s)", lambda r: get(r, "timing", "queue_seconds"), False),
         ("cache_restore", "Cache restore 1 GB (s)", lambda r: get(r, "benchmarks", "cache", "restore_seconds"), False),
         ("cache_save", "Cache save 1 GB (s)", lambda r: get(r, "benchmarks", "cache", "save_seconds"), False),
-        ("download", "Download (MB/s)", lambda r: get(r, "benchmarks", "download", "mb_per_second"), True),
     ]),
     ("Hardware tests", [
         ("cpu_single", "CPU 1 thread (events/s)", lambda r: get(r, "benchmarks", "cpu_single", "events_per_second"), True),
@@ -215,6 +214,7 @@ METRIC_GROUPS = [
         ("rand_read", "4k rand read (IOPS)", lambda r: get(r, "benchmarks", "disk", "rand_read", "iops"), True),
         ("rand_write", "4k rand write (IOPS)", lambda r: get(r, "benchmarks", "disk", "rand_write", "iops"), True),
         ("fsync", "fsync writes (/s)", lambda r: get(r, "benchmarks", "fsync", "writes_per_second"), True),
+        ("download", "Download (MB/s)", lambda r: get(r, "benchmarks", "download", "mb_per_second"), True),
     ]),
 ]
 METRICS = [m for _, metrics in METRIC_GROUPS for m in metrics]

@@ -210,7 +210,7 @@ def llms_txt(data, names, qa):
            f"Results are refreshed weekly; these were updated on {updated}.", "",
            "The headline workload is a CI job: a Redis build with make -j, PostHog's lint (ruff and oxlint) and type check (ty), "
            "and Zod's Vitest suite, run back to back. Macs skip the type check, which needs more memory than the smallest Macs have. Its cost uses each provider's list price and billing rounding. Synthetic "
-           "sysbench and fio hardware tests are in the data but not used for rankings, because a machine can be tuned for them.", ""]
+           "sysbench, fio and download-speed hardware tests are in the data but not used for rankings, because a machine can be tuned for them.", ""]
     for label, runners in by_platform(data):
         header, rows = result_rows(data, runners)
         out += [f"## {label}", "", "| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
