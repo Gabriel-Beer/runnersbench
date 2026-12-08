@@ -87,7 +87,7 @@ virtualization, kernel, location and network.
 setup ─▶ bench × runner × 3 ─▶ analyze ─▶ gh-pages
 ```
 
-[`benchmark.yml`](.github/workflows/benchmark.yml) runs weekly and on demand, and re-runs Celesto every day.
+[`benchmark.yml`](.github/workflows/benchmark.yml) runs weekly and on demand, and re-runs Celesto and Checklane every day.
 **setup** builds a matrix from [`providers.json`](providers.json), skipping
 runners that already have a result at the current benchmark version.
 **bench** runs [`bench/run.py`](bench/run.py) on each runner. **analyze**
