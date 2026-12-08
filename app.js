@@ -223,54 +223,57 @@ function renderTables(data) {
   document.getElementById("vs-legend").textContent = baseline ? `Multiples of ${baseline.label} · above 1× is better` : "";
   document.getElementById("benchmarks-caption").textContent =
     `${runners.length} runners · ${metrics.length} metrics · median of ${Math.max(...runners.map((r) => r.sample_count))} runs · benchmark v${data.benchmark_versions.join(", ")}`;
+  // Runners are rows and metrics are columns, so new runners make the table longer, not wider.
   const benchmarks = document.getElementById("benchmarks");
-  table(
-    benchmarks,
-    [
-      el("th", { className: "corner" }, el("button", { className: "sort", type: "button", title: "Restore the default order", textContent: "Metric" })),
-      ...runners.map((r, i) => {
-        const th = el("th", { className: "provider", title: r.label, style: `--provider:${color(r.provider)}` }, el("span", { textContent: r.provider_name }));
-        th.dataset.col = r.label;
-        th.dataset.index = i;
+  const hw = (m) => (m.group === HARDWARE ? " hw" : "");
+  const groups = [];
+  for (const m of metrics) {
+    if (groups.at(-1)?.metrics[0].group === m.group) groups.at(-1).metrics.push(m);
+    else groups.push({ metrics: [m] });
+  }
+  benchmarks.append(
+    el("thead", {},
+      el("tr", { className: "groups" },
+        el("th", { className: "corner", rowSpan: 2 }, el("button", { className: "sort", type: "button", title: "Restore the default order", textContent: "Runner" })),
+        ...groups.map((g) => el("th", { className: `group${hw(g.metrics[0])}`, colSpan: g.metrics.length, scope: "colgroup", textContent: g.metrics[0].group }))),
+      el("tr", {}, ...metrics.map((m) => {
+        const th = el("th", { className: `metric${hw(m)}`, scope: "col" },
+          el("button", { className: "sort", type: "button", title: `Sort runners by ${m.label}`, textContent: m.label.replace(/^\$ per (.*)/, "Cost per $1") }),
+          hint(m),
+          el("span", { className: "sort-order" }));
+        th.dataset.row = m.key;
+        th.dataset.higher = m.higher_is_better ? "1" : "";
         return th;
-      }),
-    ],
-    groupedRows(metrics, runners.length + 1, (m) => {
-      const label = el(
-        "td",
-        {},
-        el("button", { className: "sort", type: "button", title: `Sort runners by ${m.label}`, textContent: m.label.replace(/^\$ per (.*)/, "Cost per $1") }),
-        hint(m),
-        el("span", { className: "sort-order" }),
-      );
-      label.dataset.row = m.key;
-      label.dataset.higher = m.higher_is_better ? "1" : "";
-      return [
-        label,
-        ...runners.map((r) => {
-          const value = r.medians[m.key];
-          const isBest = value !== null && value === bests[m.key] && eligible(r, m);
-          const className = isBest ? "num best" : withFees[m.key] === r ? "num lowest-fees" : eligible(r, m) ? "num" : "num caveated";
-          const vsBase = baseline && r !== baseline ? relative(value, baseline.medians[m.key], m) : null;
-          const cell = el("td", { className },
-            el("span", { className: "raw-value", textContent: compact(value, m) }),
-            el("span", { className: "vs-value", textContent: r === baseline && value !== null ? "1×" : vsBase === null ? "–" : times(vsBase) }));
-          if (value !== null) cell.append(caveat(r, m) ?? "");
-          cell.title = rangeText(r, m);
-          if (vsBase !== null) cell.title += ` · ${comparison(vsBase, m, "GitHub")}`;
-          if (vsBase !== null && eligible(r, m)) cell.style.setProperty("--vsheat", vsHue(vsBase));
-          const ratio = eligible(r, m) ? ratioToBest(value, bests[m.key], m) : null;
-          if (ratio !== null) {
-            cell.style.setProperty("--heat", heatHue(ratio));
-            cell.title += ` · ${Math.round(ratio * 100)}% of the best`;
-          }
-          cell.dataset.row = m.key;
-          cell.dataset.col = r.label;
-          cell.dataset.value = value ?? "";
-          return cell;
-        }),
-      ];
-    }),
+      }))),
+    el("tbody", {}, ...runners.map((r, i) => {
+      const name = el("th", { className: "runner", scope: "row", title: r.label }, swatch(r), r.provider_name);
+      name.dataset.col = r.label;
+      const tr = el("tr", {}, name, ...metrics.map((m) => {
+        const value = r.medians[m.key];
+        const isBest = value !== null && value === bests[m.key] && eligible(r, m);
+        const className = isBest ? "num best" : withFees[m.key] === r ? "num lowest-fees" : eligible(r, m) ? "num" : "num caveated";
+        const vsBase = baseline && r !== baseline ? relative(value, baseline.medians[m.key], m) : null;
+        const cell = el("td", { className: className + hw(m) },
+          el("span", { className: "raw-value", textContent: compact(value, m) }),
+          el("span", { className: "vs-value", textContent: r === baseline && value !== null ? "1×" : vsBase === null ? "–" : times(vsBase) }));
+        if (value !== null) cell.append(caveat(r, m) ?? "");
+        cell.title = rangeText(r, m);
+        if (vsBase !== null) cell.title += ` · ${comparison(vsBase, m, "GitHub")}`;
+        if (vsBase !== null && eligible(r, m)) cell.style.setProperty("--vsheat", vsHue(vsBase));
+        const ratio = eligible(r, m) ? ratioToBest(value, bests[m.key], m) : null;
+        if (ratio !== null) {
+          cell.style.setProperty("--heat", heatHue(ratio));
+          cell.title += ` · ${Math.round(ratio * 100)}% of the best`;
+        }
+        cell.dataset.row = m.key;
+        cell.dataset.col = r.label;
+        cell.dataset.value = value ?? "";
+        return cell;
+      }));
+      tr.dataset.runner = r.label;
+      tr.dataset.index = i;
+      return tr;
+    })),
   );
 
   document.getElementById("runners-caption").textContent = `${runners.length} runners · as reported by each machine`;
@@ -372,41 +375,40 @@ function enableHighlighting(node) {
   return reset;
 }
 
-// Reorders the runner columns by one metric row, best first or worst first. Runners without a value go last.
+// Reorders the runner rows by one metric, best first or worst first. Runners without a value go last.
 function enableSorting(node) {
   let sort = null;
 
   const apply = () => {
-    const headers = [...node.querySelectorAll("thead th[data-col]")];
-    const original = headers.sort((a, b) => a.dataset.index - b.dataset.index).map((th) => th.dataset.col);
-    const label = sort && node.querySelector(`tbody td[data-row="${sort.row}"]:not([data-col])`);
+    const body = node.tBodies[0];
+    if (!body) return;
+    const original = [...body.rows].sort((a, b) => a.dataset.index - b.dataset.index);
+    const label = sort && node.querySelector(`thead th[data-row="${sort.row}"]`);
     let order = original;
     if (label) {
-      const values = new Map(
-        [...node.querySelectorAll(`td[data-row="${sort.row}"][data-col]`)].map((c) => [c.dataset.col, c.dataset.value === "" ? null : Number(c.dataset.value)]),
-      );
+      const value = (tr) => {
+        const v = tr.querySelector(`td[data-row="${sort.row}"]`)?.dataset.value;
+        return v ? Number(v) : null;
+      };
       const sign = (label.dataset.higher === "1") === sort.bestFirst ? -1 : 1;
       order = [...original].sort((a, b) => {
-        const x = values.get(a);
-        const y = values.get(b);
+        const x = value(a);
+        const y = value(b);
         if (x === null || y === null) return (x === null) - (y === null);
         return sign * (x - y);
       });
     }
-    for (const tr of node.querySelectorAll("tr")) {
-      const cells = new Map([...tr.querySelectorAll("[data-col]")].map((c) => [c.dataset.col, c]));
-      if (cells.size) tr.append(...order.map((col) => cells.get(col)));
-    }
-    for (const td of node.querySelectorAll("tbody td[data-row]:not([data-col])")) {
-      td.classList.toggle("sorted", td === label);
-      td.querySelector(".sort-order").textContent = td === label ? (sort.bestFirst ? "best first" : "worst first") : "";
+    body.append(...order);
+    for (const th of node.querySelectorAll("thead th[data-row]")) {
+      th.classList.toggle("sorted", th === label);
+      th.querySelector(".sort-order").textContent = th === label ? (sort.bestFirst ? "best first" : "worst first") : "";
     }
   };
 
   node.addEventListener("click", (e) => {
     const button = !e.shiftKey && e.target.closest("button.sort");
     if (!button) return;
-    const row = button.closest("td")?.dataset.row;
+    const row = button.closest("th")?.dataset.row;
     sort = !row ? null : sort?.row === row ? { row, bestFirst: !sort.bestFirst } : { row, bestFirst: true };
     apply();
   });
@@ -916,6 +918,16 @@ function enableHeatMap(node) {
 }
 
 // Off unless the visitor turned it on, which stores "1".
+function enableHardware(node) {
+  const toggle = document.getElementById("hw-toggle");
+  const apply = () => node.classList.toggle("show-hw", toggle.checked);
+  toggle.checked = localStorage.getItem("hw") === "1";
+  toggle.addEventListener("change", () => {
+    localStorage.setItem("hw", toggle.checked ? "1" : "");
+    apply();
+  });
+  apply();
+}
 function enableVsGithub(node) {
   const toggle = document.getElementById("vs-toggle");
   const control = document.getElementById("vs-control");
@@ -975,6 +987,7 @@ async function main() {
   const resetHighlights = enableHighlighting(document.getElementById("benchmarks"));
   const applySort = enableSorting(document.getElementById("benchmarks"));
   enableHeatMap(document.getElementById("benchmarks"));
+  enableHardware(document.getElementById("benchmarks"));
   const applyVs = enableVsGithub(document.getElementById("benchmarks"));
   enableScatterResize();
   document.querySelectorAll(".scroll").forEach(showOverflow);
