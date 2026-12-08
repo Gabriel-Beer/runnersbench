@@ -275,9 +275,9 @@
         "restore_seconds": 12.86049199104309
       },
       "docker": {
-        "cold_seconds": 46.829728464000254,
-        "cache": "gha",
-        "error": "the cached build didn't reuse the npm ci layer"
+        "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
+        "fetch_seconds": 0.5395410959999936,
+        "build_seconds": 123.15537625799993
       },
       "posthog_lint": {
         "seconds": 6.29306145999999,
@@ -392,6 +392,18 @@
           "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
         },
         "started_at": "2026-12-05T15:50:02.821411+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48180543900",
+          "run_attempt": "1",
+          "sha": "79bae20de058a000a4bf09299033822465879b11"
+        },
+        "started_at": "2026-12-08T22:50:31.604977+00:00"
       }
     ]
   },
@@ -671,9 +683,9 @@
         "restore_seconds": 13.262679815292358
       },
       "docker": {
-        "cold_seconds": 41.917891924,
-        "cache": "gha",
-        "error": "the cached build didn't reuse the npm ci layer"
+        "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
+        "fetch_seconds": 1.2781661199999803,
+        "build_seconds": 127.01949627199997
       },
       "posthog_lint": {
         "seconds": 6.349197215999993,
@@ -788,6 +800,18 @@
           "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
         },
         "started_at": "2026-12-05T15:50:03.200015+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48180543900",
+          "run_attempt": "1",
+          "sha": "79bae20de058a000a4bf09299033822465879b11"
+        },
+        "started_at": "2026-12-08T22:50:31.477759+00:00"
       }
     ]
   },
@@ -1067,9 +1091,9 @@
         "restore_seconds": 14.814208984375
       },
       "docker": {
-        "cold_seconds": 45.81738520600004,
-        "cache": "gha",
-        "error": "the cached build didn't reuse the npm ci layer"
+        "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
+        "fetch_seconds": 0.5792428739999878,
+        "build_seconds": 126.86875654000005
       },
       "posthog_lint": {
         "seconds": 5.601208405999984,
@@ -1184,6 +1208,18 @@
           "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
         },
         "started_at": "2026-12-05T15:50:02.829113+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48180543900",
+          "run_attempt": "1",
+          "sha": "79bae20de058a000a4bf09299033822465879b11"
+        },
+        "started_at": "2026-12-08T22:50:31.458726+00:00"
       }
     ]
   }

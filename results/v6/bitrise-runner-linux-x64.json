@@ -277,8 +277,9 @@
         "restore_seconds": 4.712080478668213
       },
       "docker": {
-        "error": "docker buildx build exited 1: ld /app/dist /usr/share/nginx/html\n#15 DONE 0.0s\n\n#16 exporting to GitHub Actions Cache\n#16 preparing build cache for export\n#16 preparing build cache for export 2.5s done\n#16 sending cache export\n#16 writing layer sha256:0024ce573f76c1d278dcfbbbcba0950f99cf138cb1c344d3e899a9456e11cbf6\nWARNING: No output specified with docker-container driver. Build result will only remain in the build cache. To push result image into registry use --push or to load image into docker use --load\nERROR: failed to build: failed to receive status: rpc error: code = Unavailable desc = error reading from server: EOF\n",
-        "cache": "gha"
+        "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
+        "fetch_seconds": 0.222773372999999,
+        "build_seconds": 162.460047998
       },
       "posthog_lint": {
         "seconds": 8.153632213000005,
@@ -393,6 +394,18 @@
           "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
         },
         "started_at": "2026-12-05T15:50:19.438395+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48180543900",
+          "run_attempt": "1",
+          "sha": "79bae20de058a000a4bf09299033822465879b11"
+        },
+        "started_at": "2026-12-08T22:50:52.929158+00:00"
       }
     ]
   },
@@ -674,8 +687,9 @@
         "restore_seconds": 4.830359220504761
       },
       "docker": {
-        "error": "docker buildx build exited 1: #15 [stage-3 2/2] COPY --from=build /app/dist /usr/share/nginx/html\n#15 DONE 0.0s\n\n#16 exporting to GitHub Actions Cache\n#16 preparing build cache for export\n#16 preparing build cache for export 2.6s done\n#16 sending cache export\n#16 writing layer sha256:48bd24c440d134dc9d95544e3d3df7fcf52bbea1107f894a206b1b357be22b24\nWARNING: No output specified with docker-container driver. Build result will only remain in the build cache. To push result image into registry use --push or to load image into docker use --load\nERROR: failed to build: failed to solve: Unavailable: error reading from server: EOF\n",
-        "cache": "gha"
+        "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
+        "fetch_seconds": 0.43865701300000026,
+        "build_seconds": 147.68709465499998
       },
       "posthog_lint": {
         "seconds": 8.372876597999998,
@@ -790,6 +804,18 @@
           "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
         },
         "started_at": "2026-12-05T15:50:16.711742+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48180543900",
+          "run_attempt": "1",
+          "sha": "79bae20de058a000a4bf09299033822465879b11"
+        },
+        "started_at": "2026-12-08T22:50:52.346769+00:00"
       }
     ]
   },
@@ -1071,8 +1097,9 @@
         "restore_seconds": 5.040929794311523
       },
       "docker": {
-        "error": "docker buildx build exited 1: ld /app/dist /usr/share/nginx/html\n#15 DONE 0.0s\n\n#16 exporting to GitHub Actions Cache\n#16 preparing build cache for export\n#16 preparing build cache for export 2.9s done\n#16 sending cache export\n#16 writing layer sha256:0444beb7197ee25772297fee635a879d9f8e3677acac8fa8d402d7728fb0194e\nWARNING: No output specified with docker-container driver. Build result will only remain in the build cache. To push result image into registry use --push or to load image into docker use --load\nERROR: failed to build: failed to receive status: rpc error: code = Unavailable desc = error reading from server: EOF\n",
-        "cache": "gha"
+        "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
+        "fetch_seconds": 0.414903669000001,
+        "build_seconds": 147.88710684999998
       },
       "posthog_lint": {
         "seconds": 8.801557649000003,
@@ -1187,6 +1214,18 @@
           "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
         },
         "started_at": "2026-12-05T15:50:17.222036+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48180543900",
+          "run_attempt": "1",
+          "sha": "79bae20de058a000a4bf09299033822465879b11"
+        },
+        "started_at": "2026-12-08T22:50:55.043820+00:00"
       }
     ]
   }

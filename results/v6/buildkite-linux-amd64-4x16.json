@@ -450,9 +450,7 @@
         "restore_seconds": 4.784897565841675
       },
       "docker": {
-        "cold_seconds": 9.712174489999999,
-        "cache": "buildkite",
-        "cached_seconds": 6.080940513
+        "error": "docker jobs didn't finish"
       },
       "posthog_lint": {
         "seconds": 5.458444705999996,
@@ -571,6 +569,18 @@
           "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
         },
         "started_at": "2026-12-05T15:50:09.445070+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48180543900",
+          "run_attempt": "1",
+          "sha": "79bae20de058a000a4bf09299033822465879b11"
+        },
+        "started_at": "2026-12-08T23:01:18.666816+00:00"
       }
     ]
   },
@@ -1025,9 +1035,7 @@
         "restore_seconds": 5.021859645843506
       },
       "docker": {
-        "cold_seconds": 10.442398871999998,
-        "cache": "buildkite",
-        "error": "the cached build didn't reuse the npm ci layer"
+        "error": "docker jobs didn't finish"
       },
       "posthog_lint": {
         "seconds": 5.416877582,
@@ -1146,6 +1154,18 @@
           "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
         },
         "started_at": "2026-12-05T15:50:12.168688+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48180543900",
+          "run_attempt": "1",
+          "sha": "79bae20de058a000a4bf09299033822465879b11"
+        },
+        "started_at": "2026-12-08T22:58:05.314826+00:00"
       }
     ]
   },
@@ -1600,9 +1620,7 @@
         "restore_seconds": 4.9450578689575195
       },
       "docker": {
-        "cold_seconds": 10.775796674999999,
-        "cache": "buildkite",
-        "cached_seconds": 6.081854293000001
+        "error": "docker jobs didn't finish"
       },
       "posthog_lint": {
         "seconds": 5.354097605999996,
@@ -1721,6 +1739,18 @@
           "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
         },
         "started_at": "2026-12-05T15:50:14.934599+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48180543900",
+          "run_attempt": "1",
+          "sha": "79bae20de058a000a4bf09299033822465879b11"
+        },
+        "started_at": "2026-12-08T22:58:04.711004+00:00"
       }
     ]
   }

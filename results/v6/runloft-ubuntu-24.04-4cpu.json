@@ -323,6 +323,9 @@
           "ttfb_seconds": 0.450528
         },
         "wall_seconds": 31.617108047998045
+      },
+      "docker": {
+        "error": "this run didn't produce it"
       }
     },
     "cpu_accounting": {
@@ -396,6 +399,18 @@
           "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
         },
         "started_at": "2026-12-05T15:50:22.498136+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48180543900",
+          "run_attempt": "1",
+          "sha": "79bae20de058a000a4bf09299033822465879b11"
+        },
+        "started_at": "2026-12-08T22:50:43.199711+00:00"
       }
     ]
   },
@@ -723,6 +738,9 @@
           "ttfb_seconds": 0.224078
         },
         "wall_seconds": 20.858042426989414
+      },
+      "docker": {
+        "error": "this run didn't produce it"
       }
     },
     "cpu_accounting": {
@@ -796,6 +814,18 @@
           "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
         },
         "started_at": "2026-12-05T15:50:09.227079+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48180543900",
+          "run_attempt": "1",
+          "sha": "79bae20de058a000a4bf09299033822465879b11"
+        },
+        "started_at": "2026-12-08T22:50:42.391759+00:00"
       }
     ]
   },
@@ -1123,6 +1153,9 @@
           "ttfb_seconds": 0.150959
         },
         "wall_seconds": 21.347076478006784
+      },
+      "docker": {
+        "error": "this run didn't produce it"
       }
     },
     "cpu_accounting": {
@@ -1196,6 +1229,18 @@
           "sha": "d161a861e942c0ebb815e99934da7e7e1468a1e0"
         },
         "started_at": "2026-12-05T15:50:11.217629+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48180543900",
+          "run_attempt": "1",
+          "sha": "79bae20de058a000a4bf09299033822465879b11"
+        },
+        "started_at": "2026-12-08T22:50:48.543059+00:00"
       }
     ]
   }
