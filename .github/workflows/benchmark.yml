@@ -28,6 +28,8 @@ on:
         default: ""
   schedule:
     - cron: "17 6 * * 1"
+    # Re-runs Celesto every day; the setup step below picks it out by this exact cron string.
+    - cron: "41 5 * * *"
 
 permissions:
   contents: read
@@ -52,10 +54,10 @@ jobs:
       - uses: actions/checkout@v7
       - id: matrix
         env:
-          PROVIDERS: ${{ inputs.providers }}
+          PROVIDERS: ${{ github.event.schedule == '41 5 * * *' && 'celesto' || inputs.providers }}
           PLATFORMS: ${{ inputs.platforms }}
           REPETITIONS: ${{ inputs.repetitions || '3' }}
-          FORCE: ${{ inputs.force }}
+          FORCE: ${{ github.event.schedule == '41 5 * * *' || inputs.force }}
           BENCHMARKS: ${{ inputs.benchmarks }}
         run: |
           version=$(cat bench/VERSION)
