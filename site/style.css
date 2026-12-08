@@ -177,6 +177,11 @@ td.caveated, .row.caveated .val { color: var(--muted); }
 #benchmarks th.metric { white-space: normal; padding-inline: 4px; font-size: 11px; text-align: right; line-height: 1.3; }
 #benchmarks th.runner { background: var(--tint); font-weight: 500; }
 #benchmarks:not(.show-hw) .hw { display: none; }
+/* Without the hardware columns the table only needs its own width, lined up with the content column. */
+#benchmarks:not(.show-hw) th.metric { width: 5.5em; }
+@media (min-width: 1100px) {
+  .bleed #benchmarks:not(.show-hw) { margin-left: calc(clamp(24px, (100vw - 1192px) / 2, 228px) - var(--bleed-pad, 0px)); }
+}
 #benchmarks th.runner .swatch { margin-right: 6px; }
 #benchmarks td.num { position: relative; padding-inline: 4px; font-size: 12px; }
 /* Hangs in the cell's padding, so a column with an asterisk is no wider than one without. */
