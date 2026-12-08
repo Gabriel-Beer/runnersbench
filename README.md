@@ -192,3 +192,7 @@ branch's latest commit. The Docker builds aren't run on CircleCI yet.
 - Prices are list prices; check them against each provider's pricing page.
 - A label no runner serves sits queued for up to 24 hours. Disable runners
   you lose access to.
+
+## License
+
+[MIT](LICENSE)
