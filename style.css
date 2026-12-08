@@ -172,9 +172,9 @@ td.caveated, .row.caveated .val { color: var(--muted); }
 /* Metric names wrap, so the table shrinks to the window before it has to scroll. */
 #benchmarks thead th { vertical-align: bottom; }
 #benchmarks thead tr:not(.groups) th:first-child { position: static; }
-#benchmarks th.group { background: var(--bg); border-width: 0 0 1px; padding: 0 7px 6px; font: 500 14px var(--body); text-align: left; }
+#benchmarks th.group { vertical-align: middle; background: var(--bg); border-width: 0 0 1px; padding: 7px; font: 500 14px var(--body); text-align: left; }
 #benchmarks th.group + th.group { border-left: 1px solid var(--line); }
-#benchmarks th.metric { vertical-align: top; white-space: normal; padding-inline: 4px; font-size: 11px; text-align: right; line-height: 1.3; }
+#benchmarks th.metric { white-space: normal; padding-inline: 4px; font-size: 11px; text-align: right; line-height: 1.3; }
 #benchmarks th.runner { background: var(--tint); font-weight: 500; }
 #benchmarks th.runner .swatch { margin-right: 6px; }
 #benchmarks td.num { position: relative; padding-inline: 4px; font-size: 12px; }
