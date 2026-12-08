@@ -417,7 +417,7 @@ function enableSorting(node) {
   return apply;
 }
 
-const DEFAULT_PICKS = ["ci_job", "ci_cost", "download"];
+const DEFAULT_PICKS = ["ci_job", "ci_cost"];
 let picks = (new URLSearchParams(location.search).get("pick") ?? localStorage.getItem("picks") ?? DEFAULT_PICKS.join(","))
   .split(",")
   .filter(Boolean);
