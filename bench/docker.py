@@ -26,6 +26,8 @@ IMAGE = f"PostHog/posthog@{POSTHOG_SHA}"
 def run(*cmd, cwd=None):
     proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
     if proc.returncode:
+        # The stored error keeps only the end, so the job log gets enough to see the cause.
+        print("\n".join(proc.stderr.splitlines()[-300:]), file=sys.stderr)
         raise RuntimeError(f"{' '.join(cmd[:3])} exited {proc.returncode}: {proc.stderr[-600:]}")
 
 
