@@ -70,7 +70,7 @@ each provider runs its smallest Apple Silicon machine on macOS 26.
 | **Disk** | `fio` sequential read/write (1M), 4k random read/write IOPS, and 4k writes each followed by `fsync` (Linux only) |
 | **Network** | Download a 1 GB [release asset](https://github.com/lockyer-labs/runnersbench/releases/tag/download-test) from GitHub over 4 connections, for 10 s or the whole file, so sustained limits show rather than bursts |
 | **Cache** | Save and restore 1 GiB of incompressible data using `actions/cache` on GitHub Actions or `buildkite-agent cache` on Buildkite |
-| **Docker build** | A [small React app](bench/docker) built with no cache, then rebuilt after a source edit in a second job on a fresh runner (Linux only). Layers are kept by each provider's own Docker caching where it has one (Blacksmith and FlameWill builders, Depot and Namespace remote builders, Groundbox's default builder, Avrea's cache), otherwise by the Actions cache (`type=gha`), which most providers serve from their own storage |
+| **PostHog Docker build** | [PostHog](https://github.com/PostHog/posthog)'s production image built from scratch with `docker buildx build` at a fixed commit, the same build as [RunsOn's benchmark](https://runs-on.com/benchmarks/); the source download isn't timed (Linux only) |
 | **Redis build** | `make -j$(nproc)` |
 | **SQLite compile, 1 thread** | `cc -O2 -c` on SQLite's [amalgamation](https://www.sqlite.org/amalgamation.html), one 9 MB C file, so it measures one core. The compiler differs by platform (gcc on Ubuntu, Apple clang on macOS), so compare within a platform. Downloading the source isn't timed |
 | **PostHog lint** | [PostHog](https://github.com/PostHog/posthog)'s CI lint at a fixed commit: `ruff check`, `ruff format --check` and `oxlint`, at the versions its lockfiles pin, on about 78,000 files. Downloading the source and tools isn't timed |
@@ -133,11 +133,7 @@ install its GitHub App on this repo's account, then add an entry to
   per-minute rounded up. `minimum_seconds` and `grace_seconds` cover rules
   like Namespace's.
 - `price_per_minute` may be `null`; `enabled: false` parks a runner.
-- `docker_cache` picks a provider's own Docker layer caching (`blacksmith`,
-  `depot`, `flamewill`, `namespace` or `groundbox`; the workflow has matching
-  steps), and `docker_cache_url` points `type=gha` at a provider's own cache
-  server. `depot_project` is the Depot project that holds the build cache.
-- `"docker": false` skips the Docker build jobs for a runner with no Docker
+- `"docker": false` skips the Docker build job for a runner with no Docker
   daemon.
 - The top-level `compliance` object holds each provider's SOC 2 and ISO 27001
   status as stated on its own site, with a `source` link.

@@ -73,7 +73,7 @@ def questions(data):
          + " Linux runners are each provider's 4 vCPU size on Ubuntu 24.04; Macs are each provider's smallest Apple Silicon size on macOS 26."),
         ("How are the runners benchmarked?",
          "Every runner runs the same script at the same moment, three times: sysbench CPU and memory tests after a warm-up, "
-         "fio sequential, 4k random and fsync disk tests, a 10-second sustained download test, package installs, a 1 GB actions/cache save and restore, a cold and a cached Docker build, a Redis build, a single-threaded C compile, PostHog's lint and type check, and Zod's tests. "
+         "fio sequential, 4k random and fsync disk tests, a 10-second sustained download test, package installs, a 1 GB actions/cache save and restore, a cold build of PostHog's Docker image, a Redis build, a single-threaded C compile, PostHog's lint and type check, and Zod's tests. "
          "Queue time comes from the GitHub API. The site shows each metric's median and the spread across runs."),
     ]
     if per_minute:
@@ -132,14 +132,16 @@ def questions(data):
 
     docker = []
     for label, runners in platforms.items():
-        cold, cached = ranked(runners, "docker_cold"), ranked(runners, "docker_cached")
-        if cold:
-            docker.append(f"On {label}, {cold[0]['provider_name']} built the image fastest with no cache, in {cold[0]['medians']['docker_cold']:.1f} s"
-                          + (f", and {cached[0]['provider_name']} rebuilt it fastest from cache, in {cached[0]['medians']['docker_cached']:.1f} s." if cached else "."))
+        order = ranked(runners, "docker_build")
+        if order:
+            text = f"On {label}, {order[0]['provider_name']} built it fastest, in {order[0]['medians']['docker_build']:.0f} s"
+            if order[1:]:
+                text += ", ahead of " + join(f"{r['provider_name']} ({r['medians']['docker_build']:.0f} s)" for r in order[1:3])
+            docker.append(text + ".")
     if docker:
         qa.append(("Which GitHub Actions runner builds Docker images fastest?",
-                   " ".join(docker) + " The image is a small React app; the cached build is a rebuild after a source change on a fresh runner, "
-                   "using each provider's own Docker layer cache where it has one."))
+                   "The Docker test builds PostHog's production image from scratch with buildx, the same build as RunsOn's runner benchmark. "
+                   + " ".join(docker)))
 
     queue = []
     for label, runners in platforms.items():

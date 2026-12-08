@@ -9,7 +9,7 @@ const PLATFORMS = [
 const HEADLINES = [
   ["ci_job", "Fastest CI job"],
   ["ci_cost", "Cheapest CI job"],
-  ["docker_cold", "Fastest Docker build"],
+  ["docker_build", "Fastest Docker build"],
   ["queue", "Shortest queue"],
 ];
 
