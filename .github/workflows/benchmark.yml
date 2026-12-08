@@ -251,6 +251,9 @@ jobs:
       - uses: docker/setup-buildx-action@v4
       - name: Build
         continue-on-error: true
+        env:
+          BENCH_SLUG: ${{ matrix.slug }}
+          BENCH_REP: ${{ matrix.rep }}
         run: python bench/docker.py build
       - uses: actions/upload-artifact@v7
         with:

@@ -46,22 +46,23 @@ def build():
     except Exception as e:
         result["error"] = str(e)
     with open(os.path.join(TEMP, "docker.json"), "w") as f:
-        json.dump(result, f)
+        json.dump({**result, "slug": os.environ["BENCH_SLUG"], "rep": int(os.environ["BENCH_REP"])}, f)
     print(json.dumps(result, indent=2))
 
 
 def merge(docker_dir, results_dir):
+    # A single downloaded artifact lands in the directory itself rather than a subdirectory, so search at any depth.
     found = {}
-    for path in glob.glob(os.path.join(docker_dir, "*", "docker.json")):
-        # Artifact directories are named docker-<label>-<rep>.
-        found[os.path.basename(os.path.dirname(path))] = json.load(open(path))
-    for path in glob.glob(os.path.join(results_dir, "*", "result.json")):
+    for path in glob.glob(os.path.join(docker_dir, "**", "docker.json"), recursive=True):
+        docker = json.load(open(path))
+        found[(docker.pop("slug"), docker.pop("rep"))] = docker
+    for path in glob.glob(os.path.join(results_dir, "**", "result.json"), recursive=True):
         with open(path) as f:
             result = json.load(f)
         spec = result.get("spec", {})
         if spec.get("os") == "macos" or "buildkite" in spec or spec.get("docker") is False:
             continue
-        docker = found.get(f"docker-{spec.get('slug') or spec.get('label')}-{spec.get('rep')}", {"error": "the docker job didn't finish"})
+        docker = found.get((spec.get("slug"), spec.get("rep")), {"error": "the docker job didn't finish"})
         result.setdefault("benchmarks", {})["docker"] = docker
         with open(path, "w") as f:
             json.dump(result, f, indent=2)
