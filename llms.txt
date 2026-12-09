@@ -17,7 +17,7 @@ The headline workload is a CI job: a Redis build with make -j, PostHog's lint (r
 | Luxor | luxor-ubuntu-medium-4c-8g | $0.008 | per second | 81.6 | $0.0109 | 32.7 | 20.5 | 5.0 | 23.2 | 111 | 7.0 | 2.6 | 1.6 | 3.7 | 22.0 |
 | Namespace | nscloud-ubuntu-24.04-amd64-4x8 | $0.004 | per minute, rounded up after 15 s, 1 min minimum | 84.3 | $0.0080 | 34.8 | 19.0 | 5.1 | 24.8 | 192 | 12.0 | 3.6 | 7.4 | 4.1 | – |
 | Checklane | checklane-4vcpu-ubuntu-2404 | $0.004 | per second | 84.4 | $0.0057 | 35.5 | 19.3 | 5.1 | 23.7 | 131 | 6.0 | 3.0 | 2.0 | 1.7 | 28.4 |
-| StarSling | starsling-ubuntu-24.04 | $0.008 | per second | 85.0 | $0.0115 | 32.4 | 23.0 | 5.2 | 24.1 | 162 | 8.0 | 7.9 | 8.5 | 3.9 | – |
+| StarSling | starsling-ubuntu-24.04 | $0.008 | per second | 85.0 | $0.0115 | 32.4 | 23.0 | 5.2 | 24.1 | 161 | 8.0 | 7.9 | 8.5 | 3.9 | 47.3 |
 | Archil | archil-ubuntu-24.04-4cpu | $0.009 | per minute, rounded up | 93.7 | $0.0180* | 37.4 | 23.6 | 6.1 | 26.3 | 141 | 8.0 | 4.5 | 18.0 | 6.2 | 150 |
 | Depot | depot-ubuntu-24.04-4 | $0.012 | per second | 98.1 | $0.0198* | 37.0 | 24.2 | 7.3 | 29.6 | 125 | 3.0 | 3.2 | 2.6 | 4.2 | 33.0 |
 | Beam | beam-4vcpu-ubuntu-2404 | $0.006 | per second | 103 | $0.0103 | 36.4 | 24.5 | 5.9 | 36.2 | 118 | 36.0 | 7.2 | 15.3 | 6.4 | 124 |
@@ -28,12 +28,12 @@ The headline workload is a CI job: a Redis build with make -j, PostHog's lint (r
 | WarpBuild xfast | warp-ubuntu-2404-x64-2x-xfast | $0.006 | per minute, rounded up | 119 | $0.0120 | 46.8 | 28.9 | 7.7 | 34.4 | 142 | 9.0 | 7.7 | 6.3 | 5.1 | 48.9 |
 | Instabox | instabox-medium | $0.000567 | per second | 123 | $0.0012* | 48.7 | 31.4 | 7.9 | 34.2 | 177 | 519 | 8.0 | 21.0 | 70.4 | 50.8 |
 | Heaven | heaven-4vcpu-ubuntu-2404 | $0.001333 | per second, 1 min minimum | 125 | $0.0028 | 50.7 | 31.3 | 8.4 | 34.1 | 184 | 2.0 | 5.9 | 10.1 | 5.2 | 188 |
-| Monk CI | monkci-ubuntu-24.04-4 | $0.008 | per minute, rounded up | 127 | $0.0240* | 47.1 | 29.8 | 8.7 | 40.8 | 146 | 10.0 | 9.5 | 12.8 | 27.5 | – |
+| Monk CI | monkci-ubuntu-24.04-4 | $0.008 | per minute, rounded up | 127 | $0.0240* | 47.1 | 29.8 | 8.7 | 40.8 | 150 | 10.0 | 9.5 | 12.8 | 27.5 | 42.5 |
 | Ubicloud | ubicloud-standard-4 | $0.004 | per minute, rounded up | 129 | $0.0120 | 49.3 | 29.3 | 8.8 | 38.4 | 136 | 17.0 | 8.6 | 13.2 | 10.8 | 32.9 |
 | Homemade | homemade-small | $0.00054 | per second | 137 | $0.0012* | 54.0 | 43.3 | 9.9 | 32.4 | 201 | 7.0 | 12.3 | 3.3 | 5.3 | 43.5 |
-| Bitrise | bitrise-runner-linux-x64 | $0.0125 | per minute, rounded up | 138 | $0.0375* | 51.7 | 30.8 | 8.4 | 46.6 | 141 | 38.0 | 14.3 | 4.8 | 6.8 | – |
+| Bitrise | bitrise-runner-linux-x64 | $0.0125 | per minute, rounded up | 138 | $0.0375* | 51.7 | 30.8 | 8.4 | 46.6 | 151 | 38.0 | 14.3 | 4.8 | 6.8 | – |
 | Run Cloud | runcloud-standard-4 | $0.00138888 | per second | 152 | $0.0035 | 68.7 | 40.6 | 7.0 | 47.6 | 157 | 15.0 | 7.2 | 22.0 | 25.7 | 314 |
-| Groundbox | groundbox-4vcpu | $0.007 | per second | 157 | $0.0183 | 68.9 | 44.9 | 10.9 | 29.0 | 131 | 7.0 | 4.1 | 2.6 | 3.6 | – |
+| Groundbox | groundbox-4vcpu | $0.007 | per second | 157 | $0.0183 | 68.9 | 44.9 | 10.9 | 29.0 | 140 | 7.0 | 4.1 | 2.6 | 3.6 | 38.3 |
 | boat | boat | $0.0035 | per second | 159 | $0.0093* | 40.4 | 65.1 | 6.3 | 52.6 | 145 | 9.0 | 18.4 | 13.3 | 36.9 | 34.1 |
 | GitHub | ubuntu-24.04 | $0.012 | per minute, rounded up | 172 | $0.0360* | 61.1 | 40.4 | 11.5 | 60.4 | 185 | 4.0 | 28.0 | 14.2 | 6.0 | 196 |
 | CircleCI | circleci-linux-x86-large | $0.012 | per second | 202 | $0.0404* | 75.0 | 47.9 | 14.6 | 63.4 | – | 4.3 | 15.6 | 3.3 | 3.7 | – |

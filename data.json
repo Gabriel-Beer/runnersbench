@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T06:02:57.122188+00:00",
+ "generated_at": "2026-12-09T06:48:41.487501+00:00",
  "sample_count": 144,
  "benchmark_versions": [
   6
@@ -2903,7 +2903,7 @@
     "posthog_typecheck": 30.81172451599999,
     "posthog_lint": 8.372876597999998,
     "redis_build": 46.589220246,
-    "docker_build": 141.12718003,
+    "docker_build": 150.513081172,
     "queue": 38.0,
     "apt_install": 14.260051034,
     "cache_restore": 4.830359220504761,
@@ -2945,8 +2945,8 @@
      50.471604514000006
     ],
     "docker_build": [
-     138.52603119399998,
-     145.45554056199998
+     148.475263425,
+     153.122425831
     ],
     "queue": [
      38.0,
@@ -4104,12 +4104,12 @@
     "posthog_typecheck": 44.93815637899999,
     "posthog_lint": 10.921287438,
     "redis_build": 29.03891385700001,
-    "docker_build": 130.690907728,
+    "docker_build": 140.10263726800002,
     "queue": 7.0,
     "apt_install": 4.133828278999999,
     "cache_restore": 2.5979514122009277,
     "cache_save": 3.5880868434906006,
-    "docker_cached": null,
+    "docker_cached": 38.317423531,
     "cpu_single": 6831.84,
     "cpu_multi": 26185.19,
     "memory": 10905.56,
@@ -4146,8 +4146,8 @@
      30.438960242000007
     ],
     "docker_build": [
-     120.97745961100001,
-     132.906366102
+     136.626379111,
+     157.39920418300002
     ],
     "queue": [
      7.0,
@@ -4165,7 +4165,10 @@
      2.206381320953369,
      3.6345160007476807
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     35.535954387000004,
+     38.430471824
+    ],
     "cpu_single": [
      6642.92,
      6845.72
@@ -5181,12 +5184,12 @@
     "posthog_typecheck": 29.767368122000107,
     "posthog_lint": 8.661769670000467,
     "redis_build": 40.75421063499999,
-    "docker_build": 146.17303667499993,
+    "docker_build": 149.900767504,
     "queue": 10.0,
     "apt_install": 9.495785221000006,
     "cache_restore": 12.750143051147461,
     "cache_save": 27.481870651245117,
-    "docker_cached": null,
+    "docker_cached": 42.46441787100002,
     "cpu_single": 5121.93,
     "cpu_multi": 10695.4,
     "memory": 31351.46,
@@ -5223,8 +5226,8 @@
      41.034606822
     ],
     "docker_build": [
-     145.240619057,
-     146.7485159119999
+     149.25534670999997,
+     151.052283231
     ],
     "queue": [
      10.0,
@@ -5242,7 +5245,10 @@
      25.608531951904297,
      28.180619716644287
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     41.90256206600003,
+     43.92006653100003
+    ],
     "cpu_single": [
      5111.11,
      5129.23
@@ -5841,12 +5847,12 @@
     "posthog_typecheck": 22.968712773,
     "posthog_lint": 5.241630249,
     "redis_build": 24.091006789000005,
-    "docker_build": 162.127383108,
+    "docker_build": 160.551803588,
     "queue": 8.0,
     "apt_install": 7.916474315000002,
     "cache_restore": 8.461613893508911,
     "cache_save": 3.9146006107330322,
-    "docker_cached": null,
+    "docker_cached": 47.260290649,
     "cpu_single": 5596.56,
     "cpu_multi": 27778.21,
     "memory": 68745.77,
@@ -5883,8 +5889,8 @@
      36.76803081899999
     ],
     "docker_build": [
-     161.09381109499998,
-     164.01900512100002
+     159.78259523399998,
+     161.124900617
     ],
     "queue": [
      8.0,
@@ -5902,7 +5908,10 @@
      3.2224814891815186,
      4.537301301956177
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     42.953446588000006,
+     56.45905058400001
+    ],
     "cpu_single": [
      5591.03,
      5599.06
@@ -6519,24 +6528,6 @@
  },
  "errors": [
   {
-   "label": "groundbox-4vcpu",
-   "run_id": "46535601969",
-   "benchmark": "docker",
-   "error": "the cached build didn't reuse the Elixir dependencies layer"
-  },
-  {
-   "label": "groundbox-4vcpu",
-   "run_id": "46535601969",
-   "benchmark": "docker",
-   "error": "the cached build didn't reuse the Elixir dependencies layer"
-  },
-  {
-   "label": "groundbox-4vcpu",
-   "run_id": "46535601969",
-   "benchmark": "docker",
-   "error": "the cached build didn't reuse the Elixir dependencies layer"
-  },
-  {
    "label": "puzl-ubuntu-24.04",
    "run_id": "46535601969",
    "benchmark": "cache",
@@ -6552,13 +6543,7 @@
    "label": "bitrise-runner-linux-x64",
    "run_id": "46535601969",
    "benchmark": "docker",
-   "error": "docker buildx build exited 1: ainer  3/20] WORKDIR /app"
-  },
-  {
-   "label": "bitrise-runner-linux-x64",
-   "run_id": "46535601969",
-   "benchmark": "docker",
-   "error": "docker buildx build exited 1: riv"
+   "error": "docker buildx build exited 1:  tracker/package-lock.json ./tracker/"
   },
   {
    "label": "bitrise-runner-linux-x64",
@@ -6567,7 +6552,7 @@
    "error": "the cached build didn't reuse the Elixir dependencies layer"
   },
   {
-   "label": "starsling-ubuntu-24.04",
+   "label": "bitrise-runner-linux-x64",
    "run_id": "46535601969",
    "benchmark": "docker",
    "error": "the cached build didn't reuse the Elixir dependencies layer"
@@ -6577,36 +6562,6 @@
    "run_id": "46535601969",
    "benchmark": "cache",
    "error": "cache-hit='', restored 0 bytes"
-  },
-  {
-   "label": "starsling-ubuntu-24.04",
-   "run_id": "46535601969",
-   "benchmark": "docker",
-   "error": "the cached build didn't reuse the Elixir dependencies layer"
-  },
-  {
-   "label": "starsling-ubuntu-24.04",
-   "run_id": "46535601969",
-   "benchmark": "docker",
-   "error": "the cached build didn't reuse the Elixir dependencies layer"
-  },
-  {
-   "label": "monkci-ubuntu-24.04-4",
-   "run_id": "46535601969",
-   "benchmark": "docker",
-   "error": "the cached build didn't reuse the Elixir dependencies layer"
-  },
-  {
-   "label": "monkci-ubuntu-24.04-4",
-   "run_id": "46535601969",
-   "benchmark": "docker",
-   "error": "the cached build didn't reuse the Elixir dependencies layer"
-  },
-  {
-   "label": "monkci-ubuntu-24.04-4",
-   "run_id": "46535601969",
-   "benchmark": "docker",
-   "error": "the cached build didn't reuse the Elixir dependencies layer"
   },
   {
    "label": "flamewill-4vcpu-16gb-ubuntu-2404",
