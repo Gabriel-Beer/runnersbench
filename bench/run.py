@@ -17,7 +17,6 @@ import sys
 import threading
 import time
 import urllib.request
-import zipfile
 from datetime import datetime, timezone
 
 SCHEMA_VERSION = 1
@@ -53,9 +52,6 @@ ZOD_COMMIT = "b500a2ee95134f81d74da7911d7378dd2853d042"
 ZOD_URL = f"https://codeload.github.com/colinhacks/zod/tar.gz/{ZOD_COMMIT}"
 NUB_VERSION = "0.8.3"
 NODE_VERSION = "24.23.0"
-# SQLite's amalgamation is one ~9 MB C file, so compiling it is real compiler work on a single core. sysbench's
-# single-thread test doesn't run on macOS, and the Redis build mostly measures how many cores a runner has.
-SQLITE_URL = "https://www.sqlite.org/2025/sqlite-amalgamation-3500400.zip"
 APT_PACKAGES = ["sysbench", "fio", "build-essential"]
 # macOS runners already have the Xcode command line tools, so only the benchmarks come from Homebrew.
 BREW_PACKAGES = ["sysbench", "fio"]
@@ -65,7 +61,7 @@ MACOS = sys.platform == "darwin"
 # Set by the workflow's benchmarks input to re-run some benchmarks; scripts/partial.py merges them into stored results.
 ONLY = sorted(filter(None, os.environ.get("BENCH_ONLY", "").split(",")))
 # The tools from the package install are only needed by these.
-NEEDS_PACKAGES = {"apt_install", "cpu_single", "cpu_multi", "memory", "disk", "fsync", "compile_single", "compile_redis"}
+NEEDS_PACKAGES = {"apt_install", "cpu_single", "cpu_multi", "memory", "disk", "fsync", "compile_redis"}
 CPU_FLAGS = ["avx2", "avx512f", "sha_ni", "aes", "vaes", "asimd", "sve", "sve2", "sha2"]
 # Buildkite hosted agents run jobs as root without sudo installed.
 SUDO = [] if os.geteuid() == 0 else ["sudo"]
@@ -441,25 +437,6 @@ def bench_compile_redis(workdir):
             "cpu_accounting": accounting}
 
 
-def bench_compile_single(workdir):
-    archive = os.path.join(workdir, "sqlite.zip")
-    download = curl(SQLITE_URL, archive)
-    src = os.path.join(workdir, "sqlite")
-    with zipfile.ZipFile(archive) as z:
-        z.extractall(src)
-    source = next(os.path.join(root, "sqlite3.c") for root, _, names in os.walk(src) if "sqlite3.c" in names)
-    compiler = (try_sh(["cc", "--version"]) or "").split("\n")[0] or None
-    start = time.monotonic()
-    sh(["cc", "-O2", "-c", source, "-o", os.path.join(workdir, "sqlite3.o")])
-    seconds = time.monotonic() - start
-    shutil.rmtree(src, ignore_errors=True)
-    for path in (archive, os.path.join(workdir, "sqlite3.o")):
-        if os.path.exists(path):
-            os.remove(path)
-    return {"source": SQLITE_URL.rsplit("/", 1)[-1], "compiler": compiler, "seconds": seconds,
-            "download": download}
-
-
 def wanted(*keys):
     return not ONLY or any(k in ONLY for k in keys)
 
@@ -635,8 +612,6 @@ def main():
         benchmarks["fsync"] = run("fio fsync", bench_fsync, args.workdir)
     if wanted("download"):
         benchmarks["download"] = run("download from GitHub", bench_download)
-    if wanted("compile_single"):
-        benchmarks["compile_single"] = run("compile sqlite3.c (1 thread)", bench_compile_single, args.workdir)
     if wanted("compile_redis"):
         benchmarks["compile_redis"] = run("compile redis", bench_compile_redis, args.workdir)
     if wanted("posthog_lint"):
