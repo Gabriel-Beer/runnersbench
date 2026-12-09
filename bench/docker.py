@@ -64,7 +64,9 @@ def build(path, *args):
 
 def write(name, result):
     with open(os.path.join(TEMP, name), "w") as f:
-        json.dump({**result, "slug": os.environ["BENCH_SLUG"], "rep": int(os.environ["BENCH_REP"])}, f)
+        # The Actions jobs record which run they belong to for merge; Buildkite attaches its results itself.
+        where = {"slug": os.environ["BENCH_SLUG"], "rep": int(os.environ["BENCH_REP"])} if "BENCH_SLUG" in os.environ else {}
+        json.dump({**result, **where}, f)
     print(json.dumps(result, indent=2))
 
 
