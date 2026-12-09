@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-09T05:22:19.723087+00:00",
- "sample_count": 141,
+ "generated_at": "2026-12-09T05:41:39.666631+00:00",
+ "sample_count": 144,
  "benchmark_versions": [
   6
  ],
@@ -68,6 +68,10 @@
   {
    "run_id": "48213425462",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/48213425462"
+  },
+  {
+   "run_id": "48236977916",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/48236977916"
   }
  ],
  "metrics": [
@@ -6446,6 +6450,146 @@
    "sample_count": 3,
    "measured_at": "2026-11-30T23:20:49.548954+00:00",
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
+  },
+  {
+   "provider": "warpbuild",
+   "provider_name": "WarpBuild xfast",
+   "label": "warp-ubuntu-2404-x64-2x-xfast",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.006,
+   "billing": "per minute, rounded up",
+   "pricing_caveat": null,
+   "cpu_models": [
+    "AMD Ryzen 9 9950X 16-Core Processor"
+   ],
+   "vcpus": 4,
+   "memory_gib": 7.8,
+   "disk_gb": 265,
+   "virtualization": "kvm",
+   "location": "Chicago, US",
+   "coordinates": [
+    41.85,
+    -87.65
+   ],
+   "network": "AS398418 WarpBuild",
+   "medians": {
+    "ci_job": 118.92118141899994,
+    "ci_cost": 0.012,
+    "zod_test": 46.79852957899999,
+    "posthog_typecheck": 28.94550129099997,
+    "posthog_lint": 7.702443427000048,
+    "redis_build": 34.363052737000004,
+    "compile_single": 13.087427036999998,
+    "docker_build": 142.107165194,
+    "docker_cached": 48.859977031,
+    "apt_install": 7.663314909,
+    "queue": 9.0,
+    "cache_restore": 6.282391309738159,
+    "cache_save": 5.089071273803711,
+    "cpu_single": 6239.02,
+    "cpu_multi": 12906.95,
+    "memory": 16675.53,
+    "seq_read": 5035.135991,
+    "seq_write": 3016.071388,
+    "rand_read": 77061.595894,
+    "rand_write": 59781.614559,
+    "fsync": 2346.065393,
+    "download": 719.7767005071768
+   },
+   "ranges": {
+    "ci_job": [
+     116.0256538190001,
+     120.22167987700004
+    ],
+    "ci_cost": [
+     0.012,
+     0.018000000000000002
+    ],
+    "zod_test": [
+     45.085218747,
+     47.699937336000005
+    ],
+    "posthog_typecheck": [
+     28.874938908000047,
+     30.824618509000004
+    ],
+    "posthog_lint": [
+     7.444456340000016,
+     7.75479567299999
+    ],
+    "redis_build": [
+     34.25266769200002,
+     35.422354875999986
+    ],
+    "compile_single": [
+     12.808931012999977,
+     14.080807446999984
+    ],
+    "docker_build": [
+     131.46230168399998,
+     152.034720878
+    ],
+    "docker_cached": [
+     39.19302614600001,
+     51.134396376
+    ],
+    "apt_install": [
+     7.114998495999998,
+     8.202871831
+    ],
+    "queue": [
+     8.0,
+     9.0
+    ],
+    "cache_restore": [
+     5.900531768798828,
+     13.961282014846802
+    ],
+    "cache_save": [
+     4.216282606124878,
+     7.61490797996521
+    ],
+    "cpu_single": [
+     5821.29,
+     6260.91
+    ],
+    "cpu_multi": [
+     12466.13,
+     13295.88
+    ],
+    "memory": [
+     13698.03,
+     18593.06
+    ],
+    "seq_read": [
+     3913.957011,
+     5728.133827
+    ],
+    "seq_write": [
+     2960.841424,
+     3892.264342
+    ],
+    "rand_read": [
+     75471.235251,
+     96064.729018
+    ],
+    "rand_write": [
+     57372.841811,
+     73684.554363
+    ],
+    "fsync": [
+     2094.081184,
+     2441.755824
+    ],
+    "download": [
+     710.3693950405509,
+     748.2790659006084
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-12-09T05:34:46.712726+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/48236977916"
   },
   {
    "provider": "warpbuild",

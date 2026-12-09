@@ -1,6 +1,6 @@
 # Runner benchmark report
 
-Benchmark version 6. 141 samples from 16 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
+Benchmark version 6. 144 samples from 17 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
 
 ## Runners
 
@@ -52,6 +52,7 @@ Benchmark version 6. 141 samples from 16 workflow run(s). Benchmark values are m
 | starsling | `starsling-ubuntu-24.04` | AMD EPYC 9655P 96-Core Processor | 5 | 15.1 | 541 | kvm | New York City, US | AS398465 Rackdog, LLC | 3 |
 | tuist | `tuist-linux-large` | AMD Ryzen 9 9950X 16-Core Processor | 5 | 17.6 | 105 | – | Gravelines, FR | AS16276 OVH SAS | 3 |
 | ubicloud | `ubicloud-standard-4` | AMD EPYC 4565P 16-Core Processor<br>AMD Ryzen 9 7950X3D 16-Core Processor | 4 | 15.6 | 155 | kvm | Falkenstein, DE | AS24940 Hetzner Online GmbH | 3 |
+| warpbuild | `warp-ubuntu-2404-x64-2x-xfast` | AMD Ryzen 9 9950X 16-Core Processor | 4 | 7.8 | 265 | kvm | Chicago, US | AS398418 WarpBuild | 3 |
 | warpbuild | `warp-ubuntu-2404-x64-4x` | AMD Ryzen 9 9950X 16-Core Processor | 4 | 15.6 | 265 | kvm | Chicago, US | AS398418 WarpBuild | 3 |
 
 ## Benchmarks
@@ -104,6 +105,7 @@ Benchmark version 6. 141 samples from 16 workflow run(s). Benchmark values are m
 | starsling | `starsling-ubuntu-24.04` | 85.0 (81.0 to 98.5) | $0.0115 ($0.0109 to $0.0132) | 32.4 (31.9 to 33.8) | 23.0 (19.3 to 24.2) | 5.2 (4.9 to 5.6) | 24.1 (23.3 to 36.8) | 14.1 (13.4 to 14.3) | 162 (161 to 164) | – | 7.9 (7.3 to 8.7) | 8.0 (8.0 to 9.0) | 8.5 (6.3 to 10.6) | 3.9 (3.2 to 4.5) | 5,597 (5,591 to 5,599) | 27,778 (27,106 to 27,909) | 68,746 (53,487 to 77,694) | 15,452 (13,438 to 21,617) | 8,784 (8,575 to 12,624) | 209,043 (185,715 to 223,135) | 192,481 (183,953 to 197,771) | 26,759 (22,994 to 31,006) | 605 (275 to 627) |
 | tuist | `tuist-linux-large` | 81.3 (76.5 to 92.5) | $0.0066 ($0.0062 to $0.0074) | 35.4 (31.1 to 39.7) | 18.6 (17.8 to 22.6) | 4.8 (4.7 to 5.3) | 22.9 (22.6 to 24.9) | 11.4 (11.2 to 13.5) | 119 (113 to 131) | 38.7 (32.7 to 40.0) | 3.1 (2.7 to 4.7) | 11.0 (11.0 to 16.0) | 1.8 (1.1 to 2.8) | 2.1 (2.0 to 2.6) | 6,740 (6,713 to 6,756) | 26,528 (26,489 to 26,775) | 17,300 (17,178 to 17,493) | 42,714 (36,714 to 42,882) | 12,872 (11,713 to 16,261) | 515,560 (483,257 to 548,788) | 338,677 (324,743 to 342,319) | 117,657 (92,569 to 122,563) | 112 (111 to 114) |
 | ubicloud | `ubicloud-standard-4` | 129 (117 to 130) | $0.0120 ($0.0080 to $0.0120) | 49.3 (43.1 to 51.4) | 29.3 (26.5 to 36.1) | 8.8 (8.7 to 9.0) | 38.4 (35.6 to 39.3) | 12.6 (11.8 to 15.3) | 136 (132 to 147) | 32.9 (30.8 to 36.6) | 8.6 (8.2 to 10.3) | 17.0 (16.0 to 18.0) | 13.2 (9.5 to 16.3) | 10.8 (8.4 to 12.1) | 5,873 (5,787 to 6,191) | 12,379 (12,255 to 13,203) | 16,833 (16,060 to 17,557) | 2,905 (2,868 to 3,360) | 2,713 (1,300 to 2,883) | 167,842 (155,590 to 176,448) | 152,574 (139,095 to 168,396) | 4,126 (4,003 to 6,025) | 364 (317 to 395) |
+| warpbuild | `warp-ubuntu-2404-x64-2x-xfast` | 119 (116 to 120) | $0.0120 ($0.0120 to $0.0180) | 46.8 (45.1 to 47.7) | 28.9 (28.9 to 30.8) | 7.7 (7.4 to 7.8) | 34.4 (34.3 to 35.4) | 13.1 (12.8 to 14.1) | 142 (131 to 152) | 48.9 (39.2 to 51.1) | 7.7 (7.1 to 8.2) | 9.0 (8.0 to 9.0) | 6.3 (5.9 to 14.0) | 5.1 (4.2 to 7.6) | 6,239 (5,821 to 6,261) | 12,907 (12,466 to 13,296) | 16,676 (13,698 to 18,593) | 5,035 (3,914 to 5,728) | 3,016 (2,961 to 3,892) | 77,062 (75,471 to 96,065) | 59,782 (57,373 to 73,685) | 2,346 (2,094 to 2,442) | 720 (710 to 748) |
 | warpbuild | `warp-ubuntu-2404-x64-4x` | 113 (108 to 124) | $0.0160 ($0.0160 to $0.0240) | 43.4 (43.3 to 50.3) | 28.2 (24.5 to 28.9) | 7.2 (6.8 to 8.1) | 34.3 (33.1 to 36.5) | 12.9 (12.7 to 13.7) | 158 (129 to 169) | 39.0 (38.1 to 55.1) | 6.0 (5.7 to 7.6) | 8.0 (8.0 to 9.0) | 5.0 (4.8 to 5.9) | 4.3 (3.9 to 4.3) | 6,498 (6,270 to 6,740) | 13,163 (13,056 to 14,114) | 19,368 (19,000 to 20,116) | 5,225 (4,801 to 5,239) | 3,644 (3,586 to 3,889) | 438,352 (92,821 to 441,708) | 146,345 (60,581 to 151,270) | 4,435 (2,056 to 4,823) | 460 (140 to 509) |
 
 \* Not plain pay-as-you-go, so the cost above leaves out:
