@@ -143,11 +143,13 @@ def ci_job_seconds(r):
     return None if None in parts else sum(parts)
 
 
-def docker_seconds(r):
+def docker_seconds(key):
     # Earlier results timed a different image, so only builds of Plausible's count.
-    if not (get(r, "benchmarks", "docker", "image") or "").startswith("plausible/analytics@"):
-        return None
-    return get(r, "benchmarks", "docker", "build_seconds")
+    def extract(r):
+        if not (get(r, "benchmarks", "docker", "image") or "").startswith("plausible/analytics@"):
+            return None
+        return get(r, "benchmarks", "docker", key)
+    return extract
 
 
 def cost_per_job(r):
@@ -197,7 +199,8 @@ METRIC_GROUPS = [
         ("posthog_lint", "PostHog lint (s)", lambda r: get(r, "benchmarks", "posthog_lint", "seconds"), False),
         ("redis_build", "Redis build (s)", lambda r: get(r, "benchmarks", "compile_redis", "seconds"), False),
         ("compile_single", "SQLite compile, 1 thread (s)", lambda r: get(r, "benchmarks", "compile_single", "seconds"), False),
-        ("docker_build", "Plausible Docker build (s)", docker_seconds, False),
+        ("docker_build", "Plausible Docker build (s)", docker_seconds("build_seconds"), False),
+        ("docker_cached", "Plausible Docker build, cached (s)", docker_seconds("cached_seconds"), False),
         ("apt_install", "Package install (s)", lambda r: get(r, "benchmarks", "apt_install", "seconds"), False),
     ]),
     ("CI platform", [

@@ -224,39 +224,145 @@ jobs:
           path: ${{ runner.temp }}/result.json
           if-no-files-found: error
 
-  # Plausible Analytics' production image built cold with buildx.
-  docker:
+  # Plausible Analytics' production image, built cold and then rebuilt after a source edit.
+  # The cold and cached Docker builds run in separate jobs, so the cached build starts on a fresh runner
+  # and providers that keep builder state between jobs save it when the first job ends.
+  docker-cold:
     needs: setup
     if: ${{ fromJSON(needs.setup.outputs.docker).include[0] }}
-    name: docker ${{ matrix.label }} (${{ matrix.rep }})
+    name: docker cold ${{ matrix.label }} (${{ matrix.rep }})
     runs-on: ${{ matrix.label }}
     timeout-minutes: 30
+    # Depot authenticates with an OIDC token from GitHub.
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.setup.outputs.docker) }}
+    env:
+      DOCKER_SCOPE: docker-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.slug }}-${{ matrix.rep }}
+      DOCKER_CACHE: ${{ matrix.docker_cache || 'gha' }}
+      DOCKER_CACHE_URL: ${{ matrix.docker_cache_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
-      - uses: docker/setup-buildx-action@v4
-      - name: Build
+      # Each provider's own way of keeping Docker layers between jobs (docker_cache in providers.json);
+      # the rest use the GitHub Actions cache, which most providers serve from their own storage.
+      - name: Set up Docker Buildx
+        if: ${{ !matrix.docker_cache }}
+        uses: docker/setup-buildx-action@v4
+      - name: Expose the Actions cache to Docker
+        if: ${{ !matrix.docker_cache }}
+        uses: crazy-max/ghaction-github-runtime@v4
+      - name: Set up Docker builder (Blacksmith)
+        if: ${{ matrix.docker_cache == 'blacksmith' }}
+        uses: useblacksmith/setup-docker-builder@v2
+        with:
+          cache-key: ${{ env.DOCKER_SCOPE }}
+      - name: Set up Docker builder (FlameWill)
+        if: ${{ matrix.docker_cache == 'flamewill' }}
+        uses: flamewill/setup-docker-builder@v1
+        with:
+          cache-key: ${{ env.DOCKER_SCOPE }}
+      - name: Set up Docker builder (Depot)
+        if: ${{ matrix.docker_cache == 'depot' }}
+        uses: depot/use-action@v1
+        with:
+          project: ${{ matrix.depot_project }}
+      # Namespace runners already point Docker at Namespace's remote builders, and Groundbox keeps the
+      # default builder's layers between jobs, so neither sets up a builder.
+      - name: Cold build
         continue-on-error: true
         env:
           BENCH_SLUG: ${{ matrix.slug }}
           BENCH_REP: ${{ matrix.rep }}
-        run: python bench/docker.py build
+        run: python bench/docker.py cold "$DOCKER_SCOPE"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: docker-cold-${{ matrix.slug }}-${{ matrix.rep }}
+          path: ${{ runner.temp }}/docker-cold.json
+
+  docker-cached:
+    needs: [setup, docker-cold]
+    if: ${{ !cancelled() && fromJSON(needs.setup.outputs.docker).include[0] }}
+    name: docker cached ${{ matrix.label }} (${{ matrix.rep }})
+    runs-on: ${{ matrix.label }}
+    timeout-minutes: 30
+    # Depot authenticates with an OIDC token from GitHub.
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.setup.outputs.docker) }}
+    env:
+      DOCKER_SCOPE: docker-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.slug }}-${{ matrix.rep }}
+      DOCKER_CACHE: ${{ matrix.docker_cache || 'gha' }}
+      DOCKER_CACHE_URL: ${{ matrix.docker_cache_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      # Each provider's own way of keeping Docker layers between jobs (docker_cache in providers.json);
+      # the rest use the GitHub Actions cache, which most providers serve from their own storage.
+      - name: Set up Docker Buildx
+        if: ${{ !matrix.docker_cache }}
+        uses: docker/setup-buildx-action@v4
+      - name: Expose the Actions cache to Docker
+        if: ${{ !matrix.docker_cache }}
+        uses: crazy-max/ghaction-github-runtime@v4
+      - name: Set up Docker builder (Blacksmith)
+        if: ${{ matrix.docker_cache == 'blacksmith' }}
+        uses: useblacksmith/setup-docker-builder@v2
+        with:
+          cache-key: ${{ env.DOCKER_SCOPE }}
+      - name: Set up Docker builder (FlameWill)
+        if: ${{ matrix.docker_cache == 'flamewill' }}
+        uses: flamewill/setup-docker-builder@v1
+        with:
+          cache-key: ${{ env.DOCKER_SCOPE }}
+      - name: Set up Docker builder (Depot)
+        if: ${{ matrix.docker_cache == 'depot' }}
+        uses: depot/use-action@v1
+        with:
+          project: ${{ matrix.depot_project }}
+      # Namespace runners already point Docker at Namespace's remote builders, and Groundbox keeps the
+      # default builder's layers between jobs, so neither sets up a builder.
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: docker-cold-${{ matrix.slug }}-${{ matrix.rep }}
+          path: ${{ runner.temp }}/cold
+      - name: Cached build
+        env:
+          BENCH_SLUG: ${{ matrix.slug }}
+          BENCH_REP: ${{ matrix.rep }}
+        run: python bench/docker.py cached "$DOCKER_SCOPE" "$RUNNER_TEMP/cold/docker-cold.json"
       - uses: actions/upload-artifact@v7
         with:
           name: docker-${{ matrix.slug }}-${{ matrix.rep }}
           path: ${{ runner.temp }}/docker.json
 
   analyze:
-    needs: [setup, bench, bench-buildkite, bench-circleci, docker]
+    needs: [setup, bench, bench-buildkite, bench-circleci, docker-cached]
     if: ${{ !cancelled() && needs.setup.outputs.any == 'true' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
       actions: write
     steps:
+      # Docker layers are shared between jobs by digest, so they can only be removed once every job is done.
+      - name: Delete Docker build caches
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for prefix in buildkit-blob- index-docker-; do
+            gh cache list --repo "$GITHUB_REPOSITORY" --key "$prefix" --limit 1000 --json id --jq '.[].id' |
+              xargs -r -n1 gh cache delete --repo "$GITHUB_REPOSITORY"
+          done
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0

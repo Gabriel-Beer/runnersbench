@@ -41,7 +41,9 @@ def main(only, store, results_dir):
             if not result:
                 continue
             for key in keys:
-                sample["benchmarks"][key] = result["benchmarks"].get(key, {"error": "this run didn't produce it"})
+                # Runners a benchmark doesn't run on (Docker on Macs, Runloft and CircleCI) report nothing for it.
+                if key in result["benchmarks"]:
+                    sample["benchmarks"][key] = result["benchmarks"][key]
             sample.setdefault("updates", []).append({"benchmarks": keys, "github": result["github"],
                                                     "started_at": result["started_at"]})
         merged[slug] = stored
