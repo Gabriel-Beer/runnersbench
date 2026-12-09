@@ -22,6 +22,7 @@ import shutil
 import subprocess
 import sys
 import time
+from urllib.parse import urlparse
 
 TEMP = os.environ.get("RUNNER_TEMP", "/tmp")
 # v3.2.2
@@ -62,6 +63,18 @@ def build(path, *args):
     return time.monotonic() - start, log
 
 
+def cache_hosts():
+    """Where type=gha sends the layers; providers with their own Actions cache point these at it."""
+    urls = [os.environ.get("DOCKER_CACHE_URL"), os.environ.get("ACTIONS_RESULTS_URL"), os.environ.get("ACTIONS_CACHE_URL")]
+    return sorted({urlparse(u).hostname for u in urls if u})
+
+
+def cache_lines(log):
+    """BuildKit's lines about importing or exporting the cache, which say why a rebuild missed it."""
+    return "\n".join(line for line in log.splitlines()
+                     if re.search(r"cache|error|warn|not found|unauthori[sz]ed|forbidden|denied|\b[45]\d\d\b", line, re.I))
+
+
 def write(name, result):
     with open(os.path.join(TEMP, name), "w") as f:
         # The Actions jobs record which run they belong to for merge; Buildkite attaches its results itself.
@@ -72,6 +85,8 @@ def write(name, result):
 
 def cold(scope):
     result = {"image": IMAGE, "cache": os.environ.get("DOCKER_CACHE", "gha")}
+    if GHA:
+        result["cache_hosts"] = cache_hosts()
     try:
         path = fetch(result)
         # --no-cache because some providers' builders keep layers from earlier runs.
@@ -79,7 +94,8 @@ def cold(scope):
         if GHA:
             # Saving to the Actions cache isn't part of the timed build: rerun from the local cache to export it.
             # Concurrent jobs upload the same base image layers; some cache servers reject all but the first.
-            build(path, "--cache-to", f"type=gha,scope={scope},mode=max,ignore-error=true{GHA_URL}")
+            _, log = build(path, "--cache-to", f"type=gha,scope={scope},mode=max,ignore-error=true{GHA_URL}")
+            print(cache_lines(log), file=sys.stderr)
     except Exception as e:
         result["error"] = str(e)
     write("docker-cold.json", result)
@@ -102,6 +118,7 @@ def cached(scope, cold_path):
         if step and f"\n{step.group(1)} CACHED" in log:
             result["cached_seconds"] = seconds
         else:
+            print(cache_lines(log), file=sys.stderr)
             result.setdefault("error", "the cached build didn't reuse the Elixir dependencies layer")
     except Exception as e:
         result.setdefault("error", str(e))
