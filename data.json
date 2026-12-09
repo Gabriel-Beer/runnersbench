@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T05:41:39.666631+00:00",
+ "generated_at": "2026-12-09T05:59:14.217135+00:00",
  "sample_count": 144,
  "benchmark_versions": [
   6
@@ -108,12 +108,6 @@
   {
    "key": "redis_build",
    "label": "Redis build (s)",
-   "higher_is_better": false,
-   "group": "Real-world workloads"
-  },
-  {
-   "key": "compile_single",
-   "label": "SQLite compile, 1 thread (s)",
    "higher_is_better": false,
    "group": "Real-world workloads"
   },
@@ -238,7 +232,6 @@
     "posthog_typecheck": 13.740475965999998,
     "posthog_lint": 3.712229377000007,
     "redis_build": 19.300090597000008,
-    "compile_single": 9.048674003999999,
     "docker_build": 109.880323256,
     "docker_cached": 23.392170429,
     "apt_install": 4.246744836000001,
@@ -279,10 +272,6 @@
     "redis_build": [
      19.15450809500001,
      21.597259589000004
-    ],
-    "compile_single": [
-     9.039235962,
-     9.072363591000002
     ],
     "docker_build": [
      108.87701844399999,
@@ -378,7 +367,6 @@
     "posthog_typecheck": 75.64969879499999,
     "posthog_lint": 11.814049090999998,
     "redis_build": 54.41263543000002,
-    "compile_single": 25.026119131,
     "docker_build": 291.763787121,
     "docker_cached": 53.039675844,
     "apt_install": 13.003575681999997,
@@ -419,10 +407,6 @@
     "redis_build": [
      54.082459271999994,
      55.45144358799999
-    ],
-    "compile_single": [
-     24.900472423999997,
-     32.59939155
     ],
     "docker_build": [
      284.421479692,
@@ -518,7 +502,6 @@
     "posthog_typecheck": 27.568265443999998,
     "posthog_lint": 7.540367766000003,
     "redis_build": 38.540680218000006,
-    "compile_single": 19.466088004,
     "docker_build": 159.721440846,
     "docker_cached": 34.892134105,
     "apt_install": 4.304285142000001,
@@ -559,10 +542,6 @@
     "redis_build": [
      37.696780751000006,
      39.29139719300002
-    ],
-    "compile_single": [
-     19.373058852,
-     19.765738122
     ],
     "docker_build": [
      159.618430652,
@@ -659,7 +638,6 @@
     "posthog_typecheck": 33.495711369999995,
     "posthog_lint": 7.842865392000007,
     "redis_build": 40.335244429,
-    "compile_single": 20.042579014999994,
     "docker_build": 170.801542459,
     "docker_cached": 30.914787587,
     "apt_install": 14.29416642999999,
@@ -700,10 +678,6 @@
     "redis_build": [
      39.806556876,
      53.50397447999998
-    ],
-    "compile_single": [
-     19.923558105999994,
-     20.90573038899999
     ],
     "docker_build": [
      161.850799661,
@@ -799,7 +773,6 @@
     "posthog_typecheck": 37.65789179699999,
     "posthog_lint": 9.184956738999993,
     "redis_build": 45.569639877999975,
-    "compile_single": 22.456824362,
     "docker_build": 208.697543344,
     "docker_cached": 189.47366109,
     "apt_install": 13.74799922699998,
@@ -840,10 +813,6 @@
     "redis_build": [
      44.40315490499995,
      49.548677620999996
-    ],
-    "compile_single": [
-     22.189694878999944,
-     22.79486116699998
     ],
     "docker_build": [
      198.192004762,
@@ -939,7 +908,6 @@
     "posthog_typecheck": 30.05028747900002,
     "posthog_lint": 7.54582690299992,
     "redis_build": 37.740477782,
-    "compile_single": 19.773190649000014,
     "docker_build": 169.023721536,
     "docker_cached": 171.205477133,
     "apt_install": 18.182685290000002,
@@ -980,10 +948,6 @@
     "redis_build": [
      37.46563628499999,
      38.746098168
-    ],
-    "compile_single": [
-     19.578893453999996,
-     20.414399084999985
     ],
     "docker_build": [
      167.93402380999999,
@@ -1079,7 +1043,6 @@
     "posthog_typecheck": 58.48574191000001,
     "posthog_lint": 14.854457411999995,
     "redis_build": 74.88012124900001,
-    "compile_single": 33.883666952000006,
     "docker_build": 400.34966781500003,
     "docker_cached": 72.147038721,
     "apt_install": 22.241885841000006,
@@ -1120,10 +1083,6 @@
     "redis_build": [
      69.04479143500001,
      75.62015964899999
-    ],
-    "compile_single": [
-     33.527065403,
-     35.543425681
     ],
     "docker_build": [
      348.86818460899997,
@@ -1219,7 +1178,6 @@
     "posthog_typecheck": 28.414178047999997,
     "posthog_lint": 7.387820889999944,
     "redis_build": 44.643214838000034,
-    "compile_single": 20.328943261000006,
     "docker_build": 160.174427696,
     "docker_cached": 40.218498886999996,
     "apt_install": 26.483270701000002,
@@ -1260,10 +1218,6 @@
     "redis_build": [
      42.27682109700001,
      45.31908778099998
-    ],
-    "compile_single": [
-     20.274120100000005,
-     21.60310531799999
     ],
     "docker_build": [
      157.90972009700002,
@@ -1359,7 +1313,6 @@
     "posthog_typecheck": null,
     "posthog_lint": 2.6929437079999943,
     "redis_build": 13.321023083,
-    "compile_single": 5.747636833000001,
     "docker_build": null,
     "docker_cached": null,
     "apt_install": 4.097455500000002,
@@ -1397,10 +1350,6 @@
     "redis_build": [
      13.085160250000001,
      13.58806979100001
-    ],
-    "compile_single": [
-     5.5481468750000005,
-     5.767300041999995
     ],
     "docker_build": null,
     "docker_cached": null,
@@ -1481,7 +1430,6 @@
     "posthog_typecheck": null,
     "posthog_lint": 3.041986874999999,
     "redis_build": 15.556742583000016,
-    "compile_single": 6.023146000000004,
     "docker_build": null,
     "docker_cached": null,
     "apt_install": 11.139295957999998,
@@ -1519,10 +1467,6 @@
     "redis_build": [
      13.319410291999986,
      16.096391834000002
-    ],
-    "compile_single": [
-     5.595818207999997,
-     6.121569999999998
     ],
     "docker_build": null,
     "docker_cached": null,
@@ -1603,7 +1547,6 @@
     "posthog_typecheck": null,
     "posthog_lint": 3.4544525419999914,
     "redis_build": 16.016445417,
-    "compile_single": 7.583811709000003,
     "docker_build": null,
     "docker_cached": null,
     "apt_install": 2.604704583,
@@ -1641,10 +1584,6 @@
     "redis_build": [
      14.033033208999996,
      17.942879040999998
-    ],
-    "compile_single": [
-     7.0364506250000005,
-     19.896117750000002
     ],
     "docker_build": null,
     "docker_cached": null,
@@ -1725,7 +1664,6 @@
     "posthog_typecheck": null,
     "posthog_lint": 3.823786083999998,
     "redis_build": 14.942517916000014,
-    "compile_single": 6.268164500000239,
     "docker_build": null,
     "docker_cached": null,
     "apt_install": 4.8256165000000095,
@@ -1763,10 +1701,6 @@
     "redis_build": [
      14.835783375000005,
      14.964601041999998
-    ],
-    "compile_single": [
-     6.1949273330000025,
-     6.2694866249998995
     ],
     "docker_build": null,
     "docker_cached": null,
@@ -1847,7 +1781,6 @@
     "posthog_typecheck": null,
     "posthog_lint": 20.62017054100002,
     "redis_build": 46.176551666999956,
-    "compile_single": 15.296616624999999,
     "docker_build": null,
     "docker_cached": null,
     "apt_install": 12.435213832999978,
@@ -1885,10 +1818,6 @@
     "redis_build": [
      44.185923625000015,
      67.66389837500003
-    ],
-    "compile_single": [
-     15.167161790999998,
-     15.900387209000016
     ],
     "docker_build": null,
     "docker_cached": null,
@@ -1969,7 +1898,6 @@
     "posthog_typecheck": null,
     "posthog_lint": 2.6599196250000148,
     "redis_build": 12.277495958000003,
-    "compile_single": 5.082722624999995,
     "docker_build": null,
     "docker_cached": null,
     "apt_install": 5.525509750000005,
@@ -2007,10 +1935,6 @@
     "redis_build": [
      12.170170624999997,
      12.668864374999998
-    ],
-    "compile_single": [
-     5.043296458,
-     5.137550750000003
     ],
     "docker_build": null,
     "docker_cached": null,
@@ -2088,7 +2012,6 @@
     "posthog_typecheck": null,
     "posthog_lint": 6.485254832999999,
     "redis_build": 19.49455879200002,
-    "compile_single": 7.520296166999998,
     "docker_build": null,
     "docker_cached": null,
     "apt_install": 4.883095583999989,
@@ -2126,10 +2049,6 @@
     "redis_build": [
      18.27417641699998,
      19.66356108299999
-    ],
-    "compile_single": [
-     6.874138915999993,
-     7.530501624999999
     ],
     "docker_build": null,
     "docker_cached": null,
@@ -2210,7 +2129,6 @@
     "posthog_typecheck": null,
     "posthog_lint": 2.6289585420008734,
     "redis_build": 13.194172582999954,
-    "compile_single": 5.755980000000136,
     "docker_build": null,
     "docker_cached": null,
     "apt_install": 4.079976875000057,
@@ -2248,10 +2166,6 @@
     "redis_build": [
      13.063327040999866,
      13.271936334000003
-    ],
-    "compile_single": [
-     5.7124941669999885,
-     7.5723552919999975
     ],
     "docker_build": null,
     "docker_cached": null,
@@ -2332,7 +2246,6 @@
     "posthog_typecheck": null,
     "posthog_lint": 3.779437417000281,
     "redis_build": 14.32371670800012,
-    "compile_single": 6.011214707999898,
     "docker_build": null,
     "docker_cached": null,
     "apt_install": 4.108759250000276,
@@ -2370,10 +2283,6 @@
     "redis_build": [
      13.775573916999747,
      15.655789499999628
-    ],
-    "compile_single": [
-     5.580672542000229,
-     6.271953040999961
     ],
     "docker_build": null,
     "docker_cached": null,
@@ -2454,7 +2363,6 @@
     "posthog_typecheck": 23.583085632,
     "posthog_lint": 6.1063059689999974,
     "redis_build": 26.290796393000022,
-    "compile_single": 13.497522413000002,
     "docker_build": 140.565014758,
     "docker_cached": 149.8484713365,
     "apt_install": 4.505802961999997,
@@ -2495,10 +2403,6 @@
     "redis_build": [
      26.19508663900001,
      26.659547000999993
-    ],
-    "compile_single": [
-     13.466601507,
-     14.504320633000003
     ],
     "docker_build": [
      138.709674793,
@@ -2594,7 +2498,6 @@
     "posthog_typecheck": 15.577385592999995,
     "posthog_lint": 4.885102754000005,
     "redis_build": 22.612103135000012,
-    "compile_single": 11.238639991000001,
     "docker_build": 105.424461295,
     "docker_cached": 22.327138068999997,
     "apt_install": 3.1210696350000013,
@@ -2635,10 +2538,6 @@
     "redis_build": [
      22.518025723000022,
      22.77409590100001
-    ],
-    "compile_single": [
-     11.119114656999999,
-     11.246927123999999
     ],
     "docker_build": [
      105.29614851400001,
@@ -2734,7 +2633,6 @@
     "posthog_typecheck": 16.921162769999995,
     "posthog_lint": 4.911673609000019,
     "redis_build": 22.695173444000005,
-    "compile_single": 11.75700357400001,
     "docker_build": 107.33475553000001,
     "docker_cached": 22.457854799,
     "apt_install": 3.478242881,
@@ -2775,10 +2673,6 @@
     "redis_build": [
      22.639514327,
      23.284489903999997
-    ],
-    "compile_single": [
-     11.154138555000003,
-     11.982563502000005
     ],
     "docker_build": [
      106.944039485,
@@ -2874,7 +2768,6 @@
     "posthog_typecheck": 24.47302374000003,
     "posthog_lint": 5.862524351000047,
     "redis_build": 36.188146665999994,
-    "compile_single": 12.965235941000003,
     "docker_build": 117.62859214899999,
     "docker_cached": 123.62538115999999,
     "apt_install": 7.1711349259999935,
@@ -2915,10 +2808,6 @@
     "redis_build": [
      32.10438296999999,
      39.04574583300001
-    ],
-    "compile_single": [
-     11.560236484,
-     14.396596707000015
     ],
     "docker_build": [
      112.527590788,
@@ -3014,7 +2903,6 @@
     "posthog_typecheck": 30.81172451599999,
     "posthog_lint": 8.372876597999998,
     "redis_build": 46.589220246,
-    "compile_single": 15.197600376,
     "docker_build": 141.12718003,
     "docker_cached": null,
     "apt_install": 14.260051034,
@@ -3055,10 +2943,6 @@
     "redis_build": [
      40.566216771,
      50.471604514000006
-    ],
-    "compile_single": [
-     14.986328993,
-     17.535194510000004
     ],
     "docker_build": [
      138.52603119399998,
@@ -3151,7 +3035,6 @@
     "posthog_typecheck": 33.73233622200001,
     "posthog_lint": 6.7963201359999985,
     "redis_build": 36.635340420999995,
-    "compile_single": 11.114276191999998,
     "docker_build": 144.308737112,
     "docker_cached": 25.463095346000003,
     "apt_install": 11.815661546999998,
@@ -3192,10 +3075,6 @@
     "redis_build": [
      31.99657226300002,
      42.554421717
-    ],
-    "compile_single": [
-     11.061738695999999,
-     11.810753591999998
     ],
     "docker_build": [
      134.130046717,
@@ -3291,7 +3170,6 @@
     "posthog_typecheck": 65.13818620499978,
     "posthog_lint": 6.29306145999999,
     "redis_build": 52.631578735000005,
-    "compile_single": 12.52936501299996,
     "docker_build": 145.204427248,
     "docker_cached": 34.109615469999994,
     "apt_install": 18.419214484999884,
@@ -3332,10 +3210,6 @@
     "redis_build": [
      51.22194772000012,
      54.08199622600023
-    ],
-    "compile_single": [
-     12.484054259000004,
-     12.682327158000135
     ],
     "docker_build": [
      141.07929318499998,
@@ -3431,7 +3305,6 @@
     "posthog_typecheck": 18.076854736,
     "posthog_lint": 5.416877582,
     "redis_build": 23.446928971000006,
-    "compile_single": 11.727475329,
     "docker_build": null,
     "docker_cached": null,
     "apt_install": 4.33529283,
@@ -3472,10 +3345,6 @@
     "redis_build": [
      21.891921868999987,
      23.45685131799999
-    ],
-    "compile_single": [
-     11.383345724,
-     11.754846310000001
     ],
     "docker_build": null,
     "docker_cached": null,
@@ -3565,7 +3434,6 @@
     "posthog_typecheck": 16.715731839,
     "posthog_lint": 5.156602499999991,
     "redis_build": 23.03264932900001,
-    "compile_single": 11.582736060000002,
     "docker_build": 190.407394739,
     "docker_cached": 40.225144490999995,
     "apt_install": 1.9672923720000028,
@@ -3606,10 +3474,6 @@
     "redis_build": [
      22.983006809000017,
      23.55895263000002
-    ],
-    "compile_single": [
-     11.454691634,
-     11.630639588999998
     ],
     "docker_build": [
      164.194960878,
@@ -3705,7 +3569,6 @@
     "posthog_typecheck": 19.313986029999995,
     "posthog_lint": 5.135524067000034,
     "redis_build": 23.691553814000002,
-    "compile_single": 11.529688332000006,
     "docker_build": 131.273339046,
     "docker_cached": 28.386578789999998,
     "apt_install": 3.016503999000001,
@@ -3746,10 +3609,6 @@
     "redis_build": [
      23.648391995999987,
      24.685569207000015
-    ],
-    "compile_single": [
-     11.431889898999998,
-     11.823128478000001
     ],
     "docker_build": [
      123.89446128099999,
@@ -3845,7 +3704,6 @@
     "posthog_typecheck": 47.89745262299999,
     "posthog_lint": 14.556667472000015,
     "redis_build": 63.42407805100001,
-    "compile_single": 22.946849427999993,
     "docker_build": null,
     "docker_cached": null,
     "apt_install": 15.58377264,
@@ -3886,10 +3744,6 @@
     "redis_build": [
      62.80077054200001,
      65.730226687
-    ],
-    "compile_single": [
-     22.068448680000003,
-     23.153100164999998
     ],
     "docker_build": null,
     "docker_cached": null,
@@ -3979,7 +3833,6 @@
     "posthog_typecheck": 24.156682404999998,
     "posthog_lint": 7.263396080000007,
     "redis_build": 29.557981855999998,
-    "compile_single": 13.872841697,
     "docker_build": 125.32833201799998,
     "docker_cached": 33.019325504,
     "apt_install": 3.2022081359999994,
@@ -4020,10 +3873,6 @@
     "redis_build": [
      25.927788625000005,
      30.663397400999997
-    ],
-    "compile_single": [
-     13.067235878,
-     13.875936688
     ],
     "docker_build": [
      123.83557367499999,
@@ -4120,7 +3969,6 @@
     "posthog_typecheck": 40.416958265000005,
     "posthog_lint": 11.459319927999992,
     "redis_build": 60.42084503399997,
-    "compile_single": 24.616884517000003,
     "docker_build": 184.77051963899999,
     "docker_cached": 196.425020287,
     "apt_install": 27.958745741,
@@ -4161,10 +4009,6 @@
     "redis_build": [
      59.32122426000001,
      64.79059735899997
-    ],
-    "compile_single": [
-     19.185552600999998,
-     25.278790576
     ],
     "docker_build": [
      174.966230377,
@@ -4260,7 +4104,6 @@
     "posthog_typecheck": 44.93815637899999,
     "posthog_lint": 10.921287438,
     "redis_build": 29.03891385700001,
-    "compile_single": 14.599866819999999,
     "docker_build": 130.690907728,
     "docker_cached": null,
     "apt_install": 4.133828278999999,
@@ -4301,10 +4144,6 @@
     "redis_build": [
      27.909707867999998,
      30.438960242000007
-    ],
-    "compile_single": [
-     14.515830466000002,
-     14.813251705000003
     ],
     "docker_build": [
      120.97745961100001,
@@ -4397,7 +4236,6 @@
     "posthog_typecheck": 31.33435018000091,
     "posthog_lint": 8.386850972998218,
     "redis_build": 34.06421449099798,
-    "compile_single": 17.701898811999854,
     "docker_build": 184.47134109099989,
     "docker_cached": 188.06407460600008,
     "apt_install": 5.930159343999549,
@@ -4438,10 +4276,6 @@
     "redis_build": [
      33.846994862997235,
      35.02768380500129
-    ],
-    "compile_single": [
-     17.44496402099685,
-     17.907638890999806
     ],
     "docker_build": [
      184.19930494300024,
@@ -4537,7 +4371,6 @@
     "posthog_typecheck": 43.332814611,
     "posthog_lint": 9.878843048000007,
     "redis_build": 32.44050090799999,
-    "compile_single": 17.034995877,
     "docker_build": 201.02463667499998,
     "docker_cached": 43.49857374599999,
     "apt_install": 12.308765756,
@@ -4578,10 +4411,6 @@
     "redis_build": [
      29.88468127599998,
      32.80877968499999
-    ],
-    "compile_single": [
-     16.573022791999996,
-     17.45910969
     ],
     "docker_build": [
      195.930109835,
@@ -4677,7 +4506,6 @@
     "posthog_typecheck": 31.368290109000004,
     "posthog_lint": 7.873837335000005,
     "redis_build": 34.198837150999964,
-    "compile_single": 17.482406069,
     "docker_build": 177.107450052,
     "docker_cached": 50.836208096,
     "apt_install": 8.030620393999996,
@@ -4718,10 +4546,6 @@
     "redis_build": [
      33.384208172,
      37.225338486
-    ],
-    "compile_single": [
-     14.074869985,
-     17.946003895
     ],
     "docker_build": [
      158.425193838,
@@ -4817,7 +4641,6 @@
     "posthog_typecheck": 25.308867495999976,
     "posthog_lint": 5.896101821000002,
     "redis_build": 31.988926495000015,
-    "compile_single": 15.189312933,
     "docker_build": 154.78142250399998,
     "docker_cached": 49.111270642,
     "apt_install": 11.863978499000002,
@@ -4858,10 +4681,6 @@
     "redis_build": [
      24.924526344000014,
      32.89167465400001
-    ],
-    "compile_single": [
-     14.162753373000001,
-     15.887746927000002
     ],
     "docker_build": [
      151.295500888,
@@ -4957,7 +4776,6 @@
     "posthog_typecheck": 19.07062729300003,
     "posthog_lint": 5.162531323000053,
     "redis_build": 23.72294350200002,
-    "compile_single": 11.444607939999997,
     "docker_build": 140.54834998,
     "docker_cached": 44.905358632,
     "apt_install": 11.725222708999997,
@@ -4998,10 +4816,6 @@
     "redis_build": [
      23.42614647900001,
      23.900454689000014
-    ],
-    "compile_single": [
-     11.389298131000004,
-     11.551464313999986
     ],
     "docker_build": [
      134.987220263,
@@ -5097,7 +4911,6 @@
     "posthog_typecheck": 49.384968499,
     "posthog_lint": 13.57024399800001,
     "redis_build": 81.88652185299998,
-    "compile_single": 24.989103642999993,
     "docker_build": 252.733127365,
     "docker_cached": 63.038324523,
     "apt_install": 36.110797254,
@@ -5138,10 +4951,6 @@
     "redis_build": [
      79.6886677019993,
      83.31211543499998
-    ],
-    "compile_single": [
-     22.254171277000005,
-     25.50818399200034
     ],
     "docker_build": [
      241.24779264299968,
@@ -5237,7 +5046,6 @@
     "posthog_typecheck": 20.521340959,
     "posthog_lint": 5.026444361999999,
     "redis_build": 23.24310610500001,
-    "compile_single": 11.356382972999999,
     "docker_build": 111.09974840299999,
     "docker_cached": 22.024654030000004,
     "apt_install": 2.5788038170000007,
@@ -5278,10 +5086,6 @@
     "redis_build": [
      23.212908073000023,
      23.33259889499999
-    ],
-    "compile_single": [
-     11.324163442,
-     11.768345361000002
     ],
     "docker_build": [
      111.066270416,
@@ -5377,7 +5181,6 @@
     "posthog_typecheck": 29.767368122000107,
     "posthog_lint": 8.661769670000467,
     "redis_build": 40.75421063499999,
-    "compile_single": 15.147581140000057,
     "docker_build": 146.17303667499993,
     "docker_cached": null,
     "apt_install": 9.495785221000006,
@@ -5418,10 +5221,6 @@
     "redis_build": [
      40.40249842899999,
      41.034606822
-    ],
-    "compile_single": [
-     14.760514117999946,
-     15.769205138000189
     ],
     "docker_build": [
      145.240619057,
@@ -5514,7 +5313,6 @@
     "posthog_typecheck": 18.994240037000004,
     "posthog_lint": 5.081689404999999,
     "redis_build": 24.809293052000015,
-    "compile_single": 11.856425498,
     "docker_build": 192.347352092,
     "docker_cached": null,
     "apt_install": 3.6011322089999993,
@@ -5555,10 +5353,6 @@
     "redis_build": [
      24.753155971000012,
      25.598264365999995
-    ],
-    "compile_single": [
-     11.517890622,
-     11.933674786000001
     ],
     "docker_build": [
      145.558781972,
@@ -5651,7 +5445,6 @@
     "posthog_typecheck": 40.562147114000005,
     "posthog_lint": 7.004612107999996,
     "redis_build": 47.62163754100001,
-    "compile_single": 13.300586552999999,
     "docker_build": 157.32296964800003,
     "docker_cached": 314.103210021,
     "apt_install": 7.175257212999995,
@@ -5692,10 +5485,6 @@
     "redis_build": [
      31.37567490700002,
      47.82258470299999
-    ],
-    "compile_single": [
-     13.196122809999999,
-     22.603901040000004
     ],
     "docker_build": [
      156.519281472,
@@ -5791,7 +5580,6 @@
     "posthog_typecheck": 25.167809415999997,
     "posthog_lint": 5.476753244999998,
     "redis_build": 27.30212653800001,
-    "compile_single": 31.167645853000003,
     "docker_build": 295.36992264400004,
     "docker_cached": 89.683640499,
     "apt_install": 18.990486265,
@@ -5829,10 +5617,6 @@
     "redis_build": [
      27.13481748199996,
      27.394504387000012
-    ],
-    "compile_single": [
-     30.257637654,
-     31.920232264000006
     ],
     "docker_build": [
      193.783395507,
@@ -5928,7 +5712,6 @@
     "posthog_typecheck": 64.15131594900004,
     "posthog_lint": 14.238498877020902,
     "redis_build": 59.849777206996805,
-    "compile_single": 20.950246488006087,
     "docker_build": null,
     "docker_cached": null,
     "apt_install": 8.211709976996644,
@@ -5969,10 +5752,6 @@
     "redis_build": [
      41.899194829995395,
      60.220532671010005
-    ],
-    "compile_single": [
-     20.292779331008205,
-     30.337996608985122
     ],
     "docker_build": null,
     "docker_cached": null,
@@ -6062,7 +5841,6 @@
     "posthog_typecheck": 22.968712773,
     "posthog_lint": 5.241630249,
     "redis_build": 24.091006789000005,
-    "compile_single": 14.050757892000004,
     "docker_build": 162.127383108,
     "docker_cached": null,
     "apt_install": 7.916474315000002,
@@ -6103,10 +5881,6 @@
     "redis_build": [
      23.32486548700001,
      36.76803081899999
-    ],
-    "compile_single": [
-     13.392112118,
-     14.345252561999999
     ],
     "docker_build": [
      161.09381109499998,
@@ -6199,7 +5973,6 @@
     "posthog_typecheck": 18.58236592500009,
     "posthog_lint": 4.753186502000062,
     "redis_build": 22.883395148000005,
-    "compile_single": 11.419545720999992,
     "docker_build": 118.71713977699994,
     "docker_cached": 38.715930189000005,
     "apt_install": 3.053082132,
@@ -6240,10 +6013,6 @@
     "redis_build": [
      22.616354351999973,
      24.907361874000003
-    ],
-    "compile_single": [
-     11.24619161999999,
-     13.472248440999977
     ],
     "docker_build": [
      113.08660553699997,
@@ -6340,7 +6109,6 @@
     "posthog_typecheck": 29.330211202999998,
     "posthog_lint": 8.790417663999989,
     "redis_build": 38.427464931,
-    "compile_single": 12.647094682999999,
     "docker_build": 136.38803474899998,
     "docker_cached": 32.914509986,
     "apt_install": 8.583626322999997,
@@ -6381,10 +6149,6 @@
     "redis_build": [
      35.55083036099998,
      39.323134848000024
-    ],
-    "compile_single": [
-     11.836615548000001,
-     15.279070278999999
     ],
     "docker_build": [
      132.02100633100002,
@@ -6480,7 +6244,6 @@
     "posthog_typecheck": 28.94550129099997,
     "posthog_lint": 7.702443427000048,
     "redis_build": 34.363052737000004,
-    "compile_single": 13.087427036999998,
     "docker_build": 142.107165194,
     "docker_cached": 48.859977031,
     "apt_install": 7.663314909,
@@ -6521,10 +6284,6 @@
     "redis_build": [
      34.25266769200002,
      35.422354875999986
-    ],
-    "compile_single": [
-     12.808931012999977,
-     14.080807446999984
     ],
     "docker_build": [
      131.46230168399998,
@@ -6620,7 +6379,6 @@
     "posthog_typecheck": 28.20294865400001,
     "posthog_lint": 7.200540418000003,
     "redis_build": 34.25045435000001,
-    "compile_single": 12.882388134999985,
     "docker_build": 158.035558526,
     "docker_cached": 39.001347472999996,
     "apt_install": 5.950857701,
@@ -6661,10 +6419,6 @@
     "redis_build": [
      33.10646000199998,
      36.485726457
-    ],
-    "compile_single": [
-     12.659751196000002,
-     13.686733430999993
     ],
     "docker_build": [
      128.698425403,
