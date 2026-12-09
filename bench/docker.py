@@ -75,6 +75,17 @@ def cache_lines(log):
                      if re.search(r"cache|error|warn|not found|unauthori[sz]ed|forbidden|denied|\b[45]\d\d\b", line, re.I))
 
 
+def export_error(log):
+    """With ignore-error=true a failed cache export doesn't fail the build, so find BuildKit's error in its log."""
+    lines = log.splitlines()
+    for i, line in enumerate(lines):
+        found = re.match(r"#\d+ ERROR: (.*)", line)
+        if found:
+            detail = [found.group(1)] + [l.strip() for l in lines[i + 1:i + 2] if l.startswith("RESPONSE")]
+            return re.sub(r"/[0-9a-f-]{36}", "/…", " ".join(detail))
+    return None
+
+
 def write(name, result):
     with open(os.path.join(TEMP, name), "w") as f:
         # The Actions jobs record which run they belong to for merge; Buildkite attaches its results itself.
@@ -96,6 +107,8 @@ def cold(scope):
             # Concurrent jobs upload the same base image layers; some cache servers reject all but the first.
             _, log = build(path, "--cache-to", f"type=gha,scope={scope},mode=max,ignore-error=true{GHA_URL}")
             print(cache_lines(log), file=sys.stderr)
+            if error := export_error(log):
+                result["cache_export_error"] = error
     except Exception as e:
         result["error"] = str(e)
     write("docker-cold.json", result)
@@ -119,6 +132,8 @@ def cached(scope, cold_path):
             result["cached_seconds"] = seconds
         else:
             print(cache_lines(log), file=sys.stderr)
+            if "cache_export_error" in result:
+                result.setdefault("error", f"the cold build couldn't save its layers to the cache: {result['cache_export_error']}")
             result.setdefault("error", "the cached build didn't reuse the Elixir dependencies layer")
     except Exception as e:
         result.setdefault("error", str(e))
