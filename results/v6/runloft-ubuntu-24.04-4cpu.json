@@ -323,9 +323,6 @@
           "ttfb_seconds": 0.450528
         },
         "wall_seconds": 31.617108047998045
-      },
-      "docker": {
-        "error": "this run didn't produce it"
       }
     },
     "cpu_accounting": {
@@ -738,9 +735,6 @@
           "ttfb_seconds": 0.224078
         },
         "wall_seconds": 20.858042426989414
-      },
-      "docker": {
-        "error": "this run didn't produce it"
       }
     },
     "cpu_accounting": {
@@ -1153,9 +1147,6 @@
           "ttfb_seconds": 0.150959
         },
         "wall_seconds": 21.347076478006784
-      },
-      "docker": {
-        "error": "this run didn't produce it"
       }
     },
     "cpu_accounting": {

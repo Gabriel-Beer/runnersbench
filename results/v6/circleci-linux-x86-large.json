@@ -307,9 +307,6 @@
           "ttfb_seconds": 0.069738
         },
         "wall_seconds": 23.19842017100001
-      },
-      "docker": {
-        "error": "this run didn't produce it"
       }
     },
     "only": null,
@@ -663,9 +660,6 @@
           "ttfb_seconds": 0.134769
         },
         "wall_seconds": 22.39242238
-      },
-      "docker": {
-        "error": "this run didn't produce it"
       }
     },
     "only": null,
@@ -1019,9 +1013,6 @@
           "ttfb_seconds": 0.134802
         },
         "wall_seconds": 23.473467583
-      },
-      "docker": {
-        "error": "this run didn't produce it"
       }
     },
     "only": null,
