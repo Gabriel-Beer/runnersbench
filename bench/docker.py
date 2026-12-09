@@ -41,7 +41,8 @@ def run(*cmd, cwd=None):
     if proc.returncode:
         # The stored error keeps only the end, so the job log gets enough to see the cause.
         print("\n".join(proc.stderr.splitlines()[-300:]), file=sys.stderr)
-        raise RuntimeError(f"{' '.join(cmd[:3])} exited {proc.returncode}: {proc.stderr[-600:]}")
+        errors = re.findall(r"^(?:#\d+ )?ERROR: (.*)$", proc.stderr, re.M)
+        raise RuntimeError(f"{' '.join(cmd[:3])} exited {proc.returncode}: {errors[-1] if errors else proc.stderr[-600:]}")
     return proc.stderr
 
 
@@ -105,10 +106,14 @@ def cold(scope):
         if GHA:
             # Saving to the Actions cache isn't part of the timed build: rerun from the local cache to export it.
             # Concurrent jobs upload the same base image layers; some cache servers reject all but the first.
-            _, log = build(path, "--cache-to", f"type=gha,scope={scope},mode=max,ignore-error=true{GHA_URL}")
-            print(cache_lines(log), file=sys.stderr)
-            if error := export_error(log):
-                result["cache_export_error"] = error
+            try:
+                _, log = build(path, "--cache-to", f"type=gha,scope={scope},mode=max,ignore-error=true{GHA_URL}")
+            except RuntimeError as e:
+                result["cache_export_error"] = str(e)
+            else:
+                print(cache_lines(log), file=sys.stderr)
+                if error := export_error(log):
+                    result["cache_export_error"] = error
     except Exception as e:
         result["error"] = str(e)
     write("docker-cold.json", result)
