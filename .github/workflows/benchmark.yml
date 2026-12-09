@@ -26,10 +26,6 @@ on:
           download, compile_redis, posthog_lint, posthog_typecheck, zod_test, cache, docker. Leave blank to run everything.
         required: false
         default: ""
-  schedule:
-    - cron: "17 6 * * 1"
-    # Re-runs Celesto and Checklane every day; the setup step below picks it out by this exact cron string.
-    - cron: "41 5 * * *"
 
 permissions:
   contents: read
