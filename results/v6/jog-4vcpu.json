@@ -305,8 +305,10 @@
       },
       "docker": {
         "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
-        "fetch_seconds": 0.43770359300000194,
-        "build_seconds": 175.99577629
+        "cache": "gha",
+        "fetch_seconds": 0.4708064159999985,
+        "build_seconds": 154.78142250399998,
+        "cached_seconds": 58.888917078000006
       },
       "compile_single": {
         "source": "sqlite-amalgamation-3500400.zip",
@@ -358,6 +360,18 @@
           "sha": "79bae20de058a000a4bf09299033822465879b11"
         },
         "started_at": "2026-12-08T22:50:52.587568+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48214830554",
+          "run_attempt": "1",
+          "sha": "dfeb0bf4f29567a725dbd95980b6b6293a9f9014"
+        },
+        "started_at": "2026-12-09T02:53:38.385344+00:00"
       }
     ]
   },
@@ -668,8 +682,10 @@
       },
       "docker": {
         "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
-        "fetch_seconds": 0.584326763,
-        "build_seconds": 167.21928573999998
+        "cache": "gha",
+        "fetch_seconds": 0.3972822899999997,
+        "build_seconds": 197.397554742,
+        "cached_seconds": 43.980547576
       },
       "compile_single": {
         "source": "sqlite-amalgamation-3500400.zip",
@@ -721,6 +737,18 @@
           "sha": "79bae20de058a000a4bf09299033822465879b11"
         },
         "started_at": "2026-12-08T22:50:49.757236+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48214830554",
+          "run_attempt": "1",
+          "sha": "dfeb0bf4f29567a725dbd95980b6b6293a9f9014"
+        },
+        "started_at": "2026-12-09T02:53:38.306119+00:00"
       }
     ]
   },
@@ -1031,8 +1059,10 @@
       },
       "docker": {
         "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
-        "fetch_seconds": 0.46686452799999856,
-        "build_seconds": 185.41916625800002
+        "cache": "gha",
+        "fetch_seconds": 0.5642454889999975,
+        "build_seconds": 151.295500888,
+        "cached_seconds": 49.111270642
       },
       "compile_single": {
         "source": "sqlite-amalgamation-3500400.zip",
@@ -1084,6 +1114,18 @@
           "sha": "79bae20de058a000a4bf09299033822465879b11"
         },
         "started_at": "2026-12-08T22:50:43.888459+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48214830554",
+          "run_attempt": "1",
+          "sha": "dfeb0bf4f29567a725dbd95980b6b6293a9f9014"
+        },
+        "started_at": "2026-12-09T02:53:41.748853+00:00"
       }
     ]
   }

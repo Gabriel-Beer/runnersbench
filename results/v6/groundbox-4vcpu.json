@@ -271,8 +271,10 @@
       },
       "docker": {
         "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
-        "fetch_seconds": 0.7259225960000002,
-        "build_seconds": 163.111633212
+        "cache": "groundbox",
+        "fetch_seconds": 0.6268259050000005,
+        "build_seconds": 130.690907728,
+        "error": "the cached build didn't reuse the Elixir dependencies layer"
       },
       "posthog_lint": {
         "seconds": 11.259485361999992,
@@ -399,6 +401,18 @@
           "sha": "79bae20de058a000a4bf09299033822465879b11"
         },
         "started_at": "2026-12-08T22:50:32.831879+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48214830554",
+          "run_attempt": "1",
+          "sha": "dfeb0bf4f29567a725dbd95980b6b6293a9f9014"
+        },
+        "started_at": "2026-12-09T02:53:24.155458+00:00"
       }
     ]
   },
@@ -674,8 +688,10 @@
       },
       "docker": {
         "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
-        "fetch_seconds": 0.7262494799999999,
-        "build_seconds": 157.722557768
+        "cache": "groundbox",
+        "fetch_seconds": 0.6554045520000003,
+        "build_seconds": 120.97745961100001,
+        "error": "the cached build didn't reuse the Elixir dependencies layer"
       },
       "posthog_lint": {
         "seconds": 10.921287438,
@@ -802,6 +818,18 @@
           "sha": "79bae20de058a000a4bf09299033822465879b11"
         },
         "started_at": "2026-12-08T22:50:34.720250+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48214830554",
+          "run_attempt": "1",
+          "sha": "dfeb0bf4f29567a725dbd95980b6b6293a9f9014"
+        },
+        "started_at": "2026-12-09T02:53:24.164499+00:00"
       }
     ]
   },
@@ -1077,8 +1105,10 @@
       },
       "docker": {
         "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
-        "fetch_seconds": 0.668762506999883,
-        "build_seconds": 157.49578920800013
+        "cache": "groundbox",
+        "fetch_seconds": 0.23071963199999956,
+        "build_seconds": 132.906366102,
+        "error": "the cached build didn't reuse the Elixir dependencies layer"
       },
       "posthog_lint": {
         "seconds": 9.556723890000008,
@@ -1205,6 +1235,18 @@
           "sha": "79bae20de058a000a4bf09299033822465879b11"
         },
         "started_at": "2026-12-08T22:50:34.791956+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48214830554",
+          "run_attempt": "1",
+          "sha": "dfeb0bf4f29567a725dbd95980b6b6293a9f9014"
+        },
+        "started_at": "2026-12-09T02:53:23.606390+00:00"
       }
     ]
   }

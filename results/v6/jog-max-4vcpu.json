@@ -318,8 +318,10 @@
       },
       "docker": {
         "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
-        "fetch_seconds": 0.5855608250000017,
-        "build_seconds": 142.95066448999998
+        "cache": "gha",
+        "fetch_seconds": 0.5024652019999998,
+        "build_seconds": 140.54834998,
+        "cached_seconds": 58.297471179
       }
     },
     "only": null,
@@ -346,6 +348,18 @@
           "sha": "79bae20de058a000a4bf09299033822465879b11"
         },
         "started_at": "2026-12-08T22:52:13.775836+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48214830554",
+          "run_attempt": "1",
+          "sha": "dfeb0bf4f29567a725dbd95980b6b6293a9f9014"
+        },
+        "started_at": "2026-12-09T02:53:40.020127+00:00"
       }
     ]
   },
@@ -668,8 +682,10 @@
       },
       "docker": {
         "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
-        "fetch_seconds": 0.4807834019999966,
-        "build_seconds": 135.811757862
+        "cache": "gha",
+        "fetch_seconds": 0.46194807400000215,
+        "build_seconds": 134.987220263,
+        "cached_seconds": 44.905358632
       }
     },
     "only": null,
@@ -696,6 +712,18 @@
           "sha": "79bae20de058a000a4bf09299033822465879b11"
         },
         "started_at": "2026-12-08T22:51:45.711894+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48214830554",
+          "run_attempt": "1",
+          "sha": "dfeb0bf4f29567a725dbd95980b6b6293a9f9014"
+        },
+        "started_at": "2026-12-09T02:53:37.642151+00:00"
       }
     ]
   },
@@ -1018,8 +1046,10 @@
       },
       "docker": {
         "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
-        "fetch_seconds": 0.47811246000000196,
-        "build_seconds": 134.14017821700003
+        "cache": "gha",
+        "fetch_seconds": 0.8495878959999992,
+        "build_seconds": 154.05338833899998,
+        "cached_seconds": 44.415785073
       }
     },
     "only": null,
@@ -1046,6 +1076,18 @@
           "sha": "79bae20de058a000a4bf09299033822465879b11"
         },
         "started_at": "2026-12-08T22:51:52.953450+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48214830554",
+          "run_attempt": "1",
+          "sha": "dfeb0bf4f29567a725dbd95980b6b6293a9f9014"
+        },
+        "started_at": "2026-12-09T02:53:41.436398+00:00"
       }
     ]
   }

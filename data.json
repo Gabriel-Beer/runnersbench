@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T02:52:55.303052+00:00",
+ "generated_at": "2026-12-09T03:31:57.318861+00:00",
  "sample_count": 141,
  "benchmark_versions": [
   6
@@ -235,8 +235,8 @@
     "posthog_lint": 3.712229377000007,
     "redis_build": 19.300090597000008,
     "compile_single": 9.048674003999999,
-    "docker_build": 118.03338499399999,
-    "docker_cached": null,
+    "docker_build": 109.880323256,
+    "docker_cached": 23.392170429,
     "apt_install": 4.246744836000001,
     "queue": 14.0,
     "cache_restore": 2.3512799739837646,
@@ -281,10 +281,13 @@
      9.072363591000002
     ],
     "docker_build": [
-     113.45630711000001,
-     118.50880991400001
+     108.87701844399999,
+     119.489320497
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     23.093829222,
+     23.585411395000005
+    ],
     "apt_install": [
      4.106470043000002,
      4.4817129609999995
@@ -372,8 +375,8 @@
     "posthog_lint": 11.814049090999998,
     "redis_build": 54.41263543000002,
     "compile_single": 25.026119131,
-    "docker_build": 287.612841493,
-    "docker_cached": null,
+    "docker_build": 291.763787121,
+    "docker_cached": 53.039675844,
     "apt_install": 13.003575681999997,
     "queue": 12.0,
     "cache_restore": 5.533331632614136,
@@ -418,10 +421,13 @@
      32.59939155
     ],
     "docker_build": [
-     286.68188138799997,
-     320.204320741
+     284.421479692,
+     297.21960088099996
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     52.029565702,
+     99.03425280200001
+    ],
     "apt_install": [
      12.090133552000001,
      19.597512507999998
@@ -509,8 +515,8 @@
     "posthog_lint": 7.540367766000003,
     "redis_build": 38.540680218000006,
     "compile_single": 19.466088004,
-    "docker_build": 147.724901374,
-    "docker_cached": null,
+    "docker_build": 159.721440846,
+    "docker_cached": 34.892134105,
     "apt_install": 4.304285142000001,
     "queue": 3.0,
     "cache_restore": 2.621480703353882,
@@ -555,10 +561,13 @@
      19.765738122
     ],
     "docker_build": [
-     146.276793198,
-     161.183078497
+     159.618430652,
+     160.563212803
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     34.772882743,
+     34.999121837000004
+    ],
     "apt_install": [
      4.018569702000001,
      4.815849641000002
@@ -647,8 +656,8 @@
     "posthog_lint": 7.842865392000007,
     "redis_build": 40.335244429,
     "compile_single": 20.042579014999994,
-    "docker_build": 164.87130278400002,
-    "docker_cached": null,
+    "docker_build": 170.801542459,
+    "docker_cached": 30.914787587,
     "apt_install": 14.29416642999999,
     "queue": 38.0,
     "cache_restore": 4.1445324420928955,
@@ -693,10 +702,13 @@
      20.90573038899999
     ],
     "docker_build": [
-     161.79786839,
-     181.63558377500001
+     161.850799661,
+     173.838559752
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     29.703583006000002,
+     32.125992167999996
+    ],
     "apt_install": [
      11.814161099000003,
      16.464461712000002
@@ -784,8 +796,8 @@
     "posthog_lint": 9.184956738999993,
     "redis_build": 45.569639877999975,
     "compile_single": 22.456824362,
-    "docker_build": 198.126990429,
-    "docker_cached": null,
+    "docker_build": 208.697543344,
+    "docker_cached": 189.47366109,
     "apt_install": 13.74799922699998,
     "queue": 6.0,
     "cache_restore": 6.348897695541382,
@@ -830,10 +842,13 @@
      22.79486116699998
     ],
     "docker_build": [
-     191.45659232000003,
-     205.45339475300003
+     198.192004762,
+     211.96908674600002
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     53.04677891699998,
+     193.423694171
+    ],
     "apt_install": [
      13.67223182400005,
      21.408557312000006
@@ -921,8 +936,8 @@
     "posthog_lint": 7.54582690299992,
     "redis_build": 37.740477782,
     "compile_single": 19.773190649000014,
-    "docker_build": 163.980270493,
-    "docker_cached": null,
+    "docker_build": 169.023721536,
+    "docker_cached": 171.205477133,
     "apt_install": 18.182685290000002,
     "queue": 26.0,
     "cache_restore": 8.404917001724243,
@@ -967,10 +982,13 @@
      20.414399084999985
     ],
     "docker_build": [
-     158.756964879,
-     164.15946653
+     167.93402380999999,
+     172.782735461
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     170.375039473,
+     172.29752928300002
+    ],
     "apt_install": [
      18.011944607000004,
      19.128689449
@@ -1058,8 +1076,8 @@
     "posthog_lint": 14.854457411999995,
     "redis_build": 74.88012124900001,
     "compile_single": 33.883666952000006,
-    "docker_build": 359.699622155,
-    "docker_cached": null,
+    "docker_build": 400.34966781500003,
+    "docker_cached": 72.147038721,
     "apt_install": 22.241885841000006,
     "queue": 21.0,
     "cache_restore": 12.294312715530396,
@@ -1104,10 +1122,13 @@
      35.543425681
     ],
     "docker_build": [
-     325.14954972199996,
-     405.172079324
+     348.86818460899997,
+     419.76842626399997
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     70.633809992,
+     82.18054064
+    ],
     "apt_install": [
      22.227416023999993,
      23.85152555399999
@@ -2430,8 +2451,8 @@
     "posthog_lint": 6.1063059689999974,
     "redis_build": 26.290796393000022,
     "compile_single": 13.497522413000002,
-    "docker_build": 147.300963335,
-    "docker_cached": null,
+    "docker_build": 140.565014758,
+    "docker_cached": 149.8484713365,
     "apt_install": 4.505802961999997,
     "queue": 8.0,
     "cache_restore": 17.9667866230011,
@@ -2476,10 +2497,13 @@
      14.504320633000003
     ],
     "docker_build": [
-     140.568939874,
-     147.449597747
+     138.709674793,
+     141.004815834
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     147.940411708,
+     151.75653096500002
+    ],
     "apt_install": [
      4.038136729000001,
      4.599720036000001
@@ -2567,8 +2591,8 @@
     "posthog_lint": 4.885102754000005,
     "redis_build": 22.612103135000012,
     "compile_single": 11.238639991000001,
-    "docker_build": 108.61529219799999,
-    "docker_cached": null,
+    "docker_build": 105.424461295,
+    "docker_cached": 22.327138068999997,
     "apt_install": 3.1210696350000013,
     "queue": 8.0,
     "cache_restore": 2.3412675857543945,
@@ -2613,10 +2637,13 @@
      11.246927123999999
     ],
     "docker_build": [
-     106.158044424,
-     108.85932122599999
+     105.29614851400001,
+     106.088958499
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     22.109806089,
+     22.794679153999997
+    ],
     "apt_install": [
      3.000793651000002,
      3.1224346420000018
@@ -2704,8 +2731,8 @@
     "posthog_lint": 4.911673609000019,
     "redis_build": 22.695173444000005,
     "compile_single": 11.75700357400001,
-    "docker_build": 107.478019795,
-    "docker_cached": null,
+    "docker_build": 107.33475553000001,
+    "docker_cached": 22.457854799,
     "apt_install": 3.478242881,
     "queue": 9.0,
     "cache_restore": 2.429774284362793,
@@ -2750,10 +2777,13 @@
      11.982563502000005
     ],
     "docker_build": [
-     106.514444157,
-     108.040680261
+     106.944039485,
+     108.333528793
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     22.179322997,
+     22.819293057
+    ],
     "apt_install": [
      3.367482252000002,
      4.754183571999999
@@ -2841,8 +2871,8 @@
     "posthog_lint": 5.862524351000047,
     "redis_build": 36.188146665999994,
     "compile_single": 12.965235941000003,
-    "docker_build": 128.42165769000002,
-    "docker_cached": null,
+    "docker_build": 117.62859214899999,
+    "docker_cached": 123.62538115999999,
     "apt_install": 7.1711349259999935,
     "queue": 36.0,
     "cache_restore": 15.25450611114502,
@@ -2887,10 +2917,13 @@
      14.396596707000015
     ],
     "docker_build": [
-     111.049982951,
-     129.20381818299998
+     112.527590788,
+     127.076720305
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     122.925338819,
+     127.70363239
+    ],
     "apt_install": [
      6.107570836999997,
      11.796138662000004
@@ -2978,7 +3011,7 @@
     "posthog_lint": 8.372876597999998,
     "redis_build": 46.589220246,
     "compile_single": 15.197600376,
-    "docker_build": 147.88710684999998,
+    "docker_build": 141.12718003,
     "docker_cached": null,
     "apt_install": 14.260051034,
     "queue": 38.0,
@@ -3024,8 +3057,8 @@
      17.535194510000004
     ],
     "docker_build": [
-     147.68709465499998,
-     162.460047998
+     138.52603119399998,
+     145.45554056199998
     ],
     "docker_cached": null,
     "apt_install": [
@@ -3115,8 +3148,8 @@
     "posthog_lint": 6.7963201359999985,
     "redis_build": 36.635340420999995,
     "compile_single": 11.114276191999998,
-    "docker_build": 185.655507412,
-    "docker_cached": null,
+    "docker_build": 144.308737112,
+    "docker_cached": 25.463095346000003,
     "apt_install": 11.815661546999998,
     "queue": 10.0,
     "cache_restore": 3.5232388973236084,
@@ -3161,10 +3194,13 @@
      11.810753591999998
     ],
     "docker_build": [
-     179.897440979,
-     230.029621721
+     134.130046717,
+     153.320228033
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     24.605139201,
+     27.309521889000003
+    ],
     "apt_install": [
      11.162415769999999,
      13.344897561000003
@@ -3252,8 +3288,8 @@
     "posthog_lint": 6.29306145999999,
     "redis_build": 52.631578735000005,
     "compile_single": 12.52936501299996,
-    "docker_build": 126.86875654000005,
-    "docker_cached": null,
+    "docker_build": 145.204427248,
+    "docker_cached": 34.109615469999994,
     "apt_install": 18.419214484999884,
     "queue": 9.0,
     "cache_restore": 13.262679815292358,
@@ -3298,10 +3334,13 @@
      12.682327158000135
     ],
     "docker_build": [
-     123.15537625799993,
-     127.01949627199997
+     141.07929318499998,
+     146.96570041299992
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     33.108420958000124,
+     34.12574203600002
+    ],
     "apt_install": [
      17.862702669999635,
      19.896184678999987
@@ -3523,8 +3562,8 @@
     "posthog_lint": 5.156602499999991,
     "redis_build": 23.03264932900001,
     "compile_single": 11.582736060000002,
-    "docker_build": 159.009809186,
-    "docker_cached": null,
+    "docker_build": 190.407394739,
+    "docker_cached": 40.225144490999995,
     "apt_install": 1.9672923720000028,
     "queue": 8.0,
     "cache_restore": 3.5647964477539062,
@@ -3569,10 +3608,13 @@
      11.630639588999998
     ],
     "docker_build": [
-     128.972985336,
-     160.93811908599997
+     164.194960878,
+     190.549177208
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     38.450494078,
+     45.2602545
+    ],
     "apt_install": [
      1.4607613700000002,
      2.6433599060000006
@@ -3660,8 +3702,8 @@
     "posthog_lint": 5.135524067000034,
     "redis_build": 23.691553814000002,
     "compile_single": 11.529688332000006,
-    "docker_build": 122.17107114800001,
-    "docker_cached": null,
+    "docker_build": 131.273339046,
+    "docker_cached": 28.386578789999998,
     "apt_install": 3.016503999000001,
     "queue": 6.0,
     "cache_restore": 2.020725965499878,
@@ -3706,10 +3748,13 @@
      11.823128478000001
     ],
     "docker_build": [
-     121.481591974,
-     125.15199442399998
+     123.89446128099999,
+     132.459394895
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     26.663919623,
+     28.657705263
+    ],
     "apt_install": [
      2.783626341999998,
      3.103798097000002
@@ -3931,8 +3976,8 @@
     "posthog_lint": 7.263396080000007,
     "redis_build": 29.557981855999998,
     "compile_single": 13.872841697,
-    "docker_build": 175.50802254500002,
-    "docker_cached": null,
+    "docker_build": 125.32833201799998,
+    "docker_cached": 33.019325504,
     "apt_install": 3.2022081359999994,
     "queue": 3.0,
     "cache_restore": 2.616560697555542,
@@ -3977,10 +4022,13 @@
      13.875936688
     ],
     "docker_build": [
-     154.137606392,
-     180.23879636599997
+     123.83557367499999,
+     125.34934504200001
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     32.643737626,
+     33.075285378000004
+    ],
     "apt_install": [
      3.1974071029999998,
      3.296113338999998
@@ -4069,8 +4117,8 @@
     "posthog_lint": 11.459319927999992,
     "redis_build": 60.42084503399997,
     "compile_single": 24.616884517000003,
-    "docker_build": 217.398166977,
-    "docker_cached": null,
+    "docker_build": 184.77051963899999,
+    "docker_cached": 196.425020287,
     "apt_install": 27.958745741,
     "queue": 4.0,
     "cache_restore": 14.23347544670105,
@@ -4115,10 +4163,13 @@
      25.278790576
     ],
     "docker_build": [
-     211.294771884,
-     217.63661278799998
+     174.966230377,
+     213.479683522
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     56.676614583,
+     280.02162734300003
+    ],
     "apt_install": [
      22.635603665000005,
      31.009646575999966
@@ -4206,7 +4257,7 @@
     "posthog_lint": 10.921287438,
     "redis_build": 29.03891385700001,
     "compile_single": 14.599866819999999,
-    "docker_build": 157.722557768,
+    "docker_build": 130.690907728,
     "docker_cached": null,
     "apt_install": 4.133828278999999,
     "queue": 7.0,
@@ -4252,8 +4303,8 @@
      14.813251705000003
     ],
     "docker_build": [
-     157.49578920800013,
-     163.111633212
+     120.97745961100001,
+     132.906366102
     ],
     "docker_cached": null,
     "apt_install": [
@@ -4343,8 +4394,8 @@
     "posthog_lint": 8.386850972998218,
     "redis_build": 34.06421449099798,
     "compile_single": 17.701898811999854,
-    "docker_build": 198.48715113799994,
-    "docker_cached": null,
+    "docker_build": 184.47134109099989,
+    "docker_cached": 188.06407460600008,
     "apt_install": 5.930159343999549,
     "queue": 2.0,
     "cache_restore": 10.131186962127686,
@@ -4389,10 +4440,13 @@
      17.907638890999806
     ],
     "docker_build": [
-     190.82532279299994,
-     203.97833534999995
+     184.19930494300024,
+     189.1216882120002
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     53.99901846700004,
+     188.78030354099997
+    ],
     "apt_install": [
      5.065714108000975,
      6.3149658649999765
@@ -4480,8 +4534,8 @@
     "posthog_lint": 9.878843048000007,
     "redis_build": 32.44050090799999,
     "compile_single": 17.034995877,
-    "docker_build": 179.812569268,
-    "docker_cached": null,
+    "docker_build": 201.02463667499998,
+    "docker_cached": 43.49857374599999,
     "apt_install": 12.308765756,
     "queue": 7.0,
     "cache_restore": 3.301506519317627,
@@ -4526,10 +4580,13 @@
      17.45910969
     ],
     "docker_build": [
-     165.856009355,
-     182.960824602
+     195.930109835,
+     206.747285144
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     42.555559802999994,
+     43.919261105000004
+    ],
     "apt_install": [
      8.624232890999998,
      13.000617462999998
@@ -4617,8 +4674,8 @@
     "posthog_lint": 7.873837335000005,
     "redis_build": 34.198837150999964,
     "compile_single": 17.482406069,
-    "docker_build": 175.682565871,
-    "docker_cached": null,
+    "docker_build": 177.107450052,
+    "docker_cached": 50.836208096,
     "apt_install": 8.030620393999996,
     "queue": 519.0,
     "cache_restore": 21.006569623947144,
@@ -4663,10 +4720,13 @@
      17.946003895
     ],
     "docker_build": [
-     162.753072618,
-     177.502932929
+     158.425193838,
+     183.889239772
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     42.556815352,
+     177.893266547
+    ],
     "apt_install": [
      7.949523517000003,
      9.544257081000012
@@ -4754,8 +4814,8 @@
     "posthog_lint": 5.896101821000002,
     "redis_build": 31.988926495000015,
     "compile_single": 15.189312933,
-    "docker_build": 175.99577629,
-    "docker_cached": null,
+    "docker_build": 154.78142250399998,
+    "docker_cached": 49.111270642,
     "apt_install": 11.863978499000002,
     "queue": 12.0,
     "cache_restore": 4.0073676109313965,
@@ -4800,10 +4860,13 @@
      15.887746927000002
     ],
     "docker_build": [
-     167.21928573999998,
-     185.41916625800002
+     151.295500888,
+     197.397554742
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     43.980547576,
+     58.888917078000006
+    ],
     "apt_install": [
      10.503116971999997,
      14.269855158999999
@@ -4891,8 +4954,8 @@
     "posthog_lint": 5.162531323000053,
     "redis_build": 23.72294350200002,
     "compile_single": 11.444607939999997,
-    "docker_build": 135.811757862,
-    "docker_cached": null,
+    "docker_build": 140.54834998,
+    "docker_cached": 44.905358632,
     "apt_install": 11.725222708999997,
     "queue": 9.0,
     "cache_restore": 3.8329997062683105,
@@ -4937,10 +5000,13 @@
      11.551464313999986
     ],
     "docker_build": [
-     134.14017821700003,
-     142.95066448999998
+     134.987220263,
+     154.05338833899998
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     44.415785073,
+     58.297471179
+    ],
     "apt_install": [
      11.708422797999997,
      23.293398103999998
@@ -5028,8 +5094,8 @@
     "posthog_lint": 13.57024399800001,
     "redis_build": 81.88652185299998,
     "compile_single": 24.989103642999993,
-    "docker_build": 246.058529929,
-    "docker_cached": null,
+    "docker_build": 252.733127365,
+    "docker_cached": 63.038324523,
     "apt_install": 36.110797254,
     "queue": 20.0,
     "cache_restore": 5.8900017738342285,
@@ -5074,10 +5140,13 @@
      25.50818399200034
     ],
     "docker_build": [
-     243.590284568,
-     246.90024685800006
+     241.24779264299968,
+     255.602786415
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     62.256561260999995,
+     63.74793423999995
+    ],
     "apt_install": [
      31.846303829999997,
      40.3065987709997
@@ -5165,8 +5234,8 @@
     "posthog_lint": 5.026444361999999,
     "redis_build": 23.24310610500001,
     "compile_single": 11.356382972999999,
-    "docker_build": 109.68360468600001,
-    "docker_cached": null,
+    "docker_build": 111.09974840299999,
+    "docker_cached": 22.024654030000004,
     "apt_install": 2.5788038170000007,
     "queue": 7.0,
     "cache_restore": 1.6386404037475586,
@@ -5211,10 +5280,13 @@
      11.768345361000002
     ],
     "docker_build": [
-     109.186090074,
-     112.58669621399999
+     111.066270416,
+     115.81115217299998
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     21.897986452,
+     22.456476519
+    ],
     "apt_install": [
      2.534614939000001,
      2.6204218000000026
@@ -5302,7 +5374,7 @@
     "posthog_lint": 8.661769670000467,
     "redis_build": 40.75421063499999,
     "compile_single": 15.147581140000057,
-    "docker_build": 150.8052311020001,
+    "docker_build": 146.17303667499993,
     "docker_cached": null,
     "apt_install": 9.495785221000006,
     "queue": 10.0,
@@ -5348,8 +5420,8 @@
      15.769205138000189
     ],
     "docker_build": [
-     149.05170945099985,
-     153.81587778599987
+     145.240619057,
+     146.7485159119999
     ],
     "docker_cached": null,
     "apt_install": [
@@ -5576,8 +5648,8 @@
     "posthog_lint": 7.004612107999996,
     "redis_build": 47.62163754100001,
     "compile_single": 13.300586552999999,
-    "docker_build": 174.04506416799998,
-    "docker_cached": null,
+    "docker_build": 157.32296964800003,
+    "docker_cached": 314.103210021,
     "apt_install": 7.175257212999995,
     "queue": 15.0,
     "cache_restore": 22.046735048294067,
@@ -5622,10 +5694,13 @@
      22.603901040000004
     ],
     "docker_build": [
-     159.62085948700002,
-     176.656255188
+     156.519281472,
+     159.953146903
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     287.12880115800004,
+     314.590227774
+    ],
     "apt_install": [
      3.7341412640000016,
      7.731538185000005
@@ -5713,8 +5788,8 @@
     "posthog_lint": 5.476753244999998,
     "redis_build": 27.30212653800001,
     "compile_single": 31.167645853000003,
-    "docker_build": 313.158110414,
-    "docker_cached": null,
+    "docker_build": 295.36992264400004,
+    "docker_cached": 89.683640499,
     "apt_install": 18.990486265,
     "queue": 15.0,
     "cache_restore": 38.726372957229614,
@@ -5756,10 +5831,13 @@
      31.920232264000006
     ],
     "docker_build": [
-     312.90114417499996,
-     327.317023191
+     193.783395507,
+     295.86802131400003
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     86.67423609299999,
+     96.228607374
+    ],
     "apt_install": [
      14.852305145000003,
      19.792718867000005
@@ -5981,7 +6059,7 @@
     "posthog_lint": 5.241630249,
     "redis_build": 24.091006789000005,
     "compile_single": 14.050757892000004,
-    "docker_build": 164.3162735,
+    "docker_build": 162.127383108,
     "docker_cached": null,
     "apt_install": 7.916474315000002,
     "queue": 8.0,
@@ -6027,8 +6105,8 @@
      14.345252561999999
     ],
     "docker_build": [
-     160.480967865,
-     164.583973934
+     161.09381109499998,
+     164.01900512100002
     ],
     "docker_cached": null,
     "apt_install": [
@@ -6118,8 +6196,8 @@
     "posthog_lint": 4.753186502000062,
     "redis_build": 22.883395148000005,
     "compile_single": 11.419545720999992,
-    "docker_build": 119.17708453100002,
-    "docker_cached": null,
+    "docker_build": 118.71713977699994,
+    "docker_cached": 38.715930189000005,
     "apt_install": 3.053082132,
     "queue": 11.0,
     "cache_restore": 1.8355293273925781,
@@ -6164,10 +6242,13 @@
      13.472248440999977
     ],
     "docker_build": [
-     113.81369355699985,
-     120.12960541500001
+     113.08660553699997,
+     131.117579408
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     32.74490411599999,
+     40.02817314399999
+    ],
     "apt_install": [
      2.6778776719999655,
      4.710895472000004
@@ -6256,8 +6337,8 @@
     "posthog_lint": 8.790417663999989,
     "redis_build": 38.427464931,
     "compile_single": 12.647094682999999,
-    "docker_build": 136.824789205,
-    "docker_cached": null,
+    "docker_build": 136.38803474899998,
+    "docker_cached": 32.914509986,
     "apt_install": 8.583626322999997,
     "queue": 17.0,
     "cache_restore": 13.17455530166626,
@@ -6302,10 +6383,13 @@
      15.279070278999999
     ],
     "docker_build": [
-     118.620962204,
-     145.10441749999998
+     132.02100633100002,
+     147.13934677600002
     ],
-    "docker_cached": null,
+    "docker_cached": [
+     30.76003025,
+     36.634845092999996
+    ],
     "apt_install": [
      8.227693952000003,
      10.272450315
@@ -6537,7 +6621,61 @@
  },
  "errors": [
   {
+   "label": "groundbox-4vcpu",
+   "run_id": "46535601969",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the Elixir dependencies layer"
+  },
+  {
+   "label": "groundbox-4vcpu",
+   "run_id": "46535601969",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the Elixir dependencies layer"
+  },
+  {
+   "label": "groundbox-4vcpu",
+   "run_id": "46535601969",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the Elixir dependencies layer"
+  },
+  {
    "label": "puzl-ubuntu-24.04",
+   "run_id": "46535601969",
+   "benchmark": "cache",
+   "error": "cache-hit='', restored 0 bytes"
+  },
+  {
+   "label": "archil-ubuntu-24.04-4cpu",
+   "run_id": "46693162666",
+   "benchmark": "docker",
+   "error": "docker buildx build exited 1: "
+  },
+  {
+   "label": "bitrise-runner-linux-x64",
+   "run_id": "46535601969",
+   "benchmark": "docker",
+   "error": "docker buildx build exited 1: ainer  3/20] WORKDIR /app"
+  },
+  {
+   "label": "bitrise-runner-linux-x64",
+   "run_id": "46535601969",
+   "benchmark": "docker",
+   "error": "docker buildx build exited 1: riv"
+  },
+  {
+   "label": "bitrise-runner-linux-x64",
+   "run_id": "46535601969",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the Elixir dependencies layer"
+  },
+  {
+   "label": "starsling-ubuntu-24.04",
+   "run_id": "46535601969",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the Elixir dependencies layer"
+  },
+  {
+   "label": "starsling-ubuntu-24.04",
    "run_id": "46535601969",
    "benchmark": "cache",
    "error": "cache-hit='', restored 0 bytes"
@@ -6545,8 +6683,38 @@
   {
    "label": "starsling-ubuntu-24.04",
    "run_id": "46535601969",
-   "benchmark": "cache",
-   "error": "cache-hit='', restored 0 bytes"
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the Elixir dependencies layer"
+  },
+  {
+   "label": "starsling-ubuntu-24.04",
+   "run_id": "46535601969",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the Elixir dependencies layer"
+  },
+  {
+   "label": "monkci-ubuntu-24.04-4",
+   "run_id": "46535601969",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the Elixir dependencies layer"
+  },
+  {
+   "label": "monkci-ubuntu-24.04-4",
+   "run_id": "46535601969",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the Elixir dependencies layer"
+  },
+  {
+   "label": "monkci-ubuntu-24.04-4",
+   "run_id": "46535601969",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the Elixir dependencies layer"
+  },
+  {
+   "label": "flamewill-4vcpu-16gb-ubuntu-2404",
+   "run_id": "46535601969",
+   "benchmark": "docker",
+   "error": "the cached build didn't reuse the Elixir dependencies layer"
   },
   {
    "label": "buildkite-linux-amd64-4x16",

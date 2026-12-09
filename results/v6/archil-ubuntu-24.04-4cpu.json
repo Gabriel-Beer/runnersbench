@@ -284,8 +284,10 @@
       },
       "docker": {
         "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
-        "fetch_seconds": 0.4932075050000009,
-        "build_seconds": 147.449597747
+        "cache": "gha",
+        "fetch_seconds": 0.7714005020000023,
+        "build_seconds": 141.004815834,
+        "cached_seconds": 147.940411708
       },
       "posthog_lint": {
         "seconds": 6.053197930000003,
@@ -412,6 +414,18 @@
           "sha": "79bae20de058a000a4bf09299033822465879b11"
         },
         "started_at": "2026-12-08T22:50:36.144486+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48214830554",
+          "run_attempt": "1",
+          "sha": "dfeb0bf4f29567a725dbd95980b6b6293a9f9014"
+        },
+        "started_at": "2026-12-09T02:53:27.995510+00:00"
       }
     ]
   },
@@ -700,8 +714,10 @@
       },
       "docker": {
         "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
-        "fetch_seconds": 0.4011428379999984,
-        "build_seconds": 140.568939874
+        "cache": "gha",
+        "fetch_seconds": 0.8471164120000019,
+        "build_seconds": 138.709674793,
+        "error": "docker buildx build exited 1: \n0.311     masked in: --no-network\n0.311     satisfies: world[ca-certificates]\n------\nDockerfile:70\n--------------------\n  69 |     RUN apk upgrade --no-cache\n  70 | >>> RUN apk add --no-cache openssl ncurses libstdc++ libgcc ca-certificates \\\n  71 | >>>   && if [ \"$MIX_ENV\" = \"ce\" ]; then apk add --no-cache certbot; fi\n  72 |     \n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c apk add --no-cache openssl ncurses libstdc++ libgcc ca-certificates   && if [ \\\"$MIX_ENV\\\" = \\\"ce\\\" ]; then apk add --no-cache certbot; fi\" did not complete successfully: exit code: 5\n"
       },
       "posthog_lint": {
         "seconds": 6.163901185,
@@ -828,6 +844,18 @@
           "sha": "79bae20de058a000a4bf09299033822465879b11"
         },
         "started_at": "2026-12-08T22:50:38.233574+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48214830554",
+          "run_attempt": "1",
+          "sha": "dfeb0bf4f29567a725dbd95980b6b6293a9f9014"
+        },
+        "started_at": "2026-12-09T02:53:27.818272+00:00"
       }
     ]
   },
@@ -1116,8 +1144,10 @@
       },
       "docker": {
         "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
-        "fetch_seconds": 0.4162240199999978,
-        "build_seconds": 147.300963335
+        "cache": "gha",
+        "fetch_seconds": 0.46780975700000127,
+        "build_seconds": 140.565014758,
+        "cached_seconds": 151.75653096500002
       },
       "posthog_lint": {
         "seconds": 6.1063059689999974,
@@ -1244,6 +1274,18 @@
           "sha": "79bae20de058a000a4bf09299033822465879b11"
         },
         "started_at": "2026-12-08T22:50:37.745604+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48214830554",
+          "run_attempt": "1",
+          "sha": "dfeb0bf4f29567a725dbd95980b6b6293a9f9014"
+        },
+        "started_at": "2026-12-09T02:53:28.612660+00:00"
       }
     ]
   }
