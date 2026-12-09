@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T05:20:45.118557+00:00",
+ "generated_at": "2026-12-09T05:22:19.723087+00:00",
  "sample_count": 141,
  "benchmark_versions": [
   6
@@ -2563,7 +2563,7 @@
   },
   {
    "provider": "avrea",
-   "provider_name": "Avrea",
+   "provider_name": "Avrea 16 GB",
    "label": "avrea-ubuntu-24.04-4-vcpu",
    "arch": "x64",
    "platform": "x64",
