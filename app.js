@@ -221,7 +221,8 @@ function renderTables(data) {
   const baseline = runners.find((r) => r.provider === "github") ?? null;
   document.getElementById("vs-control").hidden = !baseline;
   document.getElementById("vs-legend").textContent = baseline ? `Multiples of ${baseline.label} · above 1× is better` : "";
-  document.getElementById("benchmarks-caption").textContent = `median of ${Math.max(...runners.map((r) => r.sample_count))} runs`;
+  const machines = runners[0]?.platform === "macos" ? "each provider's smallest Apple Silicon Mac" : "4 vCPU machines";
+  document.getElementById("benchmarks-caption").textContent = `median of ${Math.max(...runners.map((r) => r.sample_count))} runs · ${machines}`;
   // Runners are rows and metrics are columns, so new runners make the table longer, not wider.
   const benchmarks = document.getElementById("benchmarks");
   const hw = (m) => (m.group === HARDWARE ? " hw" : "");
