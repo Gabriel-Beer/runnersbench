@@ -239,8 +239,8 @@ function renderTables(data) {
       el("tr", {}, ...metrics.map((m) => {
         const th = el("th", { className: `metric${hw(m)}`, scope: "col" },
           el("button", { className: "sort", type: "button", title: `Sort runners by ${m.label}` },
-            ...m.label.replace(/^\$ per (.*)/, "Cost per $1").split(/(?<=\/)/).flatMap((part, i) => (i ? [el("wbr"), part] : [part]))),
-          hint(m),
+            m.label.replace(/^\$ per (.*)/, "Cost per $1").replace(/ \([^)]+\)$/, "")),
+          el("span", { className: "metric-unit" }, m.label.startsWith("$") ? "cents" : unit(m).trim().replace(/^s$/, "seconds"), hint(m)),
           el("span", { className: "sort-order" }));
         th.dataset.row = m.key;
         th.dataset.higher = m.higher_is_better ? "1" : "";
