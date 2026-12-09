@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T06:48:41.487501+00:00",
+ "generated_at": "2026-12-09T06:58:49.554287+00:00",
  "sample_count": 144,
  "benchmark_versions": [
   6
@@ -2903,7 +2903,7 @@
     "posthog_typecheck": 30.81172451599999,
     "posthog_lint": 8.372876597999998,
     "redis_build": 46.589220246,
-    "docker_build": 150.513081172,
+    "docker_build": 147.599312253,
     "queue": 38.0,
     "apt_install": 14.260051034,
     "cache_restore": 4.830359220504761,
@@ -2945,8 +2945,8 @@
      50.471604514000006
     ],
     "docker_build": [
-     148.475263425,
-     153.122425831
+     147.346179316,
+     165.30328788100002
     ],
     "queue": [
      38.0,
@@ -6543,19 +6543,19 @@
    "label": "bitrise-runner-linux-x64",
    "run_id": "46535601969",
    "benchmark": "docker",
-   "error": "docker buildx build exited 1:  tracker/package-lock.json ./tracker/"
+   "error": "docker buildx build exited 1: iner 11/20] RUN npm install --prefix ./assets &&   npm install --prefix ./tracker"
   },
   {
    "label": "bitrise-runner-linux-x64",
    "run_id": "46535601969",
    "benchmark": "docker",
-   "error": "the cached build didn't reuse the Elixir dependencies layer"
+   "error": "the cold build couldn't save its layers to the cache: error writing layer blob: PUT http://172.17.0.1:8080/upload/\u2026"
   },
   {
    "label": "bitrise-runner-linux-x64",
    "run_id": "46535601969",
    "benchmark": "docker",
-   "error": "the cached build didn't reuse the Elixir dependencies layer"
+   "error": "the cold build couldn't save its layers to the cache: error writing layer blob: PUT http://172.17.0.1:8080/upload/\u2026"
   },
   {
    "label": "starsling-ubuntu-24.04",

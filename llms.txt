@@ -31,7 +31,7 @@ The headline workload is a CI job: a Redis build with make -j, PostHog's lint (r
 | Monk CI | monkci-ubuntu-24.04-4 | $0.008 | per minute, rounded up | 127 | $0.0240* | 47.1 | 29.8 | 8.7 | 40.8 | 150 | 10.0 | 9.5 | 12.8 | 27.5 | 42.5 |
 | Ubicloud | ubicloud-standard-4 | $0.004 | per minute, rounded up | 129 | $0.0120 | 49.3 | 29.3 | 8.8 | 38.4 | 136 | 17.0 | 8.6 | 13.2 | 10.8 | 32.9 |
 | Homemade | homemade-small | $0.00054 | per second | 137 | $0.0012* | 54.0 | 43.3 | 9.9 | 32.4 | 201 | 7.0 | 12.3 | 3.3 | 5.3 | 43.5 |
-| Bitrise | bitrise-runner-linux-x64 | $0.0125 | per minute, rounded up | 138 | $0.0375* | 51.7 | 30.8 | 8.4 | 46.6 | 151 | 38.0 | 14.3 | 4.8 | 6.8 | – |
+| Bitrise | bitrise-runner-linux-x64 | $0.0125 | per minute, rounded up | 138 | $0.0375* | 51.7 | 30.8 | 8.4 | 46.6 | 148 | 38.0 | 14.3 | 4.8 | 6.8 | – |
 | Run Cloud | runcloud-standard-4 | $0.00138888 | per second | 152 | $0.0035 | 68.7 | 40.6 | 7.0 | 47.6 | 157 | 15.0 | 7.2 | 22.0 | 25.7 | 314 |
 | Groundbox | groundbox-4vcpu | $0.007 | per second | 157 | $0.0183 | 68.9 | 44.9 | 10.9 | 29.0 | 140 | 7.0 | 4.1 | 2.6 | 3.6 | 38.3 |
 | boat | boat | $0.0035 | per second | 159 | $0.0093* | 40.4 | 65.1 | 6.3 | 52.6 | 145 | 9.0 | 18.4 | 13.3 | 36.9 | 34.1 |

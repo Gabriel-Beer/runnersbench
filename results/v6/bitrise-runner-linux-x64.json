@@ -283,9 +283,9 @@
           "172.17.0.1",
           "artifactcache.actions.githubusercontent.com"
         ],
-        "fetch_seconds": 0.9204884289999953,
-        "build_seconds": 153.122425831,
-        "error": "docker buildx build exited 1:  tracker/package-lock.json ./tracker/\n#30 CACHED\n\n#31 [stage-1 6/8] COPY --chmod=755 ./rel/docker-entrypoint.sh /entrypoint.sh\n#31 CACHED\n\n#32 [buildcontainer 13/20] COPY tracker ./tracker\n#32 CACHED\n\n#33 [stage-1 8/8] WORKDIR /app\n#33 CACHED\n\n#34 exporting to GitHub Actions Cache\n#34 preparing build cache for export\n#34 preparing build cache for export 10.9s done\n#34 sending cache export\n#34 writing layer sha256:00f23ff80dc2c3160bc2bcd31a902c09272f36742efdb9dcd1249a330677f0ff\nERROR: failed to build: failed to receive status: rpc error: code = Unavailable desc = error reading from server: EOF\n"
+        "fetch_seconds": 0.8599808180000039,
+        "build_seconds": 147.346179316,
+        "error": "docker buildx build exited 1: iner 11/20] RUN npm install --prefix ./assets &&   npm install --prefix ./tracker\n#30 CACHED\n\n#31 [buildcontainer 19/20] COPY rel rel\n#31 CACHED\n\n#32 [buildcontainer  5/20] COPY mix.exs ./\n#32 CACHED\n\n#33 [stage-1 8/8] WORKDIR /app\n#33 CACHED\n\n#34 exporting to GitHub Actions Cache\n#34 preparing build cache for export\n#34 preparing build cache for export 10.5s done\n#34 sending cache export\n#34 writing layer sha256:02859f21b0a0b3f0ec97b4ff55627a81000d1091f08394a93d0471b0f275e668\nERROR: failed to build: failed to receive status: rpc error: code = Unavailable desc = error reading from server: EOF\n"
       },
       "posthog_lint": {
         "seconds": 8.153632213000005,
@@ -436,6 +436,18 @@
           "sha": "b88b1adcf0270c1e8a3c98331c0895ec42574851"
         },
         "started_at": "2026-12-09T06:39:27.217597+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48247044489",
+          "run_attempt": "1",
+          "sha": "fa7c829e5597c055554cb1036b1fa037ff424c26"
+        },
+        "started_at": "2026-12-09T06:52:05.257342+00:00"
       }
     ]
   },
@@ -723,9 +735,10 @@
           "172.17.0.1",
           "artifactcache.actions.githubusercontent.com"
         ],
-        "fetch_seconds": 0.8724735000000052,
-        "build_seconds": 150.513081172,
-        "error": "the cached build didn't reuse the Elixir dependencies layer"
+        "fetch_seconds": 0.9185016039999994,
+        "build_seconds": 147.599312253,
+        "cache_export_error": "error writing layer blob: PUT http://172.17.0.1:8080/upload/…",
+        "error": "the cold build couldn't save its layers to the cache: error writing layer blob: PUT http://172.17.0.1:8080/upload/…"
       },
       "posthog_lint": {
         "seconds": 8.372876597999998,
@@ -876,6 +889,18 @@
           "sha": "b88b1adcf0270c1e8a3c98331c0895ec42574851"
         },
         "started_at": "2026-12-09T06:39:26.506659+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48247044489",
+          "run_attempt": "1",
+          "sha": "fa7c829e5597c055554cb1036b1fa037ff424c26"
+        },
+        "started_at": "2026-12-09T06:51:56.119519+00:00"
       }
     ]
   },
@@ -1163,9 +1188,10 @@
           "172.17.0.1",
           "artifactcache.actions.githubusercontent.com"
         ],
-        "fetch_seconds": 0.9013728130000018,
-        "build_seconds": 148.475263425,
-        "error": "the cached build didn't reuse the Elixir dependencies layer"
+        "fetch_seconds": 0.9133291429999986,
+        "build_seconds": 165.30328788100002,
+        "cache_export_error": "error writing layer blob: PUT http://172.17.0.1:8080/upload/…",
+        "error": "the cold build couldn't save its layers to the cache: error writing layer blob: PUT http://172.17.0.1:8080/upload/…"
       },
       "posthog_lint": {
         "seconds": 8.801557649000003,
@@ -1316,6 +1342,18 @@
           "sha": "b88b1adcf0270c1e8a3c98331c0895ec42574851"
         },
         "started_at": "2026-12-09T06:39:27.165324+00:00"
+      },
+      {
+        "benchmarks": [
+          "docker"
+        ],
+        "github": {
+          "repository": "lockyer-labs/runnersbench",
+          "run_id": "48247044489",
+          "run_attempt": "1",
+          "sha": "fa7c829e5597c055554cb1036b1fa037ff424c26"
+        },
+        "started_at": "2026-12-09T06:51:53.023571+00:00"
       }
     ]
   }
