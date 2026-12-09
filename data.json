@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T07:24:40.982687+00:00",
+ "generated_at": "2026-12-09T13:40:31.215335+00:00",
  "sample_count": 144,
  "benchmark_versions": [
   6
@@ -72,6 +72,10 @@
   {
    "run_id": "48236977916",
    "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/48236977916"
+  },
+  {
+   "run_id": "48313338877",
+   "url": "https://github.com/lockyer-labs/runnersbench/actions/runs/48313338877"
   }
  ],
  "metrics": [
@@ -4496,124 +4500,124 @@
    "memory_gib": 7.8,
    "disk_gb": 21,
    "virtualization": "kvm",
-   "location": "Boardman, US",
+   "location": "Strasbourg, FR",
    "coordinates": [
-    45.8399,
-    -119.7006
+    48.5839,
+    7.7455
    ],
-   "network": "AS16509 Amazon.com, Inc.",
+   "network": "AS29066 velia.net Internetdienste GmbH",
    "medians": {
-    "ci_job": 122.50903774800001,
-    "ci_cost": 0.00116235,
-    "zod_test": 48.689654755,
-    "posthog_typecheck": 31.368290109000004,
-    "posthog_lint": 7.873837335000005,
-    "redis_build": 34.198837150999964,
-    "docker_build": 177.107450052,
-    "queue": 519.0,
-    "apt_install": 8.030620393999996,
-    "cache_restore": 21.006569623947144,
-    "cache_save": 70.40936398506165,
-    "docker_cached": 50.836208096,
-    "cpu_single": 4907.93,
-    "cpu_multi": 19496.53,
-    "memory": 43472.16,
-    "seq_read": 4053.38478,
-    "seq_write": 1440.761037,
-    "rand_read": 207197.05353,
-    "rand_write": 157849.810013,
-    "fsync": 3244.775522,
-    "download": 497.3308205129983
+    "ci_job": 116.077428672,
+    "ci_cost": 0.001100925,
+    "zod_test": 45.41821284400001,
+    "posthog_typecheck": 31.741338310000003,
+    "posthog_lint": 8.04830132799998,
+    "redis_build": 33.799650643999996,
+    "docker_build": 161.91500667900002,
+    "queue": 11.0,
+    "apt_install": 15.875518949999993,
+    "cache_restore": 29.70951223373413,
+    "cache_save": 7.233994483947754,
+    "docker_cached": 59.62645585200001,
+    "cpu_single": 4601.06,
+    "cpu_multi": 18248.88,
+    "memory": 27320.46,
+    "seq_read": 1710.952253,
+    "seq_write": 1406.442225,
+    "rand_read": 254105.459636,
+    "rand_write": 142764.215719,
+    "fsync": 5227.577242,
+    "download": 393.46599199262886
    },
    "ranges": {
     "ci_job": [
-     120.57827204399996,
-     125.15712068500001
+     107.88196375999999,
+     124.272893584
     ],
     "ci_cost": [
-     0.00114345,
-     0.0011907
+     0.0010206,
+     0.0011812500000000002
     ],
     "zod_test": [
-     48.266292655,
-     49.784776292000004
+     41.33234835000002,
+     49.504077338
     ],
     "posthog_typecheck": [
-     30.233863398999993,
-     31.731712047000002
+     31.674485720000007,
+     32.034073401
     ],
     "posthog_lint": [
-     7.608341237000001,
-     7.879278838999994
+     6.23514197999998,
+     8.116581404999977
     ],
     "redis_build": [
-     33.384208172,
-     37.225338486
+     28.57313511999999,
+     34.977749121000016
     ],
     "docker_build": [
-     158.425193838,
-     183.889239772
+     159.596207258,
+     180.175931328
     ],
     "queue": [
-     225.0,
-     817.0
+     8.0,
+     12.0
     ],
     "apt_install": [
-     7.949523517000003,
-     9.544257081000012
+     12.284634360999995,
+     33.35651984900001
     ],
     "cache_restore": [
-     20.508185863494873,
-     21.105624437332153
+     11.884761810302734,
+     40.76000761985779
     ],
     "cache_save": [
-     70.14027523994446,
-     70.52063035964966
+     6.739970684051514,
+     13.570735216140747
     ],
     "docker_cached": [
-     42.556815352,
-     177.893266547
+     51.992862317000004,
+     83.119028926
     ],
     "cpu_single": [
-     4803.95,
-     5020.64
+     4599.81,
+     5488.31
     ],
     "cpu_multi": [
-     19356.17,
-     19551.16
+     18215.5,
+     21714.35
     ],
     "memory": [
-     33510.86,
-     45722.97
+     27233.02,
+     80580.73
     ],
     "seq_read": [
-     2005.931969,
-     4754.206257
+     1648.281511,
+     3986.769692
     ],
     "seq_write": [
-     909.343671,
-     1788.073005
+     1323.336182,
+     3007.124733
     ],
     "rand_read": [
-     175676.488234,
-     292215.385641
+     195307.112859,
+     258543.430438
     ],
     "rand_write": [
-     135906.672888,
-     265250.44997
+     123908.339444,
+     280898.273448
     ],
     "fsync": [
-     2562.243776,
-     6623.437656
+     5119.188081,
+     9802.619738
     ],
     "download": [
-     277.6934317919018,
-     519.7397724288747
+     380.9597373211913,
+     555.9206518109635
     ]
    },
    "sample_count": 3,
-   "measured_at": "2026-11-30T23:35:12.855661+00:00",
-   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
+   "measured_at": "2026-12-09T13:33:30.760543+00:00",
+   "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/48313338877"
   },
   {
    "provider": "jog",
@@ -6556,6 +6560,12 @@
    "run_id": "46535601969",
    "benchmark": "docker",
    "error": "the cold build couldn't save its layers to the cache: error writing layer blob: PUT http://172.17.0.1:8080/upload/\u2026"
+  },
+  {
+   "label": "instabox-medium",
+   "run_id": "48313338877",
+   "benchmark": "zod_test",
+   "error": "nub install --frozen-lockfile exited 1: linker  isolated (.npmrc)"
   },
   {
    "label": "starsling-ubuntu-24.04",

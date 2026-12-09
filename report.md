@@ -1,6 +1,6 @@
 # Runner benchmark report
 
-Benchmark version 6. 144 samples from 17 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
+Benchmark version 6. 144 samples from 18 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
 
 ## Runners
 
@@ -39,7 +39,7 @@ Benchmark version 6. 144 samples from 17 workflow run(s). Benchmark values are m
 | groundbox | `groundbox-4vcpu` | AMD EPYC | 4 | 15.6 | 63 | kvm | Warrenton, US | AS16276 OVH SAS | 3 |
 | heaven | `heaven-4vcpu-ubuntu-2404` | AMD EPYC-Genoa-v2 Processor | 4 | 15.8 | 8 | kvm | Montréal, CA | AS32613 Leaseweb Canada Inc. | 3 |
 | homemade | `homemade-small` | AMD EPYC | 4 | 7.8 | 32 | kvm | Gravelines, FR | AS16276 OVH SAS | 3 |
-| instabox | `instabox-medium` | AMD EPYC | 4 | 7.8 | 21 | kvm | Boardman, US | AS16509 Amazon.com, Inc. | 3 |
+| instabox | `instabox-medium` | AMD EPYC | 4 | 7.8 | 21 | kvm | Strasbourg, FR | AS29066 velia.net Internetdienste GmbH | 3 |
 | jog | `jog-4vcpu` | AMD EPYC | 4 | 15.6 | 106 | kvm | Beauharnois, CA | AS16276 OVH SAS | 3 |
 | jog | `jog-max-4vcpu` | AMD EPYC | 4 | 15.6 | 106 | kvm | Beauharnois, CA | AS16276 OVH SAS | 3 |
 | latchkey | `latchkey-medium` | AMD EPYC 7R13 Processor | 4 | 15.2 | 103 | amazon | Ashburn, US | AS14618 Amazon.com, Inc. | 3 |
@@ -92,7 +92,7 @@ Benchmark version 6. 144 samples from 17 workflow run(s). Benchmark values are m
 | groundbox | `groundbox-4vcpu` | 157 (147 to 162) | $0.0183 ($0.0173 to $0.0189) | 68.9 (68.5 to 70.3) | 44.9 (41.4 to 52.4) | 10.9 (9.6 to 11.3) | 29.0 (27.9 to 30.4) | 140 (137 to 157) | 7.0 | 4.1 (4.1 to 4.4) | 2.6 (1.6 to 2.6) | 3.6 (2.2 to 3.6) | 38.3 (35.5 to 38.4) | 6,832 (6,643 to 6,846) | 26,185 (26,089 to 26,967) | 10,906 (10,191 to 20,819) | 8,008 (6,382 to 8,300) | 2,233 (1,523 to 2,542) | 406,968 (262,289 to 407,468) | 314,174 (302,294 to 389,612) | 50,312 (49,461 to 54,535) | 85.4 (57.6 to 111) |
 | heaven | `heaven-4vcpu-ubuntu-2404` | 125 (124 to 126) | $0.0028 ($0.0028 to $0.0028) | 50.7 (49.7 to 53.0) | 31.3 (30.5 to 31.5) | 8.4 (8.1 to 9.1) | 34.1 (33.8 to 35.0) | 184 (184 to 189) | **2.0** | 5.9 (5.1 to 6.3) | 10.1 (7.0 to 10.9) | 5.2 (5.2 to 5.6) | 188 (54.0 to 189) | 4,707 (4,649 to 4,710) | 18,067 (18,044 to 18,249) | 90,147 (79,191 to 96,216) | 20,165 (18,961 to 20,203) | 18,811 (14,589 to 20,652) | 322,338 (317,636 to 329,088) | 301,795 (299,618 to 307,206) | **486,532 (473,062 to 493,540)** | 554 (530 to 744) |
 | homemade | `homemade-small` | 137 (132 to 138) | $0.0012 ($0.0012 to $0.0013)\* | 54.0 (47.5 to 54.2) | 43.3 (40.4 to 44.0) | 9.9 (8.6 to 10.3) | 32.4 (29.9 to 32.8) | 201 (196 to 207) | 7.0 | 12.3 (8.6 to 13.0) | 3.3 (3.0 to 3.7) | 5.3 (4.5 to 5.5) | 43.5 (42.6 to 43.9) | 5,432 (5,423 to 5,493) | 20,631 (20,505 to 21,207) | 8,060 (8,021 to 15,680) | 3,928 (3,021 to 7,690) | 1,126 (1,090 to 1,674) | 268,832 (265,823 to 283,744) | 167,902 (165,622 to 218,907) | 28,772 (25,414 to 32,524) | 34.3 (32.8 to 60.7) |
-| instabox | `instabox-medium` | 123 (121 to 125) | $0.0012 ($0.0011 to $0.0012)\* | 48.7 (48.3 to 49.8) | 31.4 (30.2 to 31.7) | 7.9 (7.6 to 7.9) | 34.2 (33.4 to 37.2) | 177 (158 to 184) | 519 (225 to 817) | 8.0 (7.9 to 9.5) | 21.0 (20.5 to 21.1) | 70.4 (70.1 to 70.5) | 50.8 (42.6 to 178) | 4,908 (4,804 to 5,021) | 19,497 (19,356 to 19,551) | 43,472 (33,511 to 45,723) | 4,053 (2,006 to 4,754) | 1,441 (909 to 1,788) | 207,197 (175,676 to 292,215) | 157,850 (135,907 to 265,250) | 3,245 (2,562 to 6,623) | 497 (278 to 520) |
+| instabox | `instabox-medium` | 116 (108 to 124) | $0.0011 ($0.0010 to $0.0012)\* | 45.4 (41.3 to 49.5) | 31.7 (31.7 to 32.0) | 8.0 (6.2 to 8.1) | 33.8 (28.6 to 35.0) | 162 (160 to 180) | 11.0 (8.0 to 12.0) | 15.9 (12.3 to 33.4) | 29.7 (11.9 to 40.8) | 7.2 (6.7 to 13.6) | 59.6 (52.0 to 83.1) | 4,601 (4,600 to 5,488) | 18,249 (18,216 to 21,714) | 27,320 (27,233 to 80,581) | 1,711 (1,648 to 3,987) | 1,406 (1,323 to 3,007) | 254,105 (195,307 to 258,543) | 142,764 (123,908 to 280,898) | 5,228 (5,119 to 9,803) | 393 (381 to 556) |
 | jog | `jog-4vcpu` | 107 (86.4 to 122) | $0.0043 ($0.0035 to $0.0049) | 44.1 (36.0 to 47.1) | 25.3 (20.1 to 33.8) | 5.9 (5.4 to 8.0) | 32.0 (24.9 to 32.9) | 155 (151 to 197) | 12.0 (12.0 to 13.0) | 11.9 (10.5 to 14.3) | 4.0 (3.5 to 4.0) | 13.2 (12.8 to 13.9) | 49.1 (44.0 to 58.9) | 6,060 (6,022 to 6,411) | 23,847 (16,969 to 24,472) | 19,636 (17,545 to 22,965) | 758 (667 to 1,351) | 122 (118 to 445) | 71,814 (65,473 to 77,524) | 59,597 (57,410 to 78,472) | 5,249 (4,737 to 5,399) | 82.8 (48.4 to 110) |
 | jog | `jog-max-4vcpu` | 81.4 (80.7 to 83.1) | $0.0066 ($0.0065 to $0.0067) | 33.5 (33.0 to 34.1) | 19.1 (18.4 to 20.8) | 5.2 (5.1 to 5.2) | 23.7 (23.4 to 23.9) | 141 (135 to 154) | 9.0 (9.0 to 11.0) | 11.7 (11.7 to 23.3) | 3.8 (2.8 to 4.8) | 13.3 (12.4 to 13.5) | 44.9 (44.4 to 58.3) | 6,738 (6,419 to 6,780) | 26,481 (26,363 to 26,553) | 23,161 (23,130 to 24,333) | 1,727 (1,632 to 2,336) | 430 (420 to 1,507) | 87,451 (86,498 to 88,643) | 81,644 (77,430 to 83,937) | 6,070 (5,832 to 9,094) | 110 (60.5 to 110) |
 | latchkey | `latchkey-medium` | 220 (220 to 223) | $0.0200\* | 76.9 (75.1 to 77.9) | 49.4 (48.8 to 49.5) | 13.6 (13.4 to 13.6) | 81.9 (79.7 to 83.3) | 253 (241 to 256) | 20.0 (1.0 to 49.0) | 36.1 (31.8 to 40.3) | 5.9 (5.6 to 6.5) | 4.3 (4.1 to 4.7) | 63.0 (62.3 to 63.7) | 4,076 (4,073 to 4,076) | 9,112 (9,111 to 9,114) | 21,137 (20,987 to 21,474) | 46.9 (23.0 to 131) | 131 (131 to 131) | 2,998 (2,996 to 3,082) | 2,998 (2,998 to 2,998) | 342 (338 to 343) | 441 (399 to 475) |
@@ -133,6 +133,7 @@ Benchmark version 6. 144 samples from 17 workflow run(s). Benchmark values are m
 - `bitrise-runner-linux-x64` docker: the cold build couldn't save its layers to the cache: docker buildx build exited 1: failed to build: failed to receive status: rpc error: code = Unavailable desc = error reading from server: EOF
 - `bitrise-runner-linux-x64` docker: the cold build couldn't save its layers to the cache: docker buildx build exited 1: failed to build: failed to receive status: rpc error: code = Unavailable desc = error reading from server: EOF
 - `bitrise-runner-linux-x64` docker: the cold build couldn't save its layers to the cache: error writing layer blob: PUT http://172.17.0.1:8080/upload/…
+- `instabox-medium` zod_test: nub install --frozen-lockfile exited 1: linker  isolated (.npmrc)
 - `starsling-ubuntu-24.04` cache: cache-hit='', restored 0 bytes
 - `flamewill-4vcpu-16gb-ubuntu-2404` docker: the cached build didn't reuse the Elixir dependencies layer
 - `buildkite-linux-amd64-4x16` docker: docker jobs didn't finish
