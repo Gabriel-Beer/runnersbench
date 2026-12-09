@@ -266,8 +266,8 @@ tbody tr.group:first-child th { padding-top: 10px; }
 td.lowest-fees { outline: 1.5px dashed var(--accent); outline-offset: -4px; }
 
 .table-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
-.heat-controls { display: inline-flex; align-items: center; gap: 20px; font-size: 13px; color: var(--muted); }
-.toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.heat-controls { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 13px; color: var(--muted); }
+.toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
 .toggle input { margin: 0; accent-color: var(--accent); }
 .toggle[hidden], .vs-legend[hidden] { display: none; }
 .vs-legend { font-size: 12px; }
