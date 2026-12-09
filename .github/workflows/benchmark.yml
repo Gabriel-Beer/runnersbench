@@ -42,6 +42,7 @@ concurrency:
 jobs:
   setup:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     outputs:
       github: ${{ steps.matrix.outputs.github }}
       buildkite: ${{ steps.matrix.outputs.buildkite }}
@@ -345,10 +346,43 @@ jobs:
           name: docker-${{ matrix.slug }}-${{ matrix.rep }}
           path: ${{ runner.temp }}/docker.json
 
+  # timeout-minutes doesn't count the time a job waits for a runner, so a provider that stops picking up
+  # jobs would otherwise hold this run, and every run queued behind it, for up to a day.
+  watchdog:
+    needs: setup
+    if: ${{ needs.setup.outputs.any == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    permissions:
+      actions: write
+    steps:
+      - name: Cancel the run if it takes too long
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIMIT_MINUTES: 180
+        run: |
+          attempt="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT"
+          started=$(gh api "$attempt" --jq '.run_started_at | fromdate')
+          open=""
+          while true; do
+            if jobs=$(gh api --paginate "$attempt/jobs?per_page=50" \
+                --jq '.jobs[] | select(.status != "completed" and .name != "watchdog" and .name != "analyze") | "\(.name): \(.status)"'); then
+              open=$jobs
+              [ -z "$open" ] && exit 0
+            fi
+            if [ $(( $(date +%s) - started )) -ge $(( LIMIT_MINUTES * 60 )) ]; then
+              echo "::error::Cancelled the run after $LIMIT_MINUTES minutes. Still unfinished:%0A${open//$'\n'/%0A}"
+              gh run cancel "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY"
+              exit 1
+            fi
+            sleep 60
+          done
+
   analyze:
     needs: [setup, bench, bench-buildkite, bench-circleci, docker-cached]
     if: ${{ !cancelled() && needs.setup.outputs.any == 'true' }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     permissions:
       contents: write
       actions: write
